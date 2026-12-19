@@ -1,0 +1,10 @@
+test,status,detail
+repeat: two builds give byte-identical outputs,PASS,exit codes 0/0; differing files: none
+equal: data/ CSVs equal a fresh build,PASS,differing files: none
+missing: build succeeds without manual downloads,PASS,exit code 0; 12 'manual input missing' warnings
+missing: manual sources marked manual_download_missing,PASS,12 manual sources
+missing: Vanguard and FXAIX fall back to top-10 holdings,PASS,"{'VOO': 'top_10_only', 'VTI': 'top_10_only', 'VGT': 'top_10_only', 'VXUS': 'top_10_only', 'FXAIX': 'top_10_only'}"
+"missing: SCHD has no holdings or expense ratio (null, not zero)",PASS,coverage none; ER ''
+"missing: QQQ keeps automated data, loses fact-sheet performance",PASS,coverage full; 1y NAV ''; ER source INV-QQQ-PAGE
+missing: manual documents absent from the RAG manifest,PASS,11 RAG documents remain
+originals untouched: manual downloads still present,PASS,checked every manual source local_path in data/sources.csv

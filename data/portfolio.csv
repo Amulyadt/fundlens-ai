@@ -1,0 +1,7 @@
+account_id,institution,account_type,fund_ticker,invested_capital_usd,current_market_value_usd,currency,snapshot_date,data_origin
+FICT-PRIN-401K,Principal,401(k),FXAIX,40000.00,52000.00,USD,,fictional_task1
+FICT-VANG-ROTH,Vanguard,Roth IRA,VTI,20000.00,24500.00,USD,,fictional_task1
+FICT-VANG-ROTH,Vanguard,Roth IRA,VXUS,5000.00,5400.00,USD,,fictional_task1
+FICT-FIDE-HSA,Fidelity,HSA,FXAIX,6000.00,7100.00,USD,,fictional_task1
+FICT-ROBI-BROK,Robinhood,Brokerage,QQQ,8000.00,11200.00,USD,,fictional_task1
+FICT-ROBI-BROK,Robinhood,Brokerage,VGT,5000.00,6300.00,USD,,fictional_task1

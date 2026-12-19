@@ -1,0 +1,14 @@
+fund_ticker,source_id,check,document_value,extracted_value,tolerance,notes
+VOO,VG-VOO-HOLDINGS,"equity rows reported weight sum (%), rows with a numeric weight",,99.75,,5 equity rows reported as <0.01% (null)
+VTI,VG-VTI-HOLDINGS,"equity rows reported weight sum (%), rows with a numeric weight",,94.31,,2668 equity rows reported as <0.01% (null)
+VXUS,VG-VXUS-HOLDINGS,"equity rows reported weight sum (%), rows with a numeric weight",,81.58,,7453 equity rows reported as <0.01% (null)
+VGT,VG-VGT-HOLDINGS,"equity rows reported weight sum (%), rows with a numeric weight",,99.37,,42 equity rows reported as <0.01% (null)
+FXAIX,FID-FXAIX-LISTING,category 'Domestic Equities' market value total (USD),846637892981.0,846637892984.0,502,502 rows; document category weight 99.5%; tolerance $1 per row (rows are rounded to whole dollars)
+FXAIX,FID-FXAIX-LISTING,category 'Domestic Equities' weight total (%),99.5,99.504,0.06,document total rounded to 0.1; rows rounded to 0.001
+FXAIX,FID-FXAIX-LISTING,category 'Developed Markets' market value total (USD),3975699959.0,3975699959.0,2,2 rows; document category weight 0.5%; tolerance $1 per row (rows are rounded to whole dollars)
+FXAIX,FID-FXAIX-LISTING,category 'Developed Markets' weight total (%),0.5,0.467,0.06,document total rounded to 0.1; rows rounded to 0.001
+FXAIX,FID-FXAIX-LISTING,category 'Cash and Other Securities' market value total (USD),362037386.0,362037386.0,3,3 rows; document category weight 0.0%; tolerance $1 per row (rows are rounded to whole dollars)
+FXAIX,FID-FXAIX-LISTING,category 'Cash and Other Securities' weight total (%),0.0,0.042,0.06,document total rounded to 0.1; rows rounded to 0.001
+FXAIX,FID-FXAIX-LISTING,top ten market value total (USD),317098455046.0,317098455046.0,0,document top ten weight 37.3%; 11 top-ten rows in document
+QQQ,INV-QQQ-FACTSHEET-DL,fact sheet top-10 holdings parsed,10,10,0,Fact sheet top 10 (2026-09-30) not stored as holdings: full holdings come from INV-QQQ-HOLDINGS (2026-12-17).
+SCHD,SCH-SCHD-PERF,"quarter-end 2026-09-30 NAV returns (SI, 10y, 5y, 3y, 1y) vs fact sheet 2026-09-30",13.11 12.44 9.48 15.44 23.36,13.11 12.44 9.48 15.44 23.36,0,Same period compared (quarter-end columns only). The report's month-end 2026-11-30 columns cover a different period and are not compared or stored.

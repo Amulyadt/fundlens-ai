@@ -154,3 +154,23 @@ workspace
 # Generated student data (Session 02 advanced module)
 student_responses.txt
 *.txt.bak
+
+# =============================================================================
+# FundLens reference data
+# Provider PDFs, extracted text and raw provider snapshots are not redistributed.
+# Recreate with: python scripts/reference_data.py fetch && python scripts/reference_data.py build
+# =============================================================================
+data/raw/
+data/documents/**/*.pdf
+data/documents/**/*.txt
+# Manually downloaded provider files (copyrighted inputs; see data/manual_downloads/README.md)
+data/manual_downloads/**
+!data/manual_downloads/README.md
+# Full holdings WITH licensed CUSIP/ISIN/SEDOL/FIGI identifiers: local only. The committed
+# data/fund_holdings.csv is the distributable version (identifiers removed, attribution and dates kept).
+data/local/
+# Generated vector indexes and local stores (rebuildable; may embed provider text)
+data/index/
+data/qdrant/
+qdrant_storage/
+*.qdrant

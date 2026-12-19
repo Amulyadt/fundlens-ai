@@ -1,0 +1,2 @@
+# Data collection only (scripts/reference_data.py). Not the application's requirements.
+pypdf==6.21.4

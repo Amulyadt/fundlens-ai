@@ -1,0 +1,105 @@
+fund_ticker,asset_class,breakdown_type,classification_scheme,category,weight_pct,weight_basis,effective_date,source_id,notes
+VOO,equity,sector,GICS,Information Technology,39.7,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Financials,11.4,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Communication Services,9.9,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Health Care,9.3,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Consumer Discretionary,8.6,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Industrials,8.0,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Consumer Staples,4.4,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Energy,3.4,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Utilities,1.9,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Materials,1.7,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Real Estate,1.7,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VOO,equity,sector,GICS,Other,0.0,pct_of_fund_as_reported,2026-09-30,VG-VOO-FACTSHEET,
+VTI,equity,sector,ICB,Technology,43.1,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Consumer Discretionary,11.4,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Industrials,11.4,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Financials,9.7,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Health Care,9.5,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Energy,3.6,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Consumer Staples,3.3,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Real Estate,2.1,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Telecommunications,2.1,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Utilities,2.1,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Basic Materials,1.5,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VTI,equity,sector,ICB,Other,0.0,pct_of_fund_as_reported,2026-09-30,VG-VTI-FACTSHEET,
+VXUS,equity,sector,ICB,Financials,23.1,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Technology,18.7,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Industrials,15.2,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Consumer Discretionary,8.9,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Basic Materials,7.2,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Health Care,6.7,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Energy,5.1,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Telecommunications,5.1,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Consumer Staples,4.6,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Utilities,3.2,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Real Estate,2.3,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VXUS,equity,sector,ICB,Other,0.0,pct_of_fund_as_reported,2026-09-30,VG-VXUS-FACTSHEET,
+VGT,equity,sub_industry,GICS,Semiconductors,38.1,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,"Technology Hardware, Storage & Periphera",20.1,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,Label truncated in source PDF text.
+VGT,equity,sub_industry,GICS,Systems Software,16.5,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,Application Software,8.1,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,Semiconductor Materials & Equipment,5.5,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,Communications Equipment,3.7,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,Internet Services & Infrastructure,1.9,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,Electronic Components,1.8,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,IT Consulting & Other Services,1.6,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,Electronic Equipment & Instruments,1.2,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,Electronic Manufacturing Services,1.0,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+VGT,equity,sub_industry,GICS,Other,0.5,pct_of_common_stock,2026-09-30,VG-VGT-FACTSHEET,
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Asset-Backed,0.5,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Commercial Mortgage-Backed,1.5,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Finance,8.2,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Foreign,3.4,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Government Mortgage-Backed,19.1,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Industrial,14.7,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Treasury/Agency,49.4,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Utilities,2.6,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,fixed_income_issuer_type,Vanguard fact sheet,Other,0.5,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,U.S. Government,69.0,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,AAA,3.1,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,AA,3.6,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,A,12.0,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,BBB,12.2,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,BB,0.0,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,B,0.0,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,CCC or Lower,0.0,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,credit_quality,Vanguard fact sheet,Not rated,0.0,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,effective_maturity,Vanguard fact sheet,Under 1 Year,0.2,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,effective_maturity,Vanguard fact sheet,1 - 5 Years,42.8,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,effective_maturity,Vanguard fact sheet,5 - 10 Years,36.0,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,effective_maturity,Vanguard fact sheet,10 - 15 Years,5.1,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,effective_maturity,Vanguard fact sheet,15 - 20 Years,5.3,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,effective_maturity,Vanguard fact sheet,20 - 25 Years,4.0,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+BND,fixed_income,effective_maturity,Vanguard fact sheet,Over 25 Years,6.6,pct_of_fund_as_reported,2026-09-30,VG-BND-FACTSHEET,Bond breakdown; not an equity sector.
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Information Technology,39.68,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Financials,11.39,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Communication Services,9.94,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Health Care,9.25,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Consumer Discretionary,8.59,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Industrials,8.04,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Consumer Staples,4.36,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Energy,3.39,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Utilities,1.88,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Materials,1.7,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Real Estate,1.69,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Multi Sector,0.08,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+FXAIX,equity,sector,Fidelity market segment (GICS sectors),Other,0.0,pct_of_fund_as_reported,2026-09-30,FID-FXAIX-QFR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Technology,61.722168,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Consumer Discretionary,18.314559,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Telecommunications,6.126537,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Health Care,5.155285,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Industrials,3.424475,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Consumer Staples,2.16582,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Basic Materials,1.4382,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Utilities,1.187512,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+QQQ,equity,sector,Invesco reported (ICB-style labels),Energy,0.465444,pct_of_fund_as_reported,2026-11-30,INV-QQQ-SECTOR,
+SCHD,equity,sector,GICS,Consumer Staples,20.0,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
+SCHD,equity,sector,GICS,Health Care,19.2,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
+SCHD,equity,sector,GICS,Energy,15.4,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
+SCHD,equity,sector,GICS,Information Technology,12.2,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
+SCHD,equity,sector,GICS,Industrials,11.3,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
+SCHD,equity,sector,GICS,Financials,9.1,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
+SCHD,equity,sector,GICS,Consumer Discretionary,6.7,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
+SCHD,equity,sector,GICS,Communication Services,6.0,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
+SCHD,equity,sector,GICS,Utilities,0.1,pct_of_portfolio,2026-09-30,SCH-SCHD-FACTSHEET,Label and value paired by page position (chart).
