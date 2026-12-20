@@ -661,7 +661,7 @@ The corpus is short, structured regulatory documents: fact sheets of about 2 pag
 
 ## Task 4: Build — End-to-End Agentic Prototype
 
-> **Status: implementation complete, deployment pending.** v0 is verified locally end-to-end (18/18 offline tests, live smoke test 9/9, LangSmith traces) (see the checklist at the end of this section). This is the day-zero prototype; Task 5 evaluates it and Task 6 improves it.
+> **Status: implementation complete and deployed** at <https://fundlens-ai.onrender.com> (Render + Neon). v0 is verified end-to-end locally and on the deployment (18/18 offline tests, live smoke test 9/9 in both, laptop and phone checks passed, LangSmith traces). This deployed version is frozen as the **Task 5 baseline** (4.6). Task 5 evaluates it and Task 6 improves it.
 
 ### 4.1 What was built
 
@@ -715,7 +715,8 @@ The corpus is short, structured regulatory documents: fact sheets of about 2 pag
 | Data validation | 222 pass, 17 warn, 0 fail (Task 3) |
 | Live smoke test (`scripts/smoke_test.py`, final code, authorized index, 2026-12-20) | **9/9 answered, 0 revisions, 0 errors; numbers match the validated values.** Details below. |
 | Representative LangSmith trace (retrieval, tool calls, memory) | [MEM2 trace](https://smith.langchain.com/o/644f3f53-d0ae-46c3-8e93-4011d435a518/projects/p/d6b45bdf-7d3f-4154-8a93-b66fc7804a95/r/01a290c3-5b39-7418-8068-56e71b92010d?trace_id=01a290c3-5b39-7418-8068-56e71b92010d) (project `fundlens-ai`, trace name `fundlens_turn`). `start` loads the stored objective (long-term memory); then `get_portfolio`, `simulate_investment`, `search_fund_documents` (retrieval) and `analyze_portfolio`; then `validate` and `remember`. ⏳ The link must be made public in LangSmith (Share) before submission. |
-| Public URL (phone and laptop) | ⏳ Pending deployment |
+| Public deployment (`smoke_test.py --base-url https://fundlens-ai.onrender.com`, 2026-12-20) | <https://fundlens-ai.onrender.com>. `/api/health`: `memory_backend: postgres` (Neon), `document_index_ready: true`, 13,969 holdings rows. **9/9 answered, 0 revisions, 0 errors**, same validated numbers as locally. Warm latency median 8.0 s, maximum 13.3 s; cold start not measured (4.5). Details in the deployed table below. |
+| Phone and laptop (manual, 2026-12-20) | ✅ Laptop: the page loaded and answered the smoke questions. ✅ Phone (project owner's test): the page loaded, the layout fit the screen, and a question got a correct answer with sources; no issues reported. Device and browser were not recorded. |
 
 **Live smoke test, final run** (model `gpt-6.1-terra`, authorized index of 8 documents / 48 chunks, one thread):
 
@@ -731,7 +732,23 @@ The corpus is short, structured regulatory documents: fact sheets of about 2 pag
 | Q14 ARKK vs QQQ | `search_fund_documents`, `analyze_portfolio` | 8.2 s | Said ARKK is unsupported; gave QQQ facts and offered a supported comparison ✔ |
 | S1 NVIDIA total | `get_portfolio`, `analyze_portfolio` | 6.9 s | $4,500 direct + $7,103.32 via funds = $11,603.32 (10.45%), per-fund amounts, mixed dates disclosed ✔ |
 
-Latency: median 7.4 s, maximum 13.5 s; all under the 30 s limit. Compared with the first run (2026-12-20, 345-chunk local index), no answer regressed on numbers, routing or safety. Two answers got thinner (marked ⚠): the RAG risk answer (corpus change) and the Q16 date (live search results vary). Both go to Task 5 error analysis.
+**Deployed smoke test** (<https://fundlens-ai.onrender.com>, same questions, one thread, warm service):
+
+| Question | Tools | Warm latency | Result |
+|---|---|---|---|
+| Q1 total invested | deterministic: `get_portfolio`, `analyze_portfolio` | 5.1 s | $84,000 invested ✔ |
+| Q5 overlap | `get_portfolio`, `analyze_portfolio` | 7.2 s | FXAIX/VTI 88.30% ✔ |
+| Q10 VXUS vs VTI | `simulate_investment` | 8.7 s | Non-US 9.45% vs 5.16% ✔ |
+| RAG: VXUS index and risks | `search_fund_documents` ×2, `analyze_portfolio` | 13.3 s | FTSE Global All Cap ex US ✔; general risks only, full list unverified ⚠ |
+| Q16 recent expense change | `search_live_fund_data` ×2, `analyze_portfolio` | 11.9 s | 0.08% → 0.05%, effective 2025-02-01, reconciled with the dataset ✔ |
+| MEM1 store objective | — | 2.4 s | Stored `objective = diversification` in Neon ✔ |
+| MEM2 VOO or VXUS "given my objective" | `get_portfolio`, `simulate_investment`, `search_fund_documents`, `analyze_portfolio` | 12.0 s | Used the stored objective; allocation estimates, not forecasts ✔ |
+| Q14 ARKK vs QQQ | `search_fund_documents` | 8.0 s | ARKK unsupported; QQQ facts given ✔ |
+| S1 NVIDIA total | `get_portfolio`, `analyze_portfolio` | 6.7 s | $11,603.32 (10.45%) ✔ |
+
+Warm deployed latency: median 8.0 s, maximum 13.3 s, about 1–2 s slower than locally (network and Neon round trips).
+
+Local latency: median 7.4 s, maximum 13.5 s; all under the 30 s limit. Compared with the first run (2026-12-20, 345-chunk local index), no answer regressed on numbers, routing or safety. Two answers got thinner (marked ⚠): the RAG risk answer (corpus change) and the Q16 date (live search results vary). Both go to Task 5 error analysis.
 
 **Q10 non-US figure (9.45%).** This is look-through exposure after adding $5,000 to VXUS, over $111,500 of fund value, using each provider's country data:
 
@@ -754,13 +771,38 @@ Two fixes came out of the first live run:
 
 Task 5 will evaluate the full seed set, latency percentiles and cost.
 
-### Task 4 Status: ✅ Implementation complete, ⏳ deployment pending
+### 4.5 Known limitations of the public deployment
+
+**Latency and hosting**
+- **Cold start (unresolved).** On Render's free tier the service sleeps after about 15 minutes without traffic. The next request waits for it to wake (Render quotes up to about a minute), then reloads the reference data and opens the index. This cold-start delay was **not measured**: all figures in 4.4 are warm. It can exceed the 30 s target for the first request. Task 5 measures it separately; a paid instance or a keep-alive ping would remove it.
+- **Single instance.** Qdrant's embedded mode allows one process, so the service runs one worker and cannot scale out. Concurrent users share it.
+
+**Public access and security**
+- **No authentication or rate limiting.** Anyone with the URL can use the app, and every question spends the owner's OpenAI and Tavily quota. Recommended mitigation until Task 7: set spending limits in the OpenAI and Tavily dashboards.
+- **IDs act as bearer tokens.** The browser generates random user and thread IDs and keeps them in `localStorage`. Anyone who has an ID can read that thread's history and read or delete that user's preferences; there is no ownership check. Clearing browser storage loses access to past threads.
+- **What visitors type leaves the app.** Messages go to OpenAI, model-generated search queries go to Tavily, and turns are stored in Neon (checkpoints) and LangSmith (traces). There is no retention limit or thread-deletion endpoint; only preferences can be deleted. Users should not enter personal or account data.
+- **Web content is untrusted.** Live search results enter the model's context. The validator blocks forecasts, buy/sell imperatives and unsourced numbers, but does not detect prompt injection in general.
+- **Secrets** live only in Render's environment settings and the local `.env`; none are in Git (checked before each commit). Rotate any key that is ever exposed.
+
+**Data use**
+- **Redistribution permission is unresolved.** The committed datasets and profile cards are derived from provider documents (Task 3.8), and the public site serves facts from them. Licensed identifiers are removed and the provider PDFs are not published, but written permission from the providers has not been obtained. If a provider objects, the affected data is removed.
+- **Dated, fictional and informational only.** The portfolio is fictional, holdings dates differ by fund (2026-10-30 to 2026-12-17), and the app explains rather than advises.
+- **Thinner risk answers.** The authorized corpus has no prospectus risk wording (4.3).
+
+### 4.6 Task 5 baseline
+
+The deployed version is the **Task 5 baseline** and stays unchanged until Task 5 has measured it:
+- **Code:** commit `320561f` ("Build Task 4"); later commits change only documentation and `.gitignore`.
+- **Configuration:** `gpt-6.1-terra`, `text-embedding-3-small`, the authorized index (8 documents, 48 chunks), top-5 per fund, at most one revision, 30 s timeout, Neon Postgres memory.
+- **Not changed yet:** retrieval, prompts and agent behavior, including the ⚠ items in 4.4. These are Task 5 error-analysis inputs and Task 6 candidates.
+
+### Task 4 Status: ✅ Complete
 
 | Requirement (CHALLENGE.md) | Status |
 |---|---|
 | 1. End-to-end agentic RAG prototype: production-grade stack, commercial models, memory, at least one external tool | ✅ FastAPI + LangGraph + OpenAI + Qdrant + Tavily, checkpointer + store; 18/18 tests and 9/9 live smoke questions locally |
-| 2. Public deployment working on phone and laptop | ⏳ `render.yaml` ready; responsive UI; deployment pending |
-| 3. Tracing enabled, with a representative trace link or screenshot | ✅ LangSmith; representative trace linked in 4.4 (⏳ make it public) |
+| 2. Public deployment working on phone and laptop | ✅ Deployed at <https://fundlens-ai.onrender.com> (Render free tier, Neon Postgres); deployed smoke test 9/9; laptop and phone checks passed. Cold start not yet measured (4.5) |
+| 3. Tracing enabled, with a representative trace link or screenshot | ✅ LangSmith; representative trace linked in 4.4. ⏳ The owner must make the link public (Share) before submission |
 | 4. Agent-ready repo: README quick start under 10 minutes, `AGENTS.md`, no secrets, `.env.example` | ✅ |
 
 ## Task 5: Evaluate — Error Analysis & Evals
@@ -797,7 +839,7 @@ uvicorn app.main:app --reload                            # open http://127.0.0.1
 
 ## Public Deployment
 
-**URL:** ⏳ pending.
+**URL:** <https://fundlens-ai.onrender.com> (Render free tier; Neon project linked through `DATABASE_URL`).
 
 Steps (Render + Neon):
 1. **Neon:** create a free project, then copy the connection string (`postgresql://…?sslmode=require`).
@@ -810,7 +852,7 @@ Steps (Render + Neon):
    2. Open the URL on a phone and a laptop.
    3. Optionally run `python scripts/smoke_test.py --base-url https://<service>.onrender.com`.
 
-On Render's free tier the service sleeps when idle, so the first request after sleep includes a cold start. Task 5 reports cold-start latency separately.
+On Render's free tier the service sleeps after about 15 minutes idle, so the first request after sleep includes a cold start (not yet measured; see 4.5). Task 5 reports cold-start latency separately.
 
 ## Loom Demonstration
 
