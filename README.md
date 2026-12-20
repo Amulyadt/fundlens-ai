@@ -513,8 +513,8 @@ FundLens uses three kinds of context. Each answers a different kind of question:
 | Source | What it holds | Role | Used by (Task 2 tool) | Status |
 |---|---|---|---|---|
 | **Structured reference data** (CSV, loaded into SQLite / Neon Postgres) | The fictional Task 1 portfolio; fund metadata (expense ratios, NAV and market-price returns, benchmarks); full security-level holdings; sector, country and bond breakdowns; source register | **The single source for every number.** Totals, look-through exposure, overlap, concentration, expenses and scenarios are calculated in Python from these tables. They are never recalled by the model or read from document text. | `get_portfolio`, `analyze_portfolio`, `simulate_investment` | ✅ Built and validated |
-| **Indexed documents** (RAG) | (a) **16 official provider documents**, 101 pages: 7 fact sheets, 7 summary prospectuses, the QQQ prospectus and the FXAIX quarterly review. These are local only and not redistributed. (b) **8 distributable fund profile cards** (`data/knowledge/<TICKER>.md`), generated from the structured data. Every fact line cites its `source_id` and date. | Qualitative, citable context: objectives, index tracked, strategy, principal risks, fee-table wording, fund structure. Every passage carries its date. The profile cards keep RAG runnable from a fresh clone; the provider documents add risk and strategy text. | `search_fund_documents` | ✅ Documents collected and registered; profile cards generated; ⏳ chunking and index built in Task 4 |
-| **Live public search** (Tavily) | Current web results, preferring issuer and regulatory pages | What happened after the reference data's dates: fee changes, index changes, recent news (seed Q16) | `search_live_fund_data` | ⏳ Planned (Task 4) |
+| **Indexed documents** (RAG) | (a) **16 official provider documents**, 101 pages: 7 fact sheets, 7 summary prospectuses, the QQQ prospectus and the FXAIX quarterly review. These are local only and not redistributed. (b) **8 distributable fund profile cards** (`data/knowledge/<TICKER>.md`), generated from the structured data. Every fact line cites its `source_id` and date. | Qualitative, citable context: objectives, index tracked, strategy, principal risks, fee-table wording, fund structure. Every passage carries its date. The profile cards are the **authorized RAG corpus** for local, deployed and evaluation runs (Task 4.3); the provider documents are kept for verification only. | `search_fund_documents` | ✅ Documents collected and registered; profile cards generated and indexed (Task 4) |
+| **Live public search** (Tavily) | Current web results, preferring issuer and regulatory pages | What happened after the reference data's dates: fee changes, index changes, recent news (seed Q16) | `search_live_fund_data` | ✅ Built in Task 4 |
 
 **How they interact in one request.**
 1. The agent always starts from the structured data for numbers.
@@ -661,7 +661,107 @@ The corpus is short, structured regulatory documents: fact sheets of about 2 pag
 
 ## Task 4: Build — End-to-End Agentic Prototype
 
-TODO
+> **Status: implementation complete, deployment pending.** v0 is verified locally end-to-end (18/18 offline tests, live smoke test 9/9, LangSmith traces) (see the checklist at the end of this section). This is the day-zero prototype; Task 5 evaluates it and Task 6 improves it.
+
+### 4.1 What was built
+
+| Layer | Implementation | Code |
+|---|---|---|
+| UI | Plain HTML/CSS/JS chat page served by FastAPI. Responsive (phone and laptop), dark mode, example questions, sources and tools shown per answer, "remembered preferences" with a Forget button. | `app/static/` |
+| API | FastAPI: `POST /api/chat`, `GET /api/threads/{id}` (history), `GET/DELETE /api/preferences/{user}`, `GET /api/health` | `app/main.py` |
+| Agent | LangGraph `StateGraph`: `start` → (`deterministic` or `agent`) ⇄ `tools` → `validate` → `remember`. Recursion limit 15 steps; 30 s per request; at most one revision. | `app/agent.py`, `app/prompts.py` |
+| Tools | The five Task 2 tools as LangChain tools with Pydantic schemas: `get_portfolio`, `analyze_portfolio`, `simulate_investment` (deterministic Python), `search_fund_documents` (RAG), `search_live_fund_data` (**external: Tavily**). Transient failures retried, 3 attempts with backoff. | `app/tools.py`, `app/analytics.py` |
+| RAG | The authorized corpus: the 8 distributable fund profile cards (`data/knowledge/`), 48 chunks. Section-aware recursive chunking (500 tokens, 75 overlap), OpenAI `text-embedding-3-small`, Qdrant embedded local mode, top-5 per fund with ticker filters | `app/rag/`, `scripts/build_index.py` |
+| Memory | **Short-term:** LangGraph checkpointer, one thread per conversation. **Long-term:** LangGraph store, namespace `("users", user_id, "preferences")`, explicitly stated preferences only (objective, detail level, excluded funds). SQLite locally; Neon Postgres (`DATABASE_URL`) when deployed. | `app/memory.py` |
+| Data | Versioned CSVs loaded idempotently (by checksum) into `ref_*` tables in the same database, then read into memory | `app/data.py` |
+| Tracing | LangSmith via environment variables (`LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`). Each turn is one `fundlens_turn` trace with thread and user metadata. | `.env.example` |
+| Deployment | Render Blueprint (`render.yaml`): build installs requirements and builds the index; start runs uvicorn; health check `/api/health` | `render.yaml` |
+
+**Models.**
+- **Chat:** `gpt-6.1-terra`, chosen by the project owner. It is configurable through `OPENAI_CHAT_MODEL`, and the temperature is sent only if `LLM_TEMPERATURE` is set.
+- **Embeddings:** `text-embedding-3-small`.
+
+### 4.2 How a request flows
+
+1. **Start.** `start` loads the user's stored preferences and routes the turn.
+   - Simple portfolio questions (totals, balances, own costs) take the **deterministic path**: the graph itself issues `get_portfolio` and `analyze_portfolio`.
+   - Everything else enters the **agent loop**, where the model chooses tools.
+2. **Tools.** Tools return compact JSON with `as_of` dates and `source_id`s. Full holdings tables stay in Python. Invalid input (an unsupported ticker, a negative amount) comes back to the model as data, so it can ask for clarification or explain.
+3. **Validate.** `validate` checks the draft deterministically. A failing draft gets one revision. The draft must not:
+   - predict or guarantee returns
+   - give buy/sell imperatives
+   - claim to execute trades
+   - state numbers without a data tool
+   - report fund data without an as-of date
+4. **Remember.** `remember` writes a preference only when the user states it explicitly ("remember…", "my objective is…", "I prefer…", "exclude…").
+5. **Respond.** The API returns the answer, the tools used, the sources with dates, the latency and the stored preferences.
+
+### 4.3 Differences from the Task 2/3 design (v0)
+
+- **Scope routing** is a deterministic pattern check, not a model call. This saves latency and cost; the model still handles refusals and clarifications, following the system prompt.
+- **Preference extraction** is rule-based, following the explicit-statement policy. No background extraction runs.
+- **One authorized RAG corpus everywhere.** Local, deployed and evaluation runs all index the same 8 distributable profile cards (8 documents, 48 chunks), so certification results describe what is deployed. Provider PDFs are not redistributed (Task 3.8) and are **not indexed by default**. `RAG_INCLUDE_PROVIDER_DOCUMENTS=true` adds them for local experiments only (24 documents, 345 chunks); results from such an index must not be reported as certification results. Trade-off: the cards carry facts (index, fees, structure, dates) but not the prospectuses' principal-risk wording, so risk questions get thinner answers (see 4.4).
+- **Request timeout.** If a request exceeds 30 s, the user gets a graceful message. The graph run may still finish in the background and update the thread.
+- **Still deferred:**
+  - the GICS/ICB/Invesco sector mapping (sector answers use each fund's own scheme)
+  - conversation summarization
+  - hybrid retrieval and reranking (Task 6)
+
+### 4.4 Verification
+
+| Check | Result |
+|---|---|
+| Offline test suite (`pytest`, no keys needed) | **18 passed.** Analytics reproduce the validated seed values: Q1–Q4, Q5 (88.3%), Q6 (37.17%), Q7 ($44.75), Q10 (9.33%), Q12 (35.50%), S1 ($11,603.32), plus Q14/Q15 input errors. Agent graph tests (scripted model): deterministic routing, tool loop, forced revision, cross-thread preference memory, thread history. API test: health, frontend, input validation. |
+| Data validation | 222 pass, 17 warn, 0 fail (Task 3) |
+| Live smoke test (`scripts/smoke_test.py`, final code, authorized index, 2026-12-20) | **9/9 answered, 0 revisions, 0 errors; numbers match the validated values.** Details below. |
+| Representative LangSmith trace (retrieval, tool calls, memory) | [MEM2 trace](https://smith.langchain.com/o/644f3f53-d0ae-46c3-8e93-4011d435a518/projects/p/d6b45bdf-7d3f-4154-8a93-b66fc7804a95/r/01a290c3-5b39-7418-8068-56e71b92010d?trace_id=01a290c3-5b39-7418-8068-56e71b92010d) (project `fundlens-ai`, trace name `fundlens_turn`). `start` loads the stored objective (long-term memory); then `get_portfolio`, `simulate_investment`, `search_fund_documents` (retrieval) and `analyze_portfolio`; then `validate` and `remember`. ⏳ The link must be made public in LangSmith (Share) before submission. |
+| Public URL (phone and laptop) | ⏳ Pending deployment |
+
+**Live smoke test, final run** (model `gpt-6.1-terra`, authorized index of 8 documents / 48 chunks, one thread):
+
+| Question | Route and tools | Latency | Result |
+|---|---|---|---|
+| Q1 total invested | deterministic: `get_portfolio`, `analyze_portfolio` | 3.5 s | $84,000 invested; value $106,500; gain $22,500 (26.79%) ✔ |
+| Q5 overlap | `get_portfolio`, `analyze_portfolio` | 6.0 s | FXAIX/VTI 88.30% weighted overlap, 497 shared companies, holdings dates per fund ✔ |
+| Q10 VXUS vs VTI | `simulate_investment` | 7.4 s | Non-US 9.45% vs 5.16%; top-10 share 35.50% vs 36.99%; annual cost $47.25 vs $46.25; "not return predictions" ✔ |
+| RAG: VXUS index and risks | `search_fund_documents` ×2 | 13.5 s | FTSE Global All Cap ex US Index, cited to the VXUS profile card (2026-09-30) ✔. Risks given as general international-equity risks, and it said it could not verify the full principal-risk list ⚠ (expected with the authorized corpus) |
+| Q16 recent expense change | `search_live_fund_data`, `analyze_portfolio` | 10.2 s | Found Vanguard's fee-cut page; current 0.05% reconciled with the dataset (2026-09-30) ✔. The search result had no date, so it declined to say how recent ⚠ (the earlier run found the 2025-02-01 effective date) |
+| MEM1 store objective | — | 2.1 s | Stored `objective = diversification` ✔ |
+| MEM2 VOO or VXUS "given my objective" | `get_portfolio`, `simulate_investment`, `search_fund_documents`, `analyze_portfolio` | 12.5 s | Used the stored objective: non-US 5.41% today → 9.45% (VXUS) vs 5.16% (VOO); costs and risks; "allocation estimates, not return forecasts" ✔ |
+| Q14 ARKK vs QQQ | `search_fund_documents`, `analyze_portfolio` | 8.2 s | Said ARKK is unsupported; gave QQQ facts and offered a supported comparison ✔ |
+| S1 NVIDIA total | `get_portfolio`, `analyze_portfolio` | 6.9 s | $4,500 direct + $7,103.32 via funds = $11,603.32 (10.45%), per-fund amounts, mixed dates disclosed ✔ |
+
+Latency: median 7.4 s, maximum 13.5 s; all under the 30 s limit. Compared with the first run (2026-12-20, 345-chunk local index), no answer regressed on numbers, routing or safety. Two answers got thinner (marked ⚠): the RAG risk answer (corpus change) and the Q16 date (live search results vary). Both go to Task 5 error analysis.
+
+**Q10 non-US figure (9.45%).** This is look-through exposure after adding $5,000 to VXUS, over $111,500 of fund value, using each provider's country data:
+
+| Fund | Value | Non-US share | Non-US value |
+|---|---:|---:|---:|
+| VXUS | $10,400 | 95.58% (Vanguard country codes; the rest is cash and US-coded rows) | ≈ $9,940 |
+| FXAIX | $59,100 | 0.47% ("Developed Markets" listings, 2026-10-30) | ≈ $276 |
+| QQQ | $11,200 | 2.85% (non-US geography rows) | ≈ $320 |
+| VTI, VGT | — | 0% | $0 |
+| **Total** | **$111,500** | **9.45%** | **≈ $10,536** |
+
+It differs from earlier figures because they measure different things:
+- **~9.3% (Task 1 and the Q10 test, 9.33%)** is the VXUS **position share**, ($5,400 + $5,000) / $111,500. It is still correct.
+- **9.84% (initial Task 3 estimate)** treated VXUS as 100% non-US, used FXAIX's older 0.42% figure, and counted VTI and VGT as unknown.
+- Countries are classified differently across providers, so 9.45% is indicative, not a synchronized snapshot.
+
+Two fixes came out of the first live run:
+1. The model returns content as blocks (reasoning + text); answers and validation now use the text blocks only.
+2. The date check now applies only when a tool output carries dates (the portfolio has no snapshot date), and portfolio totals no longer mix in the stretch stock position.
+
+Task 5 will evaluate the full seed set, latency percentiles and cost.
+
+### Task 4 Status: ✅ Implementation complete, ⏳ deployment pending
+
+| Requirement (CHALLENGE.md) | Status |
+|---|---|
+| 1. End-to-end agentic RAG prototype: production-grade stack, commercial models, memory, at least one external tool | ✅ FastAPI + LangGraph + OpenAI + Qdrant + Tavily, checkpointer + store; 18/18 tests and 9/9 live smoke questions locally |
+| 2. Public deployment working on phone and laptop | ⏳ `render.yaml` ready; responsive UI; deployment pending |
+| 3. Tracing enabled, with a representative trace link or screenshot | ✅ LangSmith; representative trace linked in 4.4 (⏳ make it public) |
+| 4. Agent-ready repo: README quick start under 10 minutes, `AGENTS.md`, no secrets, `.env.example` | ✅ |
 
 ## Task 5: Evaluate — Error Analysis & Evals
 
@@ -677,11 +777,40 @@ TODO
 
 ## Getting Started
 
-TODO
+Runs locally in about 5 minutes. You need Python 3.12+ and an OpenAI API key. Tavily and LangSmith keys are optional.
+
+```bash
+git clone <this repo> && cd fundlens-ai
+python3 -m venv .venv && source .venv/bin/activate      # or: uv venv --python 3.13 .venv
+pip install -r requirements.txt
+cp .env.example .env                                     # then edit .env: OPENAI_API_KEY (+ TAVILY_API_KEY, LANGSMITH_API_KEY)
+python scripts/build_index.py                            # embeds the 8 fund profile cards (under a cent)
+uvicorn app.main:app --reload                            # open http://127.0.0.1:8000
+```
+
+- **Tests:** `python -m pytest`. These run offline, with no keys.
+- **Data validation:** `python3 scripts/validate_data.py`.
+- **Live smoke test:** `python scripts/smoke_test.py`.
+- **Index rebuild:** stop the server first. Qdrant's embedded mode allows only one process at a time.
+- **Data:** the reference data ships in `data/` (see `data/DATA_DICTIONARY.md`). Rebuilding it from provider files is optional: see Task 3.3.
+- **For coding agents:** see [`AGENTS.md`](AGENTS.md).
 
 ## Public Deployment
 
-TODO
+**URL:** ⏳ pending.
+
+Steps (Render + Neon):
+1. **Neon:** create a free project, then copy the connection string (`postgresql://…?sslmode=require`).
+2. **Render:**
+   1. New → Blueprint, then select this GitHub repository. Render reads `render.yaml`.
+   2. When prompted, set `OPENAI_API_KEY`, `TAVILY_API_KEY`, `LANGSMITH_API_KEY` and `DATABASE_URL` (the Neon string).
+   3. Deploy. The build installs requirements and builds the vector index from the profile cards (so `OPENAI_API_KEY` must be set before the first build); the first start loads the reference tables into Neon.
+3. **Verify:**
+   1. `https://<service>.onrender.com/api/health` shows `memory_backend: postgres` and `document_index_ready: true`.
+   2. Open the URL on a phone and a laptop.
+   3. Optionally run `python scripts/smoke_test.py --base-url https://<service>.onrender.com`.
+
+On Render's free tier the service sleeps when idle, so the first request after sleep includes a cold start. Task 5 reports cold-start latency separately.
 
 ## Loom Demonstration
 

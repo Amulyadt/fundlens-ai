@@ -1,0 +1,55 @@
+"""Runtime settings, read from environment variables (and a local .env file, never committed)."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from dotenv import load_dotenv
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT = Path(__file__).resolve().parents[1]
+# Export .env into the process environment too, so LangSmith (LANGSMITH_*) and OpenAI clients see it.
+# Real environment variables (e.g. on Render) take precedence.
+load_dotenv(ROOT / ".env", override=False)
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", env_file_encoding="utf-8", extra="ignore")
+
+    # Models (OpenAI). Chat model is configurable; see README Task 4 for the choice and rationale.
+    openai_api_key: str = ""
+    openai_chat_model: str = "gpt-6.1-terra"
+    openai_embedding_model: str = "text-embedding-3-small"
+    llm_temperature: float | None = None  # sent only when set; some newer models accept only the default
+
+    # External tool
+    tavily_api_key: str = ""
+
+    # Persistence: SQLite locally; set DATABASE_URL (Neon Postgres) when deployed.
+    database_url: str = ""
+    sqlite_path: Path = ROOT / "data/runtime/fundlens.sqlite"
+
+    # Data and index locations
+    data_dir: Path = ROOT / "data"
+    qdrant_path: Path = ROOT / "data/index/qdrant"
+    qdrant_collection: str = "fund_documents"
+
+    # Retrieval and control-flow limits (Task 2 / Task 3 design)
+    # Corpus: the authorized, distributable profile cards (data/knowledge) are the default for local, deployed and
+    # evaluation runs alike. Provider PDFs are added only for local development experiments, never in deployment or evals.
+    rag_include_provider_documents: bool = False
+    rag_top_k: int = 5
+    chunk_tokens: int = 500
+    chunk_overlap_tokens: int = 75
+    max_steps: int = 15
+    request_timeout_s: float = 30.0
+    tool_attempts: int = 3
+    history_messages: int = 12
+
+    @property
+    def use_postgres(self) -> bool:
+        return self.database_url.startswith(("postgres://", "postgresql://"))
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

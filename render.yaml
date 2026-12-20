@@ -1,0 +1,27 @@
+# Render Blueprint: one web service. Secrets are set in the Render dashboard (sync: false), never in Git.
+services:
+  - type: web
+    name: fundlens-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python scripts/build_index.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.14
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_TRACING
+        value: "true"
+      - key: LANGSMITH_PROJECT
+        value: fundlens-ai
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-6.1-terra

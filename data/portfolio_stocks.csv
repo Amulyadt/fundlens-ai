@@ -1,0 +1,2 @@
+account_id,institution,account_type,symbol,company_name,invested_capital_usd,current_market_value_usd,currency,snapshot_date,data_origin
+FICT-ROBI-BROK,Robinhood,Brokerage,NVDA,NVIDIA Corp,3000,4500,USD,,fictional_task1_stretch

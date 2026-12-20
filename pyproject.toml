@@ -1,0 +1,14 @@
+[project]
+name = "fundlens-ai"
+version = "0.1.0"
+description = "Agentic RAG portfolio-insight assistant (AI Engineering Bootcamp certification project)"
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"

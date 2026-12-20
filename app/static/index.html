@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FundLens AI</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <h1>FundLens AI</h1>
+      <p class="sub">Portfolio insight for a fictional demo portfolio · not financial advice</p>
+    </div>
+    <button id="newChat" class="ghost" type="button">New chat</button>
+  </header>
+
+  <main id="log" aria-live="polite">
+    <section class="welcome" id="welcome">
+      <p>Ask about the demo portfolio (FXAIX, VTI, VXUS, QQQ, VGT) or the supported funds (also VOO, SCHD, BND).</p>
+      <div class="chips">
+        <button type="button" class="chip">How much have I invested in total?</button>
+        <button type="button" class="chip">Which of my funds overlap the most?</button>
+        <button type="button" class="chip">What are my top 10 company exposures across all funds?</button>
+        <button type="button" class="chip">If I put $5,000 into VXUS instead of VTI, how does my diversification change?</button>
+        <button type="button" class="chip">What does VXUS track, and what are its main risks?</button>
+        <button type="button" class="chip">Has VXUS's expense ratio changed recently?</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="composer">
+    <div id="prefs" class="prefs" hidden></div>
+    <form id="form">
+      <textarea id="input" rows="1" maxlength="2000" placeholder="Ask about your funds…" aria-label="Message" required></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

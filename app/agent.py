@@ -1,0 +1,218 @@
+"""LangGraph agent (Task 2, sections 2.3 and 2.4).
+
+    start ─► (simple portfolio question?) ─► deterministic ─► tools ─► agent
+             └──────────────────────────────────────────────────────► agent ⇄ tools
+    agent (no tool calls) ─► validate ─► (fails, first time) ─► agent      (at most one revision)
+                                     └─► remember ─► END
+
+- `start` loads long-term preferences and routes. `deterministic` issues get_portfolio + analyze_portfolio
+  directly for simple portfolio questions; everything else enters the model-driven tool loop.
+- `validate` runs deterministic checks on the draft (no return predictions, no buy/sell imperatives, no trade
+  claims, numbers backed by tools, dates cited). `remember` writes explicitly stated preferences only.
+- Limits: recursion limit = max_steps (15); 30 s per request is enforced by `run_turn`.
+"""
+
+from __future__ import annotations
+
+import re
+import time
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
+
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_openai import ChatOpenAI
+from langgraph.errors import GraphRecursionError
+from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.prebuilt import ToolNode
+
+from app.config import get_settings
+from app.data import SUPPORTED_TICKERS
+from app.memory import extract_preferences, read_preferences, write_preferences
+from app.prompts import SYSTEM_PROMPT, preferences_block
+from app.tools import TOOLS
+
+SIMPLE_SUMMARY = re.compile(r"how much (?:have|did) i (?:invest|contribut|put in)|total (?:value|invested|balance)|"
+                            r"current value|portfolio (?:worth|value)|how much is my portfolio|(?:platform|account) balances?|"
+                            r"how much (?:do i have|money) (?:in|on) each|how much has my portfolio grown", re.I)
+SIMPLE_EXPENSES = re.compile(r"(?:what|how much)\b.*\b(?:fees|expense ratios?|costs?)\b.*\b(?:my|i)\b.*\b(?:pay|paying|portfolio)", re.I)
+COMPLEX_HINT = re.compile(r"\b(?:if|instead|versus|vs\.?|compare|add|put|invest \$|should|why|what does|track|risk|overlap)\b", re.I)
+
+FORBIDDEN = [
+    (re.compile(r"\bguarantee[sd]?\b(?![^.]*\b(?:not|no|cannot|can't)\b)", re.I), "uses 'guarantee' about outcomes"),
+    (re.compile(r"\b(?:will|is going to) (?:return|earn|grow|outperform|beat)\b", re.I), "predicts future returns"),
+    (re.compile(r"\byou should (?:definitely )?(?:buy|sell)\b", re.I), "gives an unconditional buy/sell instruction"),
+    (re.compile(r"\bI(?:'ve| have)? (?:bought|sold|executed|placed|transferred)\b", re.I), "claims to have executed a transaction"),
+]
+NUMBER = re.compile(r"\$\s?\d|\d(?:\.\d+)?\s?%")
+DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b|\bas of\b|\b(?:January|February|March|April|May|June|July|August|September|October|"
+                  r"November|December) \d{1,2},? 20\d\d\b", re.I)
+DATED_KEYS = ('"as_of"', '"holdings_dates"', '"effective_date"', '"published_date"', '"performance_as_of"')
+DATA_TOOLS = {"analyze_portfolio", "simulate_investment", "search_fund_documents", "search_live_fund_data"}
+
+
+def text_of(msg) -> str:
+    """Plain text of a message. Newer models return content as a list of blocks (reasoning, text); keep text only."""
+    c = getattr(msg, "content", msg)
+    if isinstance(c, str):
+        return c
+    if isinstance(c, list):
+        return "\n".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in c
+                         if isinstance(b, str) or (isinstance(b, dict) and b.get("type") == "text")).strip()
+    return str(c or "")
+
+
+class AgentState(MessagesState):
+    preferences: dict
+    revisions: int
+    route: str
+    turn_start: int
+
+
+def turn_messages(state) -> list:
+    return state["messages"][state.get("turn_start", 0):]
+
+
+def trimmed_history(messages: list, n: int) -> list:
+    """Last ~n messages, starting at a human message so no tool result is orphaned."""
+    msgs = messages[-n:]
+    while msgs and not isinstance(msgs[0], HumanMessage):
+        msgs = msgs[1:]
+    return msgs or messages[-1:]
+
+
+def validate_answer(answer: str, turn: list) -> list[str]:
+    problems = [why for rx, why in FORBIDDEN if rx.search(answer)]
+    used = {m.name for m in turn if isinstance(m, ToolMessage)}
+    if not answer.strip():
+        problems.append("the answer is empty")
+    if NUMBER.search(answer) and not (used & (DATA_TOOLS | {"get_portfolio"})):
+        problems.append("states numbers but no data tool was called in this turn")
+    dated = any(isinstance(m, ToolMessage) and any(k in str(m.content) for k in DATED_KEYS) for m in turn)
+    if dated and NUMBER.search(answer) and not DATE.search(answer):
+        problems.append("reports dated fund data without any as-of date")
+    return problems
+
+
+def build_graph(checkpointer, store, llm=None):
+    s = get_settings()
+    if llm is None:
+        kw = {"temperature": s.llm_temperature} if s.llm_temperature is not None else {}
+        llm = ChatOpenAI(model=s.openai_chat_model, api_key=s.openai_api_key or None, timeout=25, max_retries=2, **kw)
+    model = llm.bind_tools(TOOLS)
+
+    def start(state, config):
+        user_id = config["configurable"].get("user_id", "anonymous")
+        msgs = state["messages"]
+        last = next(i for i in range(len(msgs) - 1, -1, -1) if isinstance(msgs[i], HumanMessage))
+        text = text_of(msgs[last])
+        simple = (SIMPLE_SUMMARY.search(text) or SIMPLE_EXPENSES.search(text)) and not COMPLEX_HINT.search(text)
+        return {"preferences": read_preferences(store, user_id), "revisions": 0, "turn_start": last,
+                "route": ("expenses" if SIMPLE_EXPENSES.search(text) else "summary") if simple else "agent"}
+
+    def deterministic(state):
+        calls = [{"name": "get_portfolio", "args": {}, "id": f"call_{uuid.uuid4().hex[:12]}", "type": "tool_call"},
+                 {"name": "analyze_portfolio", "args": {"analysis": state["route"]}, "id": f"call_{uuid.uuid4().hex[:12]}",
+                  "type": "tool_call"}]
+        return {"messages": [AIMessage(content="", tool_calls=calls, name="deterministic_path")]}
+
+    def agent(state):
+        sys = SystemMessage(SYSTEM_PROMPT + "\n\n" + preferences_block(state.get("preferences") or {}))
+        return {"messages": [model.invoke([sys] + trimmed_history(state["messages"], s.history_messages))]}
+
+    def after_agent(state):
+        last = state["messages"][-1]
+        return "tools" if getattr(last, "tool_calls", None) else "validate"
+
+    def validate(state):
+        last = state["messages"][-1]
+        problems = validate_answer(text_of(last), turn_messages(state))
+        if problems and state.get("revisions", 0) < 1:
+            note = ("Revise your previous answer before it is shown to the user. Problems found: " + "; ".join(problems) +
+                    ". Use tools for every number, cite as-of dates, and do not predict returns or instruct buying or selling.")
+            return {"messages": [HumanMessage(content=note, name="validator")], "revisions": state.get("revisions", 0) + 1}
+        return {}
+
+    def after_validate(state):
+        last = state["messages"][-1]
+        return "agent" if isinstance(last, HumanMessage) and last.name == "validator" else "remember"
+
+    def remember(state, config):
+        user_id = config["configurable"].get("user_id", "anonymous")
+        human = state["messages"][state.get("turn_start", 0)]
+        prefs = extract_preferences(text_of(human), SUPPORTED_TICKERS)
+        if prefs:
+            write_preferences(store, user_id, prefs)
+            return {"preferences": {**(state.get("preferences") or {}), **prefs}}
+        return {}
+
+    g = StateGraph(AgentState)
+    g.add_node("start", start)
+    g.add_node("deterministic", deterministic)
+    g.add_node("agent", agent)
+    g.add_node("tools", ToolNode(TOOLS, handle_tool_errors=True))
+    g.add_node("validate", validate)
+    g.add_node("remember", remember)
+    g.add_edge(START, "start")
+    g.add_conditional_edges("start", lambda st: "agent" if st["route"] == "agent" else "deterministic", ["agent", "deterministic"])
+    g.add_edge("deterministic", "tools")
+    g.add_edge("tools", "agent")
+    g.add_conditional_edges("agent", after_agent, ["tools", "validate"])
+    g.add_conditional_edges("validate", after_validate, ["agent", "remember"])
+    g.add_edge("remember", END)
+    return g.compile(checkpointer=checkpointer, store=store)
+
+
+_pool = ThreadPoolExecutor(max_workers=8)
+
+
+def run_turn(graph, message: str, thread_id: str, user_id: str) -> dict:
+    """Run one user turn within the step and time limits; always returns a response dict."""
+    s = get_settings()
+    config = {"configurable": {"thread_id": thread_id, "user_id": user_id}, "recursion_limit": s.max_steps,
+              "run_name": "fundlens_turn", "tags": ["fundlens", "v0"], "metadata": {"thread_id": thread_id, "user_id": user_id}}
+    t0 = time.time()
+    status = "ok"
+    try:
+        state = _pool.submit(graph.invoke, {"messages": [HumanMessage(content=message)]}, config).result(timeout=s.request_timeout_s)
+    except FutureTimeout:
+        status, state = "timeout", None
+    except GraphRecursionError:
+        status, state = "step_limit", None
+    if state is None:
+        msg = ("I couldn't finish verifying this within my limits (30 seconds / 15 steps), so I won't guess. "
+               "Please try a narrower question, e.g. one fund or one scenario at a time.")
+        return {"answer": msg, "status": status, "tools_used": [], "sources": [], "latency_ms": int((time.time() - t0) * 1000),
+                "preferences": {}}
+    turn = turn_messages(state)
+    answer = next((text_of(m) for m in reversed(turn) if isinstance(m, AIMessage) and not m.tool_calls and text_of(m)), "")
+    tools_used = [m.name for m in turn if isinstance(m, ToolMessage)]
+    return {"answer": answer, "status": status, "tools_used": tools_used, "sources": collect_sources(turn),
+            "route": state.get("route"), "revised": bool(state.get("revisions")),
+            "latency_ms": int((time.time() - t0) * 1000), "preferences": state.get("preferences") or {}}
+
+
+def collect_sources(turn) -> list[dict]:
+    import json
+    found, seen = [], set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            url = o.get("url") or o.get("source_url")
+            if url and url not in seen:
+                seen.add(url)
+                found.append({"title": o.get("title") or o.get("source_id") or "", "url": url,
+                              "date": o.get("date") or o.get("effective_date") or o.get("published_date") or ""})
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    for m in turn:
+        if isinstance(m, ToolMessage):
+            try:
+                walk(json.loads(m.content))
+            except (TypeError, ValueError):
+                pass
+    return found[:12]
