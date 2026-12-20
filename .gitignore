@@ -176,3 +176,4 @@ qdrant_storage/
 *.qdrant
 # Local runtime databases (reference-table cache, LangGraph checkpoints and preferences)
 data/runtime/
+.neon
