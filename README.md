@@ -1990,7 +1990,7 @@ In `v4-1` the frozen evaluator scored the retriever on its own again and got the
 
 | Submission item (CHALLENGE.md) | Status | Where |
 |---|---|---|
-| GitHub repo with code and the written document | ⏳ Code and README are complete locally. 11 commits are waiting to be pushed after review | This repository |
+| GitHub repo with code and the written document | ⏳ Code and README are complete locally. The commits after `b7d0e0b` are waiting to be pushed after review | This repository |
 | Written document covering every Task 1–7 deliverable | ✅ | Tasks 1–7 below; the per-task status tables at the end of each task |
 | Public endpoint that works on laptop and phone | ⏳ Live at <https://fundlens-ai.onrender.com> with the Task 4 version. V4 goes live on push (`autoDeploy`), then the smoke checklist below runs | Public Deployment |
 | Loom video, ≤ 10 minutes, live demo | ❌ Not recorded yet (owner) | Loom Demonstration |
