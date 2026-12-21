@@ -177,7 +177,7 @@ def main() -> None:
     s = get_settings()
     assert s.rag_retrieval_mode == a.retrieval_mode, "RAG_RETRIEVAL_MODE did not reach the app settings"
     config = {"run_id": a.run_id, "rag_retrieval_mode": s.rag_retrieval_mode, "rag_top_k": s.rag_top_k,
-              "rag_candidate_k": s.rag_candidate_k, "rag_rrf_k": s.rag_rrf_k, "budget_usd": BUDGET_USD,
+              "rag_candidate_k": s.rag_candidate_k, "rag_rrf_k": s.rag_rrf_k, "rag_bm25_impl": s.rag_bm25_impl, "budget_usd": BUDGET_USD,
               "prior_project_spend_usd": round(PRIOR_SPEND_USD, 4), "reuse_preloaded_from": str(PRELOAD.relative_to(ROOT)) if cache else None,
               "reuse_preloaded_judgments": len(cache), "runner": "eval/run_v1.py -> eval/run_eval.py (frozen v1.1.1)",
               "note": "summary.json cost_usd.budget_usd shows the frozen evaluator's constant (6.00); the approved budget is above",
