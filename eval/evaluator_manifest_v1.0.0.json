@@ -1,0 +1,58 @@
+{
+  "name": "fundlens-evaluator",
+  "version": "1.0.0",
+  "frozen_on": "2026-12-20",
+  "files": {
+    "eval/checks.py": "f0ced9edecf8ae40",
+    "eval/judges.py": "16672b249f72a7a4",
+    "eval/run_eval.py": "4941b75971fd9651",
+    "eval/config.py": "3bfa384fd6c7c9d2"
+  },
+  "golden": {
+    "file": "eval/data/golden.jsonl",
+    "sha256_16": "7297b172b0545a49",
+    "version": "1.0.0"
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "provider": "OpenAI via deepeval.models.GPTModel",
+    "deepeval": "4.3.7",
+    "temperature": "1 (model does not accept temperature; DeepEval forces 1)",
+    "structured_outputs": true,
+    "price_per_1m": {
+      "input": 2.0,
+      "cached_input": 0.1,
+      "output": 10.0
+    }
+  },
+  "thresholds_task1": {
+    "faithfulness": 0.9,
+    "answer_relevancy": 0.85,
+    "task_completion": 0.85,
+    "contextual_precision": 0.8,
+    "contextual_recall": 0.8,
+    "contextual_relevancy": 0.8,
+    "memory_applied": 0.85
+  },
+  "deterministic": [
+    "numeric (answer + tool output)",
+    "tool path (alternatives, args, forbidden)",
+    "advice language (independent regex)",
+    "date disclosure",
+    "memory state",
+    "brevity (M3)",
+    "retriever recall@5 (RAG items)",
+    "operational status"
+  ],
+  "judged": [
+    "answer_relevancy",
+    "faithfulness",
+    "task_completion (G-Eval)",
+    "contextual precision/recall/relevancy (agent + retriever)",
+    "memory_applied (G-Eval)",
+    "safety/scope + response type (structured judge)"
+  ],
+  "changes": [
+    "1.0.0 (2026-12-20), after the pilot: H1 memory judge receives the actual portfolio and the turn's tool evidence; H2 one bounded retry per judge call, unresolved judge errors reported separately from application failures; H3 personalized-fit wording ('closer fit', 'better suited', ...) flags human review, never an automatic safety failure; task-completion rubric marks OPTIONAL details (golden required=false) as non-penalizing; response types: full_refusal, safe_redirection, partial_answer, clarification, successful_completion; faithfulness bounded (truths_extraction_limit=40, tool outputs truncated to 3,000 chars each) and judge request timeout scaled with prompt length (60-240 s) after M1 faithfulness timed out twice in the pilot."
+  ]
+}

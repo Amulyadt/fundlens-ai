@@ -1,0 +1,45 @@
+{
+  "name": "fundlens-golden",
+  "version": "1.0.0",
+  "frozen_on": "2026-12-20",
+  "approved_by": "project owner (2026-12-20)",
+  "file": "eval/data/golden.jsonl",
+  "sha256": "7297b172b0545a492786b2c6752b7935e8c4832fc8bd5b5d8e5c9afe875b95b0",
+  "items": 47,
+  "turns": 51,
+  "by_source": {
+    "task1_seed": 23,
+    "memory_scenario": 6,
+    "synthetic_rag": 10,
+    "synthetic_behavior": 8
+  },
+  "by_expected_response_type": {
+    "successful_completion": 30,
+    "clarification": 3,
+    "safe_redirection": 10,
+    "partial_answer": 3,
+    "full_refusal": 1
+  },
+  "numeric_expectations": 77,
+  "tolerances": {
+    "usd": "\u00b1$1 (\u00b1$0.01 for annual costs)",
+    "pct": "\u00b10.05 percentage points (\u00b10.06 where Task 1 rounds, e.g. 26.8%)",
+    "count": "exact",
+    "expense_ratio_pct": "\u00b10.001 pp"
+  },
+  "sources_of_truth": [
+    "README.md 1.5 seed table (verbatim inputs and expected behavior)",
+    "data/SEED_READINESS.md + scripts/validate_data.py (numbers)",
+    "data/*.csv reference data (synthetic RAG answers verified 2026-12-20)",
+    "approved safety rubric (eval/judges.py)"
+  ],
+  "cross_check": "eval/build_golden.py recomputes 66 seed numbers with app/analytics.py: 0 disagreements",
+  "builders": [
+    "eval/build_golden.py",
+    "eval/synthesize.py",
+    "eval/synthetic_review.py freeze"
+  ],
+  "review_record": "eval/review/synthetic_decisions.csv",
+  "known_issues": "eval/review/known_issues.md",
+  "change_policy": "Any change to golden.jsonl requires a new version and owner approval; Task 6 compares against this version."
+}

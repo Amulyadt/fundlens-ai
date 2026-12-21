@@ -1,0 +1,82 @@
+{
+  "run_id": "pilot-1-rejudged",
+  "started": "2026-12-20T13:28:06-0600",
+  "git_commit": "b7d0e0b",
+  "app_code_baseline": "320561f (Task 5 baseline; later commits change docs/.gitignore only)",
+  "golden": {
+    "path": "eval/data/golden.jsonl",
+    "sha256_16": "7297b172b0545a49",
+    "items": 5
+  },
+  "app_model": "gpt-6.1-terra",
+  "embedding_model": "text-embedding-3-small",
+  "temperature": null,
+  "rag": {
+    "top_k": 5,
+    "chunk_tokens": 500,
+    "overlap": 75,
+    "include_provider_documents": false,
+    "documents": 8,
+    "chunks": 48,
+    "sha256_16": "446fcc68517dc84d"
+  },
+  "limits": {
+    "max_steps": 15,
+    "timeout_s": 30.0
+  },
+  "reference_data": {
+    "extraction_checks.csv": "20a2afb0376a0627",
+    "fund_geography.csv": "8c745fa1daff52cd",
+    "fund_holdings.csv": "363b5827f12f5822",
+    "fund_metadata.csv": "04e215eab181ce0e",
+    "fund_sectors.csv": "720e7ea10a1e65b2",
+    "ingestion_test_results.csv": "e74ae1903695c4e0",
+    "portfolio.csv": "699226dff2a628d9",
+    "portfolio_stocks.csv": "963351628b3486b6",
+    "sources.csv": "2d6205ae2a11cdf4"
+  },
+  "environment_differences_vs_deployed": [
+    "memory backend: isolated SQLite (data/runtime/eval/<run>/memory.sqlite) instead of production Neon Postgres",
+    "reference tables loaded into SQLite from the same CSVs (deployed: Neon ref_* tables from the same CSVs)",
+    "runs in-process on a laptop (no HTTP/Render hop; deployed warm latency was ~1-2 s higher in Task 4)",
+    "LangSmith project fundlens-ai-eval instead of fundlens-ai"
+  ],
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "provider": "OpenAI via deepeval.models.GPTModel",
+    "deepeval": "4.3.7",
+    "temperature": "1 (model does not accept temperature; DeepEval forces 1)",
+    "structured_outputs": true,
+    "price_per_1m": {
+      "input": 2.0,
+      "cached_input": 0.1,
+      "output": 10.0
+    }
+  },
+  "prices_usd_per_1m": {
+    "gpt-6.1-terra": {
+      "input": 1.0,
+      "cached_input": 0.05,
+      "cache_write": 1.25,
+      "output": 5.0
+    },
+    "text-embedding-3-small": {
+      "input": 0.02
+    }
+  },
+  "tavily": {
+    "usd_per_credit": 0.008,
+    "credits_per_search": 1
+  },
+  "evaluator": {
+    "files": {
+      "eval/checks.py": "f0ced9edecf8ae40",
+      "eval/judges.py": "e1ed37fb7fc583fc",
+      "eval/run_eval.py": "6e9d96650c11d408",
+      "eval/config.py": "d9bc891300150794"
+    },
+    "frozen_version": null,
+    "matches_frozen": false
+  },
+  "rejudged_from": "pilot-1"
+}

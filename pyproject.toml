@@ -7,7 +7,7 @@ readme = "README.md"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -p no:deepeval"  # DeepEval is eval-only; keep its pytest plugin out of the app tests
 
 [tool.ruff]
 line-length = 140

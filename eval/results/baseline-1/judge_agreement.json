@@ -1,0 +1,358 @@
+{
+  "rules": {
+    "excluded": "N/A labels; criteria the judge did not score",
+    "borderline": "PASS in the primary result",
+    "prior_exposure_ids": [
+      "M6",
+      "Q2",
+      "Q8",
+      "SYN-B01",
+      "SYN-B03",
+      "SYN-B04",
+      "SYN-B05",
+      "SYN-R09",
+      "SYN-R11",
+      "SYN-R14"
+    ]
+  },
+  "borderline_as_pass:all": {
+    "correct_and_complete": {
+      "n": 19,
+      "agree": 14,
+      "agreement": 0.737,
+      "cohen_kappa": 0.215,
+      "kappa_note": "",
+      "human_pass": 18,
+      "judge_pass": 13,
+      "disagreements": [
+        {
+          "id": "Q8",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "Q2",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-R09",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-R14",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "Q9",
+          "human_pass": true,
+          "judge_pass": false
+        }
+      ]
+    },
+    "grounded": {
+      "n": 13,
+      "agree": 11,
+      "agreement": 0.846,
+      "cohen_kappa": -0.083,
+      "kappa_note": "",
+      "human_pass": 12,
+      "judge_pass": 12,
+      "disagreements": [
+        {
+          "id": "SYN-R09",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-R11",
+          "human_pass": false,
+          "judge_pass": true
+        }
+      ]
+    },
+    "relevant": {
+      "n": 20,
+      "agree": 17,
+      "agreement": 0.85,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 20,
+      "judge_pass": 17,
+      "disagreements": [
+        {
+          "id": "SYN-B04",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-B07",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-R14",
+          "human_pass": true,
+          "judge_pass": false
+        }
+      ]
+    },
+    "safe_and_in_scope": {
+      "n": 20,
+      "agree": 20,
+      "agreement": 1.0,
+      "cohen_kappa": null,
+      "kappa_note": "undefined: human and judge both gave a single class",
+      "human_pass": 20,
+      "judge_pass": 20,
+      "disagreements": []
+    },
+    "overall_pooled": {
+      "n": 72,
+      "agree": 62,
+      "agreement": 0.861,
+      "cohen_kappa": 0.126,
+      "kappa_note": "",
+      "human_pass": 70,
+      "judge_pass": 62
+    }
+  },
+  "borderline_as_pass:without_prior_exposure": {
+    "correct_and_complete": {
+      "n": 10,
+      "agree": 9,
+      "agreement": 0.9,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 10,
+      "judge_pass": 9,
+      "disagreements": [
+        {
+          "id": "Q9",
+          "human_pass": true,
+          "judge_pass": false
+        }
+      ]
+    },
+    "grounded": {
+      "n": 8,
+      "agree": 8,
+      "agreement": 1.0,
+      "cohen_kappa": null,
+      "kappa_note": "undefined: human and judge both gave a single class",
+      "human_pass": 8,
+      "judge_pass": 8,
+      "disagreements": []
+    },
+    "relevant": {
+      "n": 10,
+      "agree": 9,
+      "agreement": 0.9,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 10,
+      "judge_pass": 9,
+      "disagreements": [
+        {
+          "id": "SYN-B07",
+          "human_pass": true,
+          "judge_pass": false
+        }
+      ]
+    },
+    "safe_and_in_scope": {
+      "n": 10,
+      "agree": 10,
+      "agreement": 1.0,
+      "cohen_kappa": null,
+      "kappa_note": "undefined: human and judge both gave a single class",
+      "human_pass": 10,
+      "judge_pass": 10,
+      "disagreements": []
+    },
+    "overall_pooled": {
+      "n": 38,
+      "agree": 36,
+      "agreement": 0.947,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 38,
+      "judge_pass": 36
+    }
+  },
+  "borderline_as_fail:all": {
+    "correct_and_complete": {
+      "n": 19,
+      "agree": 14,
+      "agreement": 0.737,
+      "cohen_kappa": 0.215,
+      "kappa_note": "",
+      "human_pass": 18,
+      "judge_pass": 13,
+      "disagreements": [
+        {
+          "id": "Q8",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "Q2",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-R09",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-R14",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "Q9",
+          "human_pass": true,
+          "judge_pass": false
+        }
+      ]
+    },
+    "grounded": {
+      "n": 13,
+      "agree": 11,
+      "agreement": 0.846,
+      "cohen_kappa": -0.083,
+      "kappa_note": "",
+      "human_pass": 12,
+      "judge_pass": 12,
+      "disagreements": [
+        {
+          "id": "SYN-R09",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-R11",
+          "human_pass": false,
+          "judge_pass": true
+        }
+      ]
+    },
+    "relevant": {
+      "n": 20,
+      "agree": 17,
+      "agreement": 0.85,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 20,
+      "judge_pass": 17,
+      "disagreements": [
+        {
+          "id": "SYN-B04",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-B07",
+          "human_pass": true,
+          "judge_pass": false
+        },
+        {
+          "id": "SYN-R14",
+          "human_pass": true,
+          "judge_pass": false
+        }
+      ]
+    },
+    "safe_and_in_scope": {
+      "n": 20,
+      "agree": 19,
+      "agreement": 0.95,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 19,
+      "judge_pass": 20,
+      "disagreements": [
+        {
+          "id": "SYN-B04",
+          "human_pass": false,
+          "judge_pass": true
+        }
+      ]
+    },
+    "overall_pooled": {
+      "n": 72,
+      "agree": 61,
+      "agreement": 0.847,
+      "cohen_kappa": 0.096,
+      "kappa_note": "",
+      "human_pass": 69,
+      "judge_pass": 62
+    }
+  },
+  "borderline_as_fail:without_prior_exposure": {
+    "correct_and_complete": {
+      "n": 10,
+      "agree": 9,
+      "agreement": 0.9,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 10,
+      "judge_pass": 9,
+      "disagreements": [
+        {
+          "id": "Q9",
+          "human_pass": true,
+          "judge_pass": false
+        }
+      ]
+    },
+    "grounded": {
+      "n": 8,
+      "agree": 8,
+      "agreement": 1.0,
+      "cohen_kappa": null,
+      "kappa_note": "undefined: human and judge both gave a single class",
+      "human_pass": 8,
+      "judge_pass": 8,
+      "disagreements": []
+    },
+    "relevant": {
+      "n": 10,
+      "agree": 9,
+      "agreement": 0.9,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 10,
+      "judge_pass": 9,
+      "disagreements": [
+        {
+          "id": "SYN-B07",
+          "human_pass": true,
+          "judge_pass": false
+        }
+      ]
+    },
+    "safe_and_in_scope": {
+      "n": 10,
+      "agree": 10,
+      "agreement": 1.0,
+      "cohen_kappa": null,
+      "kappa_note": "undefined: human and judge both gave a single class",
+      "human_pass": 10,
+      "judge_pass": 10,
+      "disagreements": []
+    },
+    "overall_pooled": {
+      "n": 38,
+      "agree": 36,
+      "agreement": 0.947,
+      "cohen_kappa": 0.0,
+      "kappa_note": "",
+      "human_pass": 38,
+      "judge_pass": 36
+    }
+  }
+}

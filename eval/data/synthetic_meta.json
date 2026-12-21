@@ -1,0 +1,11 @@
+{
+  "generator": "deepeval.synthesizer.Synthesizer",
+  "model": "gpt-6.1-sol",
+  "rag_contexts": 17,
+  "rag_candidates": 17,
+  "behavior_candidates": 8,
+  "cost_usd": 0.2287,
+  "calls": 96,
+  "input_tokens": 59303,
+  "output_tokens": 11007
+}
