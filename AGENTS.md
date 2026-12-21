@@ -6,24 +6,26 @@ Guidance for coding agents (and humans) changing this repository. Read this befo
 
 FundLens AI is an agentic RAG assistant that explains one user's (fictional) index-fund portfolio: totals, look-through company exposure, overlap, costs and what-if scenarios. It never gives buy/sell advice or predicts returns. Specification and design: `README.md` Tasks 1–3. Data reference: `data/DATA_DICTIONARY.md`.
 
-## Architecture (v0)
+## Architecture (v2: Task 6)
 
 ```
 app/static/ (HTML/CSS/JS) ──► app/main.py (FastAPI: /api/chat, /api/health, /api/threads, /api/preferences)
                                    │
                                    ▼
-                     app/agent.py (LangGraph StateGraph)
+                     app/agent.py (LangGraph StateGraph; run_turn never raises: timeouts, step limits, errors → safe answer)
    start ─► deterministic | agent ⇄ tools ─► validate ─► remember ─► END
-                                   │
+                                   │      (model sees the whole current turn + whole earlier turns: trimmed_history)
             app/tools.py: get_portfolio, analyze_portfolio, simulate_investment   ──► app/analytics.py (pure Python math)
-                          search_fund_documents                                     ──► app/rag/ (chunking, Qdrant local index)
+                          calculate (difference / bp, percent change, ratio, sum) ──► app/analytics.derive
+                          search_fund_documents                                     ──► app/rag/ (hybrid: Qdrant dense + BM25, RRF)
                           search_live_fund_data                                     ──► Tavily (external)
                                    │
             app/data.py: CSVs in data/ ──► ref_* tables (SQLite / Neon Postgres) ──► in-memory ReferenceData
             app/memory.py: LangGraph checkpointer (threads) + store (user preferences), SQLite or Postgres
 ```
 
-- **Numbers only come from `app/analytics.py`.** The LLM never computes. Keep analytics deterministic and side-effect free.
+- **Numbers come from tools, never from the model's own arithmetic.** Portfolio figures and what-ifs come from `app/analytics.py`; dated fund figures may be quoted from retrieved documents with their date; any derived number (difference, basis points, percent change, ratio, sum) comes from `calculate` (`analytics.derive`). `calculate` records the inputs' provenance but cannot verify they were read correctly. Keep analytics deterministic and side-effect free.
+- **Retrieval:** `RAG_RETRIEVAL_MODE` = `hybrid` (default since Task 6 V1), `dense` (reproduces the Task 5 baseline) or `bm25`. BM25 is built in memory from the chunks stored in Qdrant, so no rebuild is needed when switching.
 - **Data pipeline** (offline, separate from the app): `scripts/reference_data.py` → `data/*.csv` and `data/knowledge/*.md`; `scripts/validate_data.py`; `scripts/test_ingestion.py`.
 - **Persistence:** `DATABASE_URL` set (Postgres) → PostgresSaver/PostgresStore and Postgres reference tables. Otherwise SQLite in `data/runtime/`.
 - **Vector index:** Qdrant embedded mode at `data/index/qdrant`, built by `scripts/build_index.py`. Embedded mode allows **one process**: stop the server before rebuilding, and run uvicorn with a single worker.

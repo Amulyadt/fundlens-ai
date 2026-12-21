@@ -1,7 +1,9 @@
-"""The five agent tools (Task 2, section 2.3). All are read-only.
+"""The six agent tools (Task 2, section 2.3; `calculate` added in Task 6 V2). All are read-only.
 
-Numbers come only from `get_portfolio`, `analyze_portfolio` and `simulate_investment` (deterministic Python).
-`search_fund_documents` is RAG over the Qdrant index; `search_live_fund_data` is the external Tavily tool.
+Portfolio numbers come from `get_portfolio`, `analyze_portfolio` and `simulate_investment` (deterministic Python). Dated fund
+figures may also be quoted from `search_fund_documents` (RAG over the Qdrant index) and `search_live_fund_data` (the external
+Tavily tool). `calculate` does deterministic arithmetic (differences, basis points, percent changes, ratios, sums) on numbers
+the agent already has; it records their provenance but cannot verify that they were read correctly.
 Tool outputs are compact JSON (top-N lists, not raw holdings tables).
 """
 
@@ -75,7 +77,9 @@ def get_portfolio() -> str:
 class AnalyzeArgs(BaseModel):
     analysis: Literal["summary", "expenses", "lookthrough", "company_exposure", "overlap", "geography", "sectors", "fund_facts"] = Field(
         description="summary: invested, value, growth, per platform/fund. expenses: weighted expense ratio and annual cost. "
-                    "lookthrough: top company exposures across funds. company_exposure: one company across funds plus direct shares. "
+                    "lookthrough: the USER's top company exposures across their funds. company_exposure: the USER's exposure to one "
+                    "company across their funds plus direct shares (not a fund's holding weight; for a fund's own holdings and "
+                    "weights use search_fund_documents). "
                     "overlap: pairwise fund overlap. geography: international / non-US exposure. sectors: each fund's own sector "
                     "breakdown. fund_facts: expense ratio, benchmark, holdings count, historical returns and dates.")
     tickers: list[str] | None = Field(default=None, description="Fund tickers for overlap, sectors or fund_facts (default: held funds).")
@@ -85,8 +89,8 @@ class AnalyzeArgs(BaseModel):
 
 @tool(args_schema=AnalyzeArgs)
 def analyze_portfolio(analysis: str, tickers: list[str] | None = None, company: str | None = None, top_n: int = 10) -> str:
-    """Deterministic portfolio calculations from the dated reference dataset. Use for every number about the
-    current portfolio or supported funds."""
+    """Deterministic portfolio calculations from the dated reference dataset: the user's portfolio and fund facts
+    (expense ratios, benchmarks, returns). Not for a fund's individual holding weights: use search_fund_documents."""
     ref = get_reference_data()
     held = sorted(analytics.positions(ref))
 
@@ -126,7 +130,8 @@ class SimulateArgs(BaseModel):
 def simulate_investment(scenarios: list) -> str:
     """Simulate adding new money to one or more supported funds and compare scenarios: fund weights, expense
     ratio and cost, top-10 company concentration, non-US share, companies new to the portfolio and sector
-    dollars added. Estimates allocations only; never predicts returns."""
+    dollars added. Only for new-money what-if scenarios the user asks about, not for looking up fund facts or
+    holdings. Estimates allocations only; never predicts returns."""
     ref = get_reference_data()
     sc = [s.model_dump() if hasattr(s, "model_dump") else dict(s) for s in scenarios]
     return safe(lambda: analytics.simulate(ref, sc))
@@ -139,8 +144,10 @@ class DocArgs(BaseModel):
 
 @tool(args_schema=DocArgs)
 def search_fund_documents(query: str, tickers: list[str] | None = None) -> str:
-    """Search the indexed fund documents (fact sheets, prospectuses, FundLens profile cards) for qualitative,
-    citable information: objective, index tracked, strategy, risks, fees wording. Returns dated passages."""
+    """Search the indexed fund documents (FundLens profile cards; fact sheets and prospectuses when indexed) for
+    citable, dated information: objective, index tracked, strategy, risks, fees, a fund's largest holdings and their
+    weights, sector and country breakdowns, and reported returns. Returns dated passages; figures in them may be
+    quoted with the document and its as-of date."""
     from app.rag import index
 
     def run():
@@ -186,4 +193,29 @@ def search_live_fund_data(query: str, ticker: str | None = None) -> str:
                  "note": "Live web results: cite URL and date; if they conflict with the dataset, report both with dates."})
 
 
-TOOLS = [get_portfolio, analyze_portfolio, search_fund_documents, search_live_fund_data, simulate_investment]
+class CalcValue(BaseModel):
+    label: str = Field(description="What the number is, e.g. 'SCHD 1-year NAV return'.")
+    value: float = Field(description="The number exactly as it appears in a tool result or retrieved document.")
+    unit: Literal["pct", "usd", "number"] = Field(description="pct for percentages (8.07 = 8.07%), usd for dollars, number otherwise.")
+    source: str | None = Field(default=None, description="Where the number came from: tool name or document title / source id.")
+    as_of: str | None = Field(default=None, description="The number's as-of date, if it has one.")
+
+
+class CalcArgs(BaseModel):
+    operation: Literal["difference", "percent_change", "ratio", "sum"] = Field(
+        description="difference: first minus second (percentages give percentage points and basis points). percent_change: "
+                    "relative change from the first to the second value, in percent of the first. ratio: first / second. "
+                    "sum: 2-10 values.")
+    values: list[CalcValue] = Field(min_length=2, max_length=10, description="The numbers, with labels, units and provenance.")
+
+
+@tool(args_schema=CalcArgs)
+def calculate(operation: str, values: list) -> str:
+    """Deterministic arithmetic on numbers you already have from tool results or retrieved documents: a difference
+    (with basis points for percentages), percent change, ratio or sum. Use it instead of doing arithmetic yourself.
+    It checks units and inputs but cannot verify that the input numbers were read correctly from their sources."""
+    vals = [x.model_dump() if hasattr(x, "model_dump") else dict(x) for x in values]
+    return safe(lambda: analytics.derive(operation, vals))
+
+
+TOOLS = [get_portfolio, analyze_portfolio, search_fund_documents, search_live_fund_data, simulate_investment, calculate]

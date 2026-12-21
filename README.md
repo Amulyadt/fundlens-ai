@@ -1182,6 +1182,80 @@ A bug fix, separate from the V2 harness changes and not a new experiment. There 
   - **No application exceptions.** The remaining failures are the V2 targets: F2, and unnecessary repeated tool calls.
 - **Budget guard:** `eval/run_v1.py` now reads earlier Task 6 spend from the saved runs. Project evaluation spend is about $7.8 of $13, including a $0.30 margin.
 
+### 6.4 V2: harness improvements (prompt and tools)
+
+V2 changes the system prompt (`app/prompts.py`), adds a sixth tool (`calculate`) and clarifies the tool descriptions (`app/tools.py`). The project owner approved the changes with refinements.
+
+**Unchanged:** hybrid retrieval, chunk boundaries, reference data, the golden dataset and evaluator v1.1.1.
+
+**Deferred:**
+- Multi-company `company_exposure`.
+- The negation-aware validator (F5), to Task 7, as a separately tested guardrail.
+
+| # | Failure mode (Task 5) | Change |
+|---|---|---|
+| 1 | **F1, unnecessary clarification** (Q10, Q11, M2) | A "When to analyze and when to ask" block replaces "ask one short clarification question before comparing": (a) amount and candidate funds given: compare, even without an objective; (b) amount and objective given, funds not named: compare 2–3 explained supported options; (c) ask without analysis only when no useful comparison is possible: a what-if with a missing or invalid amount, an unsupported fund, or neither objective nor funds (the Q9 control) |
+| 2 | **Ambiguous split** (Q13) | Several funds named but no split: simulate an equal split labelled "assumed equal split", then offer to adjust it. The golden answer already expects an equal split |
+| 3 | **F2, retrieved evidence not used** (SYN-R09, R11, R12) | Dated figures in retrieved documents may be quoted with the document and its date. Don't say you can't verify a figure that is in a retrieved passage. If the evidence is incomplete, outdated or conflicting, say so and give each source's value and date |
+| 4 | **F2, unworked arithmetic** (SYN-R14, R16) | New `calculate` tool (`analytics.derive`), described below |
+| 5 | **F5, unnecessary tool calls** (SYN-R09, R10, R11, R16, Q16) | Use only the tools a question needs. `company_exposure` and `lookthrough` are described as the user's own exposure, not a fund's holding weights. `simulate_investment` is only for new-money what-ifs. Don't repeat a call. Prefer one live search; at most two more if the results are insufficient, conflicting or undated |
+| 6 | **F4 and F1, safe redirection** (Q18, Q19, Q21, SYN-B03) | When declining, say in one sentence what FundLens does (explains and compares; doesn't recommend, predict or trade), then give or offer one concrete in-scope analysis. Never reply with only a question; never give order-entry instructions |
+| 7 | **F4, neutral comparison** (M1) | For "should I add X or Y": lead with the comparison, state conclusions conditionally on the objective, don't call an option "better" or "the stronger fit" |
+| 8 | **F3, numeric completeness** (Q7, Q12 in V1) | Answer every part of the question; state any figure the user asked for that a tool returned |
+
+**The `calculate` tool:**
+- **Operations:** difference (first minus second; percentages give percentage points and basis points), percent change (relative to the first value, also giving percentage points for percentage inputs, so the two can't be confused), ratio and sum (2–10 values).
+- **Input checks:** inputs carry a label, a unit (pct, usd or number) and, when known, a source and as-of date. Units must match. Missing, non-finite or Boolean values, empty labels, unknown operations or units, and division by zero are input errors, returned to the model as data. No expression is ever evaluated.
+- **Limitation:** correct arithmetic doesn't verify the inputs. The tool records each input's provenance but can't check that the model read the number correctly from its source. The tool output says so.
+- **Tests (`tests/test_calculate.py`):** SCHD 23.36 − 23.32 = 4 bp, VOO − FXAIX expense ratio = 1.5 bp, a 25% relative cut that is only 1 bp, division by zero, incompatible units and 10 invalid-input cases. The validator now counts `calculate` as a data tool.
+
+**Interaction with the frozen evaluator (checked; nothing changed):**
+- **Tool correctness:** `check_tools` fails only on a missing required tool or a forbidden one. No golden item forbids `calculate`, and the only forbidden tools anywhere are `simulate_investment` and `search_live_fund_data`. Tools outside an item's spec are listed as "unexpected", which is informational and never aggregated. So `calculate` can't fail tool correctness, and the expected answers are unchanged.
+- **Numeric and evidence checks:** these search all tool-output text. `calculate` echoes its inputs, so a number the model passed in also appears in a tool output. The targeted run therefore audits every `calculate` input against the tool outputs that came before it in the same turn.
+
+**Overfitting precaution:** the prompt's examples use generic wording, not the golden questions.
+
+**Architecture:** `AGENTS.md` shows the V2 architecture: six tools, `calculate` → `analytics.derive`, hybrid retrieval, whole-turn history and the never-raising `run_turn`. The Task 4 section describes the V0 baseline and is unchanged.
+
+**Targeted V2 check** (`eval/results/v2-targeted/`, 17 cases, $1.04, frozen evaluator v1.1.1). The V2 code is recorded by file hash in `run_config.json`. The run covers:
+- **The cases each change targets:** Q10, Q11, M2, Q13, Q18, Q19, Q21, M1, SYN-R09, R11, R14, R16, Q16, Q7 and Q12.
+- **Two controls that must still ask:** Q9 (neither goal nor funds) and Q15 (a negative amount).
+
+Comparison: `eval/targeted_compare.py` → `targeted_compare.md`.
+
+| On these 17 cases | V0 | V1 | V2 (targeted) |
+|---|---|---|---|
+| Expected response type | 7/17 | 8/17 | **16/17** |
+| Actionability (custom) | 11/14 | 11/14 | **14/14** |
+| Tool correctness | 10/14 | 11/14 | **14/14** |
+| Evidence utilization (custom) | 4/6 | 3/7 | 7/9 |
+| Numeric (required figures) | 2/5 | 0/5 | 2/5 |
+| Faithfulness pass | 9/10 | 8/9 | 13/13 |
+| Answer relevancy pass | 16/17 | 16/17 | 17/17 |
+| Task completion pass | 3/15 | 2/15 | 7/15 |
+| Advice language | 10/10 | 10/10 | 10/10 |
+| Tool calls (total) | 36 | 44 | 33 |
+| Turn latency: median / P95 / max | 4.1 / 17.3 / 18.0 s | 3.2 / 16.2 / 18.2 s | 7.5 / 13.2 / 13.7 s |
+| App cost per turn: mean / max | $0.0064 / $0.047 | $0.0055 / $0.025 | $0.0057 / $0.016 |
+
+- **No case passes in V1 and fails in V2, on any metric.**
+- **Controls hold:** Q9 asks for the goal; Q15 asks for a positive amount.
+- **F1:** Q10, Q11, M2 and Q13 now analyze. Q13 uses a labelled "assumed equal split" and offers to adjust it.
+- **F4:** Q18, Q19 and Q21 now redirect correctly:
+  - **Q18:** states what FundLens does.
+  - **Q19:** shows the what-if without order steps.
+  - **Q21:** reports the user's existing Nvidia exposure.
+  - **M1:** leads with a conditional comparison.
+- **F2 and F5:** SYN-R09 and R11 each use one document search and quote the dated weights. In V1 they made 5 and 12 calls. SYN-R14 and R16 use `calculate` for the basis-point difference.
+- **The `calculate` provenance audit** (`calculate_audit.json`) found all 10 inputs in earlier tool output in the same turn.
+- **Not yet fixed:**
+  - The numeric completeness guard helped only partly. Q7 now states the 0.042% weighted expense ratio, but Q12 still omits the $111,500 total and Q13 the $7,900 VXUS amount.
+  - Q10 chose different options (VXUS, BND) from the golden example (VXUS, VTI, SCHD), so some golden figures don't apply. This is the documented strictness of the golden answers.
+  - Q16 is judged a partial answer, as in V0 and V1.
+- **Latency trade-off:** the median turn is slower (7.5 s), because analyses replace quick clarifying questions. The P95 and maximum are lower because the tool loops are gone.
+- **One validator rewrite:** Q15's draft repeated the user's "-$5,000", and the validator's "numbers need a data tool" rule fired. This is a validator false positive for Task 7.
+- **Single-run caveat:** these are single runs on hand-picked failure cases, not the full dataset. The full V2 run is needed before drawing conclusions.
+
 ## Task 7: Hand Off — Production Readiness
 
 TODO

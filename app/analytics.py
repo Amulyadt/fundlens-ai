@@ -10,6 +10,7 @@ Conventions (see data/DATA_DICTIONARY.md):
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 
 from app.data import SUPPORTED_TICKERS, ReferenceData
@@ -286,3 +287,70 @@ def simulate(ref: ReferenceData, scenarios: list[dict]) -> dict:
                          "non_us_share_pct": geography(ref, base)["non_us_share_pct"]},
             "scenarios": out,
             "caveat": "Allocation estimates from dated holdings; not a prediction of returns. Holdings dates differ by fund."}
+
+
+# ------------------------------------------------------------------- derived arithmetic (Task 6 V2)
+CALC_OPERATIONS = ("difference", "percent_change", "ratio", "sum")
+CALC_UNITS = ("pct", "usd", "number")
+CALC_NOTE = ("Arithmetic only. The inputs are as supplied by the assistant from earlier tool results or documents; a correct "
+             "calculation does not verify that the inputs were extracted correctly. Cite each input's source and date.")
+
+
+def _r6(x: float) -> float:
+    return round(x, 6) + 0.0  # + 0.0 turns -0.0 into 0.0
+
+
+def derive(operation: str, values: list[dict]) -> dict:
+    """Deterministic difference, percent change, ratio or sum of labelled values, with their provenance.
+
+    values: [{label, value, unit ('pct' | 'usd' | 'number'), source?, as_of?}]. All units must match.
+    - difference: values[0] - values[1]. For 'pct' inputs the result is in percentage points, plus basis points (x 100).
+    - percent_change: relative change from values[0] to values[1], (b - a) / |a| x 100, in percent of the starting value.
+      For 'pct' inputs the percentage-point difference and basis points are given too, so the two are never confused.
+    - ratio: values[0] / values[1] (dimensionless).
+    - sum: 2 to 10 values.
+    Raises InputError for an unknown operation or unit, the wrong number of values, mixed units, missing or non-finite
+    values, empty labels and division by zero. Unknown is never treated as zero."""
+    if operation not in CALC_OPERATIONS:
+        raise InputError(f"Unknown operation '{operation}'. Use one of {', '.join(CALC_OPERATIONS)}.")
+    if not isinstance(values, list) or not 2 <= len(values) <= 10:
+        raise InputError("Provide between 2 and 10 values.")
+    if operation != "sum" and len(values) != 2:
+        raise InputError(f"'{operation}' needs exactly 2 values (got {len(values)}).")
+    rows = []
+    for v in values:
+        label, value, unit = (v.get("label") or "").strip(), v.get("value"), v.get("unit")
+        if not label:
+            raise InputError("Every value needs a label, e.g. 'SCHD 1-year NAV return'.")
+        if unit not in CALC_UNITS:
+            raise InputError(f"Unknown unit '{unit}' for '{label}'. Use one of {', '.join(CALC_UNITS)}.")
+        if value is None or isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise InputError(f"'{label}' has no valid numeric value; an unknown value cannot be used (it is not zero).")
+        row = {"label": label, "value": float(value), "unit": unit}
+        row |= {k: v[k] for k in ("source", "as_of") if v.get(k)}  # provenance kept when given; empty fields omitted
+        rows.append(row)
+    units = {r["unit"] for r in rows}
+    if len(units) > 1:
+        raise InputError(f"Incompatible units {sorted(units)}: all values must share one unit.")
+    unit = rows[0]["unit"]
+    a, b = rows[0]["value"], rows[-1]["value"]
+    out: dict = {"operation": operation}
+    if operation == "difference":
+        d = a - b
+        out |= {"result": _r6(d), "unit": "percentage_points" if unit == "pct" else unit, "formula": f"{a:g} - {b:g}"}
+        if unit == "pct":
+            out["basis_points"] = _r6(d * 100)
+    elif operation == "percent_change":
+        if a == 0:
+            raise InputError(f"Percent change from zero is undefined ('{rows[0]['label']}' is 0).")
+        out |= {"result": _r6((b - a) / abs(a) * 100), "unit": "percent_of_starting_value", "formula": f"({b:g} - {a:g}) / |{a:g}| x 100"}
+        if unit == "pct":
+            out |= {"percentage_points": _r6(b - a), "basis_points": _r6((b - a) * 100)}
+    elif operation == "ratio":
+        if b == 0:
+            raise InputError(f"Division by zero: '{rows[1]['label']}' is 0.")
+        out |= {"result": _r6(a / b), "unit": "ratio", "formula": f"{a:g} / {b:g}"}
+    else:
+        out |= {"result": _r6(sum(r["value"] for r in rows)), "unit": unit, "formula": " + ".join(f"{r['value']:g}" for r in rows)}
+    out |= {"inputs": rows, "note": CALC_NOTE}
+    return out

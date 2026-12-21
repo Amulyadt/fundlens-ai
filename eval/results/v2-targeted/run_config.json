@@ -1,0 +1,35 @@
+{
+  "run_id": "v2-targeted",
+  "rag_retrieval_mode": "hybrid",
+  "rag_top_k": 5,
+  "rag_candidate_k": 20,
+  "rag_rrf_k": 60,
+  "budget_usd": 13.0,
+  "prior_project_spend_usd": 7.7576,
+  "reuse_preloaded_from": "eval/results/v1-retrieval-1/retrieval_compare.json",
+  "reuse_preloaded_judgments": 30,
+  "runner": "eval/run_v1.py -> eval/run_eval.py (frozen v1.1.1)",
+  "note": "summary.json cost_usd.budget_usd shows the frozen evaluator's constant (6.00); the approved budget is above",
+  "segments": [
+    {
+      "judge_calls_fresh": 60,
+      "judge_calls_reused": 12,
+      "spend_usd": 1.043,
+      "app_exceptions": [],
+      "stopped": null
+    }
+  ],
+  "earlier_segments_spend_usd": 0.0,
+  "project_spend_after_usd": 8.8006,
+  "app_code": {
+    "git_commit": "6d8ec32 plus uncommitted V2 changes",
+    "sha256_16": {
+      "app/prompts.py": "be10c0f8a8ce4267",
+      "app/tools.py": "a48cdbf1b90f872c",
+      "app/analytics.py": "27f5b333a91bf31f",
+      "app/agent.py": "b4b0d495fdd4e927",
+      "app/rag/index.py": "c8bd97c3271f63b3",
+      "app/config.py": "2520d8412eef44c0"
+    }
+  }
+}

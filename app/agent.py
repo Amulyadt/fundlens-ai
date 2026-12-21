@@ -50,7 +50,7 @@ NUMBER = re.compile(r"\$\s?\d|\d(?:\.\d+)?\s?%")
 DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b|\bas of\b|\b(?:January|February|March|April|May|June|July|August|September|October|"
                   r"November|December) \d{1,2},? 20\d\d\b", re.I)
 DATED_KEYS = ('"as_of"', '"holdings_dates"', '"effective_date"', '"published_date"', '"performance_as_of"')
-DATA_TOOLS = {"analyze_portfolio", "simulate_investment", "search_fund_documents", "search_live_fund_data"}
+DATA_TOOLS = {"analyze_portfolio", "simulate_investment", "search_fund_documents", "search_live_fund_data", "calculate"}
 
 
 def text_of(msg) -> str:

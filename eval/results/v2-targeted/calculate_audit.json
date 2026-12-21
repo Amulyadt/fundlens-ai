@@ -1,0 +1,109 @@
+{
+ "run_id": "v2-targeted",
+ "calculate_inputs": 10,
+ "found_in_earlier_tool_output": 10,
+ "not_found": [],
+ "rows": [
+  {
+   "id": "Q12",
+   "turn": 1,
+   "operation": "difference",
+   "label": "Top 10 share after investment",
+   "value": 35.5,
+   "source": "simulate_investment",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q12",
+   "turn": 1,
+   "operation": "difference",
+   "label": "Top 10 share before investment",
+   "value": 37.17,
+   "source": "simulate_investment",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q16",
+   "turn": 1,
+   "operation": "difference",
+   "label": "TSMC November weight",
+   "value": 3.98,
+   "source": "FundLens profile card VXUS holdings",
+   "as_of": "2026-11-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q16",
+   "turn": 1,
+   "operation": "difference",
+   "label": "TSMC September weight",
+   "value": 4.3,
+   "source": "Vanguard VXUS fact sheet",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q16",
+   "turn": 1,
+   "operation": "difference",
+   "label": "Samsung November weight",
+   "value": 1.59,
+   "source": "FundLens profile card VXUS holdings",
+   "as_of": "2026-11-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q16",
+   "turn": 1,
+   "operation": "difference",
+   "label": "Samsung September weight",
+   "value": 2.3,
+   "source": "Vanguard VXUS fact sheet",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R14",
+   "turn": 1,
+   "operation": "difference",
+   "label": "SCHD one-year NAV total return",
+   "value": 23.36,
+   "source": "FundLens profile card: SCHD, Performance",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R14",
+   "turn": 1,
+   "operation": "difference",
+   "label": "SCHD one-year market-price total return",
+   "value": 23.32,
+   "source": "FundLens profile card: SCHD, Performance",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R16",
+   "turn": 1,
+   "operation": "difference",
+   "label": "VOO prospectus total annual operating expenses",
+   "value": 0.03,
+   "source": "FundLens profile card: VOO, Fund facts",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R16",
+   "turn": 1,
+   "operation": "difference",
+   "label": "FXAIX prospectus total annual operating expenses",
+   "value": 0.015,
+   "source": "FundLens profile card: FXAIX, Fund facts",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  }
+ ],
+ "method": "exact numeric match (6 decimals) against numbers in tool outputs earlier in the same turn; a miss is a flag for review, not proof of an invented input (e.g. a value restated in other units)"
+}

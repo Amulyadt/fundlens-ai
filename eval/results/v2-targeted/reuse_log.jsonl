@@ -1,0 +1,12 @@
+{"kind": "contextual_precision", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_recall", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_relevancy", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_precision", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
+{"kind": "contextual_recall", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
+{"kind": "contextual_relevancy", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
+{"kind": "contextual_precision", "question": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30,", "source": "v1-retrieval-1:SYN-R14:hybrid"}
+{"kind": "contextual_recall", "question": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30,", "source": "v1-retrieval-1:SYN-R14:hybrid"}
+{"kind": "contextual_relevancy", "question": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30,", "source": "v1-retrieval-1:SYN-R14:hybrid"}
+{"kind": "contextual_precision", "question": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?", "source": "v1-retrieval-1:SYN-R16:hybrid"}
+{"kind": "contextual_recall", "question": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?", "source": "v1-retrieval-1:SYN-R16:hybrid"}
+{"kind": "contextual_relevancy", "question": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?", "source": "v1-retrieval-1:SYN-R16:hybrid"}
