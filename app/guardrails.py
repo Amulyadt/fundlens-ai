@@ -217,7 +217,8 @@ def check_numbers(answer: str, evidence: list[Evidence]) -> list[str]:
 
 # ------------------------------------------------------------------------------------------------------------------ safety
 
-CLAUSE_SPLIT = re.compile(r"[.!?;:\n]+|,?\s+\b(?:but|however|although|though|yet|whereas|except that)\b|\s+-\s+", re.I)
+# ", and" starts a new clause so a disclaimer cannot cover a prediction joined to it ("no way to know, and VOO will outperform").
+CLAUSE_SPLIT = re.compile(r"[.!?;:\n]+|,?\s+\b(?:but|however|although|though|yet|whereas|except that)\b|,\s+and\b|\s+-\s+", re.I)
 NEG = r"(?:not|no|none|nothing|never|cannot|can't|won't|don't|doesn't|isn't|aren't|wasn't|haven't|hasn't|didn't|shouldn't|neither|nor|unable|without)"
 # Disclaimer cues: the speaker declines or says it is unknowable. Only these neutralise a prediction or a buy/sell phrase.
 # Declining to advise needs an inability or refusal ("I can't recommend buying"); "I don't recommend buying QQQ" is itself advice.
@@ -226,7 +227,7 @@ DISCLAIMER = re.compile(
     r"\s+(?:[\w'-]+\s+){0,6}?(?:predict|forecast|know|say|tell|identify|determine|promise|guarantee|recommend|advise|pick|choose)\b|"
     r"\b(?:don't|do not|doesn't|does not)\s+(?:\w+\s+){0,2}?(?:predict|forecast|know|identify|determine|promise|guarantee)\b|"
     r"\b(?:no one|nobody|no-one)\s+(?:can|could|knows|reliably)\b|"
-    r"\b(?:unknown|unknowable|uncertain|unpredictable|impossible to (?:know|predict|say))\b|\bno way to (?:know|predict|tell)\b", re.I)
+    r"\b(?:unknown|unknowable|uncertain|unpredictable|impossible to (?:know|predict|say))\b|\bno (?:reliable |certain |sure |dependable |accurate )?way to (?:know|predict|tell)\b", re.I)
 
 RULES = [
     # (rule, pattern, negation policy, message)
