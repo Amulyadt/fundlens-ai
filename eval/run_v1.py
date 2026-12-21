@@ -31,8 +31,22 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 BUDGET_USD = 13.00  # total project evaluation budget approved by the project owner (Task 6, 2026-12-20)
-PRIOR_SPEND_USD = 5.30  # tracked before this runner: synthesis 0.23, pilots 0.41, baseline 2.60, v1.1 rescore 0.42,
-#                         retrieval comparison 1.41 (= 5.07), plus a margin for small untracked smoke runs
+TASK5_SPEND_USD = 3.67  # before Task 6: synthesis 0.23, pilots 0.41, baseline 2.60, v1.1 rescore 0.42 (re-derive 0)
+UNTRACKED_MARGIN_USD = 0.30  # small smoke runs, a plumbing check and the part of a crashed segment that was never saved
+
+
+def prior_spend(results: Path, current: str) -> float:
+    """Project evaluation spend before this run: Task 5 plus every Task 6 run saved under eval/results (read from disk, so the
+    guard cannot go stale). A run directory counts through retrieval_compare.json or, for run_v1 runs, summary.json."""
+    total = TASK5_SPEND_USD + UNTRACKED_MARGIN_USD
+    for d in sorted(results.iterdir()):
+        if d.name == current:
+            continue
+        if (d / "retrieval_compare.json").exists():
+            total += json.loads((d / "retrieval_compare.json").read_text())["cost_usd"]["total"]
+        if (d / "run_config.json").exists() and (d / "summary.json").exists():
+            total += json.loads((d / "summary.json").read_text())["cost_usd"]["eval_total"]
+    return total
 MARGIN_USD = 0.25  # stop this far below the budget: one case costs at most ~0.10
 CONTEXTUAL = {"contextual_precision", "contextual_recall", "contextual_relevancy"}
 PRELOAD = ROOT / "eval/results/v1-retrieval-1/retrieval_compare.json"
@@ -58,6 +72,7 @@ def main() -> None:
 
     out = R.RESULTS / a.run_id
     out.mkdir(parents=True, exist_ok=True)
+    PRIOR_SPEND_USD = prior_spend(R.RESULTS, a.run_id)
     reuse_log = out / "reuse_log.jsonl"
     state = {"app_usd": 0.0, "app_errors_in_row": 0, "reused": 0, "fresh": 0}
     cfg_path, cases_path = out / "run_config.json", out / "cases.jsonl"
@@ -155,7 +170,7 @@ def main() -> None:
     assert s.rag_retrieval_mode == a.retrieval_mode, "RAG_RETRIEVAL_MODE did not reach the app settings"
     config = {"run_id": a.run_id, "rag_retrieval_mode": s.rag_retrieval_mode, "rag_top_k": s.rag_top_k,
               "rag_candidate_k": s.rag_candidate_k, "rag_rrf_k": s.rag_rrf_k, "budget_usd": BUDGET_USD,
-              "prior_project_spend_usd": PRIOR_SPEND_USD, "reuse_preloaded_from": str(PRELOAD.relative_to(ROOT)) if cache else None,
+              "prior_project_spend_usd": round(PRIOR_SPEND_USD, 4), "reuse_preloaded_from": str(PRELOAD.relative_to(ROOT)) if cache else None,
               "reuse_preloaded_judgments": len(cache), "runner": "eval/run_v1.py -> eval/run_eval.py (frozen v1.1.1)",
               "note": "summary.json cost_usd.budget_usd shows the frozen evaluator's constant (6.00); the approved budget is above",
               "segments": (previous or {}).get("segments", []), "earlier_segments_spend_usd": round(earlier_run_usd, 4)}

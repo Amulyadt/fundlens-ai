@@ -1154,6 +1154,34 @@ Compare with `eval/compare_runs.py baseline-1-v1.1.1 v1-1 --kind app` (`compare_
 - **Why this reuse is legitimate:** DeepEval's contextual metrics don't read the answer text.
 - **Not reused:** no judgment was reused across different inputs or from V0.
 
+### 6.3 V1.1: application bug fix (history trimming and error handling)
+
+A bug fix, separate from the V2 harness changes and not a new experiment. There is no full evaluation for V1.1. The next full run (V2) includes it.
+
+- **`trimmed_history` (`app/agent.py`):**
+  - The model always sees the whole current turn: the user's request plus every tool call and result since then.
+  - Earlier turns are added newest first, each kept whole, while they fit in about 12 messages.
+  - A validator note belongs to its turn and no longer counts as a new one.
+  - A final pass drops tool calls without results and results without calls. These can come from a turn interrupted by a timeout or error, and OpenAI rejects both.
+  - The bug: V0's last-12 slice could cut off the current request and send an orphaned tool result.
+- **Graceful errors:** `run_turn` now catches any unexpected exception and logs it on the server. The user sees "Sorry, something went wrong on my side while preparing this answer, so I won't guess…" with status `error`, never an internal server error.
+- **Tests (`tests/test_history.py`, 10 tests):**
+  - Turns of more than 12 messages.
+  - Parallel tool calls in the current turn and in older turns.
+  - Multi-turn budgets.
+  - Validator notes.
+  - Interrupted tool sequences.
+  - A graph run with the SYN-R11 pattern: 5 rounds of 2 parallel calls, 17 messages.
+  - A thread over budget.
+  - The error answer.
+
+  The scripted model rejects broken tool sequences the way the OpenAI API does. Run against the V0 code, all 7 tests that exercise the fix fail. The full suite now has 47 tests, all passing.
+- **Targeted live check** (`eval/results/v1-1-check/`, $0.20):
+  - **SYN-R11:** made 14 tool calls in one turn and completed (status `ok`). It still withholds the retrieved weights, which is F2.
+  - **SYN-R09:** made 9 tool calls and stopped at the existing 15-step limit, with its graceful message.
+  - **No application exceptions.** The remaining failures are the V2 targets: F2, and unnecessary repeated tool calls.
+- **Budget guard:** `eval/run_v1.py` now reads earlier Task 6 spend from the saved runs. Project evaluation spend is about $7.8 of $13, including a $0.30 margin.
+
 ## Task 7: Hand Off — Production Readiness
 
 TODO

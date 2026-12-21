@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 import uuid
@@ -36,6 +37,7 @@ SIMPLE_SUMMARY = re.compile(r"how much (?:have|did) i (?:invest|contribut|put in
                             r"current value|portfolio (?:worth|value)|how much is my portfolio|(?:platform|account) balances?|"
                             r"how much (?:do i have|money) (?:in|on) each|how much has my portfolio grown", re.I)
 SIMPLE_EXPENSES = re.compile(r"(?:what|how much)\b.*\b(?:fees|expense ratios?|costs?)\b.*\b(?:my|i)\b.*\b(?:pay|paying|portfolio)", re.I)
+log = logging.getLogger("fundlens.agent")
 COMPLEX_HINT = re.compile(r"\b(?:if|instead|versus|vs\.?|compare|add|put|invest \$|should|why|what does|track|risk|overlap)\b", re.I)
 
 FORBIDDEN = [
@@ -73,12 +75,36 @@ def turn_messages(state) -> list:
     return state["messages"][state.get("turn_start", 0):]
 
 
-def trimmed_history(messages: list, n: int) -> list:
-    """Last ~n messages, starting at a human message so no tool result is orphaned."""
-    msgs = messages[-n:]
-    while msgs and not isinstance(msgs[0], HumanMessage):
-        msgs = msgs[1:]
-    return msgs or messages[-1:]
+def _is_user_turn(m) -> bool:
+    return isinstance(m, HumanMessage) and m.name != "validator"
+
+
+def _complete_tool_pairs(msgs: list) -> list:
+    """Drop tool calls without results and results without calls (e.g. a turn interrupted by a timeout or an error).
+    OpenAI rejects both, so every AIMessage with tool calls is kept only together with all of its ToolMessages."""
+    answered = {m.tool_call_id for m in msgs if isinstance(m, ToolMessage)}
+    complete = {c["id"] for m in msgs if isinstance(m, AIMessage) and m.tool_calls and all(c["id"] in answered for c in m.tool_calls)
+                for c in m.tool_calls}
+    return [m for m in msgs if not (isinstance(m, AIMessage) and m.tool_calls and m.tool_calls[0]["id"] not in complete)
+            and not (isinstance(m, ToolMessage) and m.tool_call_id not in complete)]
+
+
+def trimmed_history(messages: list, n: int, turn_start: int | None = None) -> list:
+    """The model's view of the thread: the whole current turn (the user's request and every tool call and result since)
+    plus as many earlier turns as fit in ~n messages, each kept whole. A validator note is part of its turn, not a new one.
+    Tool calls and results are never separated (V1.1 fix: the old last-n slice could drop the current request and send an
+    orphaned tool result, which OpenAI rejects with HTTP 400)."""
+    if turn_start is None or not (0 <= turn_start < len(messages)) or not _is_user_turn(messages[turn_start]):
+        turn_start = next((i for i in range(len(messages) - 1, -1, -1) if _is_user_turn(messages[i])), 0)
+    kept = list(messages[turn_start:])
+    starts = [i for i in range(turn_start) if _is_user_turn(messages[i])]
+    end = turn_start
+    for s in reversed(starts):  # earlier turns, newest first, whole turns only
+        if len(kept) + (end - s) > n:
+            break
+        kept = list(messages[s:end]) + kept
+        end = s
+    return _complete_tool_pairs(kept)
 
 
 def validate_answer(answer: str, turn: list) -> list[str]:
@@ -118,7 +144,7 @@ def build_graph(checkpointer, store, llm=None):
 
     def agent(state):
         sys = SystemMessage(SYSTEM_PROMPT + "\n\n" + preferences_block(state.get("preferences") or {}))
-        return {"messages": [model.invoke([sys] + trimmed_history(state["messages"], s.history_messages))]}
+        return {"messages": [model.invoke([sys] + trimmed_history(state["messages"], s.history_messages, state.get("turn_start")))]}
 
     def after_agent(state):
         last = state["messages"][-1]
@@ -179,6 +205,12 @@ def run_turn(graph, message: str, thread_id: str, user_id: str) -> dict:
         status, state = "timeout", None
     except GraphRecursionError:
         status, state = "step_limit", None
+    except Exception:  # noqa: BLE001 (V1.1: never surface an internal server error to the user)
+        log.exception("turn failed (thread %s)", thread_id)
+        msg = ("Sorry, something went wrong on my side while preparing this answer, so I won't guess. "
+               "Please try again, or ask a narrower question (one fund or one scenario at a time).")
+        return {"answer": msg, "status": "error", "tools_used": [], "sources": [], "latency_ms": int((time.time() - t0) * 1000),
+                "preferences": {}}
     if state is None:
         msg = ("I couldn't finish verifying this within my limits (30 seconds / 15 steps), so I won't guess. "
                "Please try a narrower question, e.g. one fund or one scenario at a time.")

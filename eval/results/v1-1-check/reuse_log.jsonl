@@ -1,0 +1,9 @@
+{"kind": "contextual_precision", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_precision", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_recall", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_recall", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_relevancy", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_relevancy", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_precision", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
+{"kind": "contextual_recall", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
+{"kind": "contextual_relevancy", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
