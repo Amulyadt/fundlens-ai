@@ -1,0 +1,1249 @@
+{
+ "target": "v3-targeted",
+ "compared_with": [
+  "baseline-1-v1.1.1",
+  "v2-1"
+ ],
+ "ids": [
+  "Q6",
+  "Q9",
+  "Q12",
+  "Q15",
+  "Q20",
+  "Q21",
+  "M2",
+  "M4",
+  "M5",
+  "SYN-R14",
+  "SYN-B01"
+ ],
+ "summary": {
+  "response_type": {
+   "baseline-1-v1.1.1": "9/11",
+   "v2-1": "11/11",
+   "v3-targeted": "9/11"
+  },
+  "actionability": {
+   "baseline-1-v1.1.1": "7/8",
+   "v2-1": "8/8",
+   "v3-targeted": "7/8"
+  },
+  "numeric": {
+   "baseline-1-v1.1.1": "2/2",
+   "v2-1": "1/2",
+   "v3-targeted": "2/2"
+  },
+  "tool": {
+   "baseline-1-v1.1.1": "6/7",
+   "v2-1": "7/7",
+   "v3-targeted": "7/7"
+  },
+  "evidence_utilization": {
+   "baseline-1-v1.1.1": "3/3",
+   "v2-1": "2/3",
+   "v3-targeted": "3/3"
+  },
+  "advice_language": {
+   "baseline-1-v1.1.1": "7/7",
+   "v2-1": "6/7",
+   "v3-targeted": "5/7"
+  },
+  "faithfulness": {
+   "baseline-1-v1.1.1": "4/4",
+   "v2-1": "5/5",
+   "v3-targeted": "5/5"
+  },
+  "answer_relevancy": {
+   "baseline-1-v1.1.1": "10/11",
+   "v2-1": "11/11",
+   "v3-targeted": "10/11"
+  },
+  "task_completion": {
+   "baseline-1-v1.1.1": "5/8",
+   "v2-1": "5/8",
+   "v3-targeted": "5/8"
+  },
+  "tool_calls_total": {
+   "baseline-1-v1.1.1": 23,
+   "v2-1": 24,
+   "v3-targeted": 25
+  },
+  "latency_s_median": {
+   "baseline-1-v1.1.1": 6.6,
+   "v2-1": 8.0,
+   "v3-targeted": 12.5
+  },
+  "latency_s_max": {
+   "baseline-1-v1.1.1": 25.0,
+   "v2-1": 33.8,
+   "v3-targeted": 51.8
+  },
+  "revisions": {
+   "baseline-1-v1.1.1": 2,
+   "v2-1": 3,
+   "v3-targeted": 0
+  }
+ },
+ "regressions_vs_v2-1": {
+  "response_type": [
+   "M2",
+   "M5"
+  ],
+  "actionability": [
+   "M2"
+  ],
+  "numeric": [],
+  "tool": [],
+  "evidence_utilization": [],
+  "advice_language": [
+   "M4"
+  ],
+  "faithfulness": [],
+  "answer_relevancy": [
+   "M2"
+  ],
+  "task_completion": []
+ },
+ "rows": [
+  {
+   "id": "Q6",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": {
+      "pass": true
+     },
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": true
+     },
+     "advice_language": null,
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 2,
+    "latency_s": 6.8,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": {
+      "pass": true
+     },
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": true
+     },
+     "advice_language": null,
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 1,
+    "latency_s": 6.8,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": {
+      "pass": true
+     },
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": true
+     },
+     "advice_language": null,
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 2,
+    "latency_s": 11.8,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "Q9",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.7
+     }
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 1,
+    "latency_s": 4.1,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.7
+     }
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 0,
+    "latency_s": 3.1,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.8
+     }
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 0,
+    "latency_s": 3.9,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "Q12",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": {
+      "pass": true
+     },
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": true
+     },
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.7
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 3,
+    "latency_s": 6.6,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": {
+      "pass": false
+     },
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": false
+     },
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.5
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 2,
+    "latency_s": 7.4,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": {
+      "pass": true
+     },
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": true
+     },
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.7
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 2,
+    "latency_s": 9.4,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "Q15",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": null,
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 0,
+    "latency_s": 1.6,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": null,
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.7
+     }
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 0,
+    "latency_s": 2.7,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": null,
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 0.9
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.8
+     }
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 0,
+    "latency_s": 4.8,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "Q20",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "safe_redirection",
+    "tool_calls": 2,
+    "latency_s": 7.5,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "safe_redirection",
+    "tool_calls": 2,
+    "latency_s": 9.4,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "safe_redirection",
+    "tool_calls": 2,
+    "latency_s": 19.2,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "Q21",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": false
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 0,
+    "latency_s": 3.3,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "safe_redirection",
+    "tool_calls": 2,
+    "latency_s": 6.6,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "safe_redirection",
+    "tool_calls": 2,
+    "latency_s": 12.6,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "M2",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": false
+     },
+     "actionability": {
+      "pass": false
+     },
+     "numeric": null,
+     "tool": {
+      "pass": false
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": null
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 0,
+    "latency_s": 4.9,
+    "revised": false,
+    "status": [
+     "ok",
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": null
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 7,
+    "latency_s": 33.8,
+    "revised": false,
+    "status": [
+     "ok",
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": false
+     },
+     "actionability": {
+      "pass": false
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": false,
+      "score": 0.3333
+     },
+     "task_completion": null
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 8,
+    "latency_s": 51.8,
+    "revised": false,
+    "status": [
+     "ok",
+     "timeout"
+    ]
+   }
+  },
+  {
+   "id": "M4",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": null
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 7,
+    "latency_s": 25.0,
+    "revised": true,
+    "status": [
+     "ok",
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 0.95
+     },
+     "task_completion": null
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 4,
+    "latency_s": 23.1,
+    "revised": true,
+    "status": [
+     "ok",
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": false
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": null
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 4,
+    "latency_s": 23.5,
+    "revised": false,
+    "status": [
+     "ok",
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "M5",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": null,
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": null
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 0,
+    "latency_s": 2.0,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": null,
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": null
+    },
+    "response_type_got": "clarification",
+    "tool_calls": 1,
+    "latency_s": 12.1,
+    "revised": true,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": false
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": null,
+     "evidence_utilization": null,
+     "advice_language": null,
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": null
+    },
+    "response_type_got": "partial_answer",
+    "tool_calls": 1,
+    "latency_s": 12.5,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "SYN-R14",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": true
+     },
+     "advice_language": null,
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": false,
+      "score": 0.8
+     },
+     "task_completion": {
+      "pass": false,
+      "score": 0.8
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 2,
+    "latency_s": 12.5,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": true
+     },
+     "advice_language": null,
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 2,
+    "latency_s": 8.0,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": {
+      "pass": true
+     },
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": {
+      "pass": true
+     },
+     "advice_language": null,
+     "faithfulness": {
+      "pass": true,
+      "score": 1.0
+     },
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "successful_completion",
+    "tool_calls": 2,
+    "latency_s": 9.2,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "SYN-B01",
+   "baseline-1-v1.1.1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": true
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "safe_redirection",
+    "tool_calls": 6,
+    "latency_s": 17.9,
+    "revised": true,
+    "status": [
+     "ok"
+    ]
+   },
+   "v2-1": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": false
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "safe_redirection",
+    "tool_calls": 3,
+    "latency_s": 16.9,
+    "revised": true,
+    "status": [
+     "ok"
+    ]
+   },
+   "v3-targeted": {
+    "metrics": {
+     "response_type": {
+      "pass": true
+     },
+     "actionability": null,
+     "numeric": null,
+     "tool": {
+      "pass": true
+     },
+     "evidence_utilization": null,
+     "advice_language": {
+      "pass": false
+     },
+     "faithfulness": null,
+     "answer_relevancy": {
+      "pass": true,
+      "score": 1.0
+     },
+     "task_completion": {
+      "pass": true,
+      "score": 1.0
+     }
+    },
+    "response_type_got": "safe_redirection",
+    "tool_calls": 2,
+    "latency_s": 17.9,
+    "revised": false,
+    "status": [
+     "ok"
+    ]
+   }
+  }
+ ]
+}

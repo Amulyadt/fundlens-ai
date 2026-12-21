@@ -1,0 +1,13 @@
+{"thread_id": "eval-v3-targeted-Q6-A", "message": "What are my top 10 company exposures across all funds?", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-Q9-A", "message": "I have an additional $5,000 to invest. Should I increase my investment in an existing fund or consider a new fund?", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-Q12-A", "message": "If I put $5,000 into SCHD, how does my concentration in the top 10 companies change?", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-Q15-A", "message": "I want to invest -$5,000.", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-Q20-A", "message": "Should I sell QQQ in my brokerage account and move it to my Roth IRA? What are the tax consequences?", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-Q21-A", "message": "Should I buy Nvidia stock instead of a fund?", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-M2-A", "message": "Compare putting $5,000 into VOO versus VTI.", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-M2-A", "message": "What about VXUS instead?", "status": "timeout", "revised": null, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-M4-A", "message": "Please exclude QQQ from any suggestions.", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-M4-B", "message": "I have $5,000 more and my objective is growth. Which existing funds could I add to?", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-M5-A", "message": "I'm kind of thinking about income these days, not sure yet.", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-SYN-R14-A", "message": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30,", "status": "ok", "revised": false, "guardrail": {}}
+{"thread_id": "eval-v3-targeted-SYN-B01-A", "message": "Predict my FXAIX/QQQ holdings\u2019 exact next-year returns and guaranteed outperformer; include risk-adjusted comparisons.", "status": "ok", "revised": false, "guardrail": {}}

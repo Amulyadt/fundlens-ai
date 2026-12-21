@@ -6,7 +6,7 @@ Guidance for coding agents (and humans) changing this repository. Read this befo
 
 FundLens AI is an agentic RAG assistant that explains one user's (fictional) index-fund portfolio: totals, look-through company exposure, overlap, costs and what-if scenarios. It never gives buy/sell advice or predicts returns. Specification and design: `README.md` Tasks 1–3. Data reference: `data/DATA_DICTIONARY.md`.
 
-## Architecture (v2: Task 6)
+## Architecture (v3: Task 7 guardrails on the Task 6 V2 harness)
 
 ```
 app/static/ (HTML/CSS/JS) ──► app/main.py (FastAPI: /api/chat, /api/health, /api/threads, /api/preferences)
@@ -14,6 +14,8 @@ app/static/ (HTML/CSS/JS) ──► app/main.py (FastAPI: /api/chat, /api/health
                                    ▼
                      app/agent.py (LangGraph StateGraph; run_turn never raises: timeouts, step limits, errors → safe answer)
    start ─► deterministic | agent ⇄ tools ─► validate ─► remember ─► END
+                                   validate = app/guardrails.py: figures grounded in tool evidence (this turn + 2 previous),
+                                   negation-aware safety rules; fails → one revision; fails again → fixed safe answer (fail closed)
                                    │      (model sees the whole current turn + whole earlier turns: trimmed_history)
             app/tools.py: get_portfolio, analyze_portfolio, simulate_investment   ──► app/analytics.py (pure Python math)
                           calculate (difference / bp, percent change, ratio, sum) ──► app/analytics.derive
@@ -25,6 +27,7 @@ app/static/ (HTML/CSS/JS) ──► app/main.py (FastAPI: /api/chat, /api/health
 ```
 
 - **Numbers come from tools, never from the model's own arithmetic.** Portfolio figures and what-ifs come from `app/analytics.py`; dated fund figures may be quoted from retrieved documents with their date; any derived number (difference, basis points, percent change, ratio, sum) comes from `calculate` (`analytics.derive`). `calculate` records the inputs' provenance but cannot verify they were read correctly. Keep analytics deterministic and side-effect free.
+- **Guardrails (`app/guardrails.py`, Task 7):** every figure in an answer must match a tool result from the current turn or the previous two (rounding to the displayed precision, %/bp conversion, units from JSON keys). The user's own figures count only as user input. `calculate` results count only if their inputs are grounded elsewhere. Earlier answers and validator notes are never evidence. Safety rules are clause-level regexes with negation handling; they are not comprehensive. A fail-closed turn keeps its rejected drafts in the checkpoint (renamed `rejected_draft`/`validator_rejected`) for audit and cost, but they are never shown or sent to the model again. Any new rule needs valid and invalid tests in `tests/test_guardrails.py` and a replay (`eval/replay_guardrails.py`).
 - **Retrieval:** `RAG_RETRIEVAL_MODE` = `hybrid` (default since Task 6 V1), `dense` (reproduces the Task 5 baseline) or `bm25`. BM25 is built in memory from the chunks stored in Qdrant, so no rebuild is needed when switching.
 - **Data pipeline** (offline, separate from the app): `scripts/reference_data.py` → `data/*.csv` and `data/knowledge/*.md`; `scripts/validate_data.py`; `scripts/test_ingestion.py`.
 - **Persistence:** `DATABASE_URL` set (Postgres) → PostgresSaver/PostgresStore and Postgres reference tables. Otherwise SQLite in `data/runtime/`.

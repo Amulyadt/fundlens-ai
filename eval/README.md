@@ -95,3 +95,14 @@ Human review: `review/trace_notes_baseline-1.csv`, `review/labels_baseline-1.csv
 
 See `eval/review/known_issues.md` (KI-1: heading-only chunks in the index; the pilot showed `CARD-VXUS:004:00` at rank 4 for R12
 while the two content chunks were missed at retriever level).
+
+## Post-hoc audits and Task 7 guardrail checks (not part of the frozen evaluator)
+
+```bash
+.venv/bin/python eval/audit_calculate.py v2-1              # every calculate input vs earlier tool output in the same turn
+.venv/bin/python eval/audit_answer_numbers.py v2-1         # every answer number vs the same turn's tool outputs
+.venv/bin/python eval/replay_guardrails.py baseline-1-v1.1.1 v1-1 v2-1 v2-targeted v3-app   # app/guardrails.py on saved answers, $0
+.venv/bin/python eval/run_v1.py --run-id v3-app --no-judges   # app-only run: deterministic checks, no judge cost
+```
+
+`run_v1.py` writes each turn's guardrail flags to `guardrail_log.jsonl` (no score reads it). Results: README Task 7.1.

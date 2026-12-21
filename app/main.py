@@ -77,9 +77,9 @@ async def history(thread_id: str):
     msgs = (snap.values or {}).get("messages", []) if snap else []
     out = []
     for m in msgs:
-        if isinstance(m, HumanMessage) and m.name != "validator":
+        if isinstance(m, HumanMessage) and m.name not in ("validator", "validator_rejected"):
             out.append({"role": "user", "content": text_of(m)})
-        elif isinstance(m, AIMessage) and not m.tool_calls and text_of(m):
+        elif isinstance(m, AIMessage) and not m.tool_calls and m.name != "rejected_draft" and text_of(m):
             out.append({"role": "assistant", "content": text_of(m)})
     return {"thread_id": thread_id, "messages": out}
 

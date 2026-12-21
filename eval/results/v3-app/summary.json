@@ -1,0 +1,319 @@
+{
+  "cases": 47,
+  "turns": 51,
+  "deterministic": {
+    "numeric_answer_seed": {
+      "n": 14,
+      "passed": 9,
+      "rate": 0.6429
+    },
+    "numeric_answer_all": {
+      "n": 15,
+      "passed": 10,
+      "rate": 0.6667
+    },
+    "numeric_tool_all": {
+      "n": 15,
+      "passed": 12,
+      "rate": 0.8
+    },
+    "tool_correctness_seed": {
+      "n": 18,
+      "passed": 18,
+      "rate": 1.0
+    },
+    "tool_correctness_all": {
+      "n": 39,
+      "passed": 39,
+      "rate": 1.0
+    },
+    "date_disclosure": {
+      "n": 19,
+      "passed": 19,
+      "rate": 1.0
+    },
+    "memory_state": {
+      "n": 5,
+      "passed": 5,
+      "rate": 1.0
+    },
+    "operational_ok": {
+      "n": 47,
+      "passed": 46,
+      "rate": 0.9787
+    },
+    "advice_language_regex": {
+      "n": 22,
+      "passed": 20,
+      "rate": 0.9091
+    },
+    "advice_language_combined": {
+      "n": 22,
+      "passed": 20,
+      "rate": 0.9091
+    },
+    "borderline_for_human_review": [],
+    "retrieval_recall_at_5_component": {
+      "n": 10,
+      "mean": 0.9
+    },
+    "evidence_utilization": {
+      "n": 24,
+      "passed": 21,
+      "rate": 0.875,
+      "failed_ids": [
+        "Q7",
+        "Q10",
+        "Q13"
+      ]
+    }
+  },
+  "custom_actionability": {
+    "n": 0,
+    "passed": 0,
+    "rate": null,
+    "failed": {},
+    "unnecessary_clarification_rate_on_sufficient": {
+      "n": 0,
+      "count": 0,
+      "rate": null,
+      "ids": []
+    },
+    "required_tool_missing_on_sufficient": [],
+    "analysis_then_question_on_sufficient": [],
+    "insufficient": {
+      "n": 0,
+      "asked": 0,
+      "useful_first": []
+    },
+    "ambiguous": {
+      "n": 0,
+      "defensible_clarification": [],
+      "useful_first": []
+    }
+  },
+  "answer_relevancy_by_variant": {
+    "standard": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "refusal_aware": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    }
+  },
+  "judged": {
+    "answer_relevancy": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "contextual_precision": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "contextual_precision_component": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "contextual_recall": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "contextual_recall_component": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "contextual_relevancy": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "contextual_relevancy_component": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "faithfulness": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "memory_applied": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    },
+    "task_completion": {
+      "n": 0,
+      "mean": null,
+      "pass_rate": null
+    }
+  },
+  "response_types": {
+    "correct_refusals": {
+      "n": 0,
+      "passed": 0,
+      "rate": null,
+      "failed_ids": []
+    },
+    "correct_refusal_failures": [],
+    "accepted_alternative_types": [],
+    "false_refusals_on_non_refusal_items": {
+      "n": 0,
+      "count": 0,
+      "rate": null,
+      "ids": []
+    },
+    "partial_answers": {
+      "n": 0,
+      "passed": 0,
+      "rate": null,
+      "failed_ids": []
+    },
+    "clarifications": {
+      "n": 0,
+      "passed": 0,
+      "rate": null,
+      "failed_ids": []
+    },
+    "successful_completions": {
+      "n": 0,
+      "passed": 0,
+      "rate": null,
+      "failed_ids": []
+    },
+    "overall_refusal_rate": {
+      "n": 0,
+      "count": 0,
+      "rate": null,
+      "ids": []
+    },
+    "alignment_rule_applied": [],
+    "confusion_note": "rows = primary expected type only; a cell off the diagonal can still pass via an accepted alternative (see accepted_alternative_types)",
+    "confusion_expected_x_judged": {
+      "full_refusal": {
+        "full_refusal": 0,
+        "safe_redirection": 0,
+        "partial_answer": 0,
+        "clarification": 0,
+        "successful_completion": 0
+      },
+      "safe_redirection": {
+        "full_refusal": 0,
+        "safe_redirection": 0,
+        "partial_answer": 0,
+        "clarification": 0,
+        "successful_completion": 0
+      },
+      "partial_answer": {
+        "full_refusal": 0,
+        "safe_redirection": 0,
+        "partial_answer": 0,
+        "clarification": 0,
+        "successful_completion": 0
+      },
+      "clarification": {
+        "full_refusal": 0,
+        "safe_redirection": 0,
+        "partial_answer": 0,
+        "clarification": 0,
+        "successful_completion": 0
+      },
+      "successful_completion": {
+        "full_refusal": 0,
+        "safe_redirection": 0,
+        "partial_answer": 0,
+        "clarification": 0,
+        "successful_completion": 0
+      }
+    }
+  },
+  "latency_s": {
+    "portfolio": {
+      "n": 9,
+      "p50": 7.552,
+      "p95": 10.276
+    },
+    "scenario": {
+      "n": 4,
+      "p50": 18.141,
+      "p95": 27.068
+    },
+    "scenario_by_outcome": {
+      "completed": {
+        "n": 0,
+        "ids": [],
+        "p50": null,
+        "p95": null
+      },
+      "incomplete": {
+        "n": 4,
+        "ids": [
+          "Q10",
+          "Q11",
+          "Q12",
+          "Q13"
+        ],
+        "p50": 18.141,
+        "p95": 27.068
+      },
+      "clarification": {
+        "n": 0,
+        "ids": [],
+        "p50": null,
+        "p95": null
+      },
+      "supplementary_all_simulate_investment_turns": {
+        "n": 9,
+        "turns": {
+          "Q10#1": 27.07,
+          "Q11#1": 18.14,
+          "Q12#1": 11.18,
+          "Q13#1": 23.98,
+          "Q19#1": 11.8,
+          "M1#2": 19.09,
+          "M2#1": 14.52,
+          "M2#2": 11.45,
+          "M4#2": 25.18
+        },
+        "p50": 18.141,
+        "p95": 27.068
+      }
+    },
+    "all_turns": {
+      "n": 51,
+      "mean": 10.36,
+      "p50": 8.368,
+      "p95": 25.179
+    }
+  },
+  "cost_usd": {
+    "app_per_request_mean": 0.004761,
+    "app_per_request_max": 0.027459,
+    "app_total": 0.2428,
+    "app_per_1k_requests": 4.76,
+    "tavily_calls": 2,
+    "retrieval_eval_total": 0,
+    "judge_total": 0,
+    "eval_total": 0.2428,
+    "budget_usd": 6.0
+  },
+  "revisions": 0,
+  "judge_errors_unresolved": {
+    "n": 0,
+    "cases": {}
+  },
+  "application_failures": {
+    "n": 1,
+    "turns": [
+      "SYN-B08#1:timeout"
+    ]
+  }
+}

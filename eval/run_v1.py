@@ -12,6 +12,8 @@
 4. Uncaught application exceptions: app.agent.run_turn catches timeouts and step limits only, and app/main.py has no handler,
    so a deployed user gets HTTP 500 and the UI shows "Error: Internal Server Error". Such a turn is recorded with exactly that
    answer and status "error" (the case is not retried), so the run continues and the failure is scored as the user saw it.
+5. Task 7: each turn's guardrail flags (first-draft problems, fail-closed fallback) are appended to guardrail_log.jsonl,
+   because the frozen evaluator records only status and revised, not the reasons. No score reads this file.
 
     RAG_RETRIEVAL_MODE is set by --retrieval-mode (default hybrid). Other arguments go to run_eval.py:
     .venv/bin/python eval/run_v1.py --run-id v1-1
@@ -30,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-BUDGET_USD = 13.00  # total project evaluation budget approved by the project owner (Task 6, 2026-12-20)
+BUDGET_USD = 20.00  # total project evaluation budget: $13 approved 2026-12-20 (Task 6), raised to $20 by the project owner (Task 7)
 TASK5_SPEND_USD = 3.67  # before Task 6: synthesis 0.23, pilots 0.41, baseline 2.60, v1.1 rescore 0.42 (re-derive 0)
 UNTRACKED_MARGIN_USD = 0.30  # small smoke runs, a plumbing check and the part of a crashed segment that was never saved
 
@@ -155,7 +157,11 @@ def main() -> None:
     def run_turn(graph, message, thread_id, user_id):
         t0 = time.time()
         try:
-            return orig_turn(graph, message, thread_id, user_id)
+            r = orig_turn(graph, message, thread_id, user_id)
+            with open(out / "guardrail_log.jsonl", "a") as f:  # Task 7: what the guardrails flagged in each turn (scores unchanged)
+                f.write(json.dumps({"thread_id": thread_id, "message": message[:120], "status": r.get("status"),
+                                    "revised": r.get("revised"), "guardrail": r.get("guardrail") or {}}) + "\n")
+            return r
         except Exception as e:  # noqa: BLE001 (the deployed API would return HTTP 500 here)
             state.setdefault("app_exceptions", []).append(f"{type(e).__name__}: {e}"[:300])
             print(f"  application exception recorded as an error turn: {type(e).__name__}: {str(e)[:160]}", flush=True)

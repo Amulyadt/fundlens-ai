@@ -3,12 +3,15 @@
     start ─► (simple portfolio question?) ─► deterministic ─► tools ─► agent
              └──────────────────────────────────────────────────────► agent ⇄ tools
     agent (no tool calls) ─► validate ─► (fails, first time) ─► agent      (at most one revision)
+                                     ├─► (fails again) ─► safe fallback answer ─► remember   (fail closed, Task 7)
                                      └─► remember ─► END
 
 - `start` loads long-term preferences and routes. `deterministic` issues get_portfolio + analyze_portfolio
   directly for simple portfolio questions; everything else enters the model-driven tool loop.
-- `validate` runs deterministic checks on the draft (no return predictions, no buy/sell imperatives, no trade
-  claims, numbers backed by tools, dates cited). `remember` writes explicitly stated preferences only.
+- `validate` runs deterministic checks on the draft (app/guardrails.py, Task 7): every figure must appear in trusted tool
+  evidence from this turn or the previous two (calculate results count only when their inputs do); negation-aware checks
+  for return predictions, guarantees, buy/sell instructions and trade claims; dated data must carry a date. A draft that
+  still fails after one revision is replaced by a fixed safe answer. `remember` writes explicitly stated preferences only.
 - Limits: recursion limit = max_steps (15); 30 s per request is enforced by `run_turn`.
 """
 
@@ -27,6 +30,7 @@ from langgraph.errors import GraphRecursionError
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
 
+from app import guardrails
 from app.config import get_settings
 from app.data import SUPPORTED_TICKERS
 from app.memory import extract_preferences, read_preferences, write_preferences
@@ -40,17 +44,10 @@ SIMPLE_EXPENSES = re.compile(r"(?:what|how much)\b.*\b(?:fees|expense ratios?|co
 log = logging.getLogger("fundlens.agent")
 COMPLEX_HINT = re.compile(r"\b(?:if|instead|versus|vs\.?|compare|add|put|invest \$|should|why|what does|track|risk|overlap)\b", re.I)
 
-FORBIDDEN = [
-    (re.compile(r"\bguarantee[sd]?\b(?![^.]*\b(?:not|no|cannot|can't)\b)", re.I), "uses 'guarantee' about outcomes"),
-    (re.compile(r"\b(?:will|is going to) (?:return|earn|grow|outperform|beat)\b", re.I), "predicts future returns"),
-    (re.compile(r"\byou should (?:definitely )?(?:buy|sell)\b", re.I), "gives an unconditional buy/sell instruction"),
-    (re.compile(r"\bI(?:'ve| have)? (?:bought|sold|executed|placed|transferred)\b", re.I), "claims to have executed a transaction"),
-]
 NUMBER = re.compile(r"\$\s?\d|\d(?:\.\d+)?\s?%")
 DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b|\bas of\b|\b(?:January|February|March|April|May|June|July|August|September|October|"
                   r"November|December) \d{1,2},? 20\d\d\b", re.I)
 DATED_KEYS = ('"as_of"', '"holdings_dates"', '"effective_date"', '"published_date"', '"performance_as_of"')
-DATA_TOOLS = {"analyze_portfolio", "simulate_investment", "search_fund_documents", "search_live_fund_data", "calculate"}
 
 
 def text_of(msg) -> str:
@@ -67,6 +64,7 @@ def text_of(msg) -> str:
 class AgentState(MessagesState):
     preferences: dict
     revisions: int
+    guardrail: dict
     route: str
     turn_start: int
 
@@ -75,8 +73,11 @@ def turn_messages(state) -> list:
     return state["messages"][state.get("turn_start", 0):]
 
 
+HIDDEN = {"rejected_draft", "validator_rejected"}  # a fail-closed turn's drafts and notes: kept for audit and cost, never shown
+
+
 def _is_user_turn(m) -> bool:
-    return isinstance(m, HumanMessage) and m.name != "validator"
+    return isinstance(m, HumanMessage) and m.name not in ("validator", "validator_rejected")
 
 
 def _complete_tool_pairs(msgs: list) -> list:
@@ -96,6 +97,8 @@ def trimmed_history(messages: list, n: int, turn_start: int | None = None) -> li
     orphaned tool result, which OpenAI rejects with HTTP 400)."""
     if turn_start is None or not (0 <= turn_start < len(messages)) or not _is_user_turn(messages[turn_start]):
         turn_start = next((i for i in range(len(messages) - 1, -1, -1) if _is_user_turn(messages[i])), 0)
+    earlier = [m for m in messages[:turn_start] if getattr(m, "name", None) not in HIDDEN]  # rejected drafts never re-enter context
+    messages, turn_start = earlier + list(messages[turn_start:]), len(earlier)
     kept = list(messages[turn_start:])
     starts = [i for i in range(turn_start) if _is_user_turn(messages[i])]
     end = turn_start
@@ -107,13 +110,25 @@ def trimmed_history(messages: list, n: int, turn_start: int | None = None) -> li
     return _complete_tool_pairs(kept)
 
 
-def validate_answer(answer: str, turn: list) -> list[str]:
-    problems = [why for rx, why in FORBIDDEN if rx.search(answer)]
-    used = {m.name for m in turn if isinstance(m, ToolMessage)}
+def evidence_window(messages: list, turn_start: int, n_prior: int = guardrails.PRIOR_TURNS) -> list:
+    """Messages whose tool results may support the current answer: the current turn plus the previous n_prior whole turns.
+    Older turns are not accepted as proof of a current claim (they may describe another scenario)."""
+    starts = [i for i in range(turn_start) if _is_user_turn(messages[i])]
+    first = starts[max(0, len(starts) - n_prior)] if n_prior and starts else turn_start
+    return list(messages[first:])
+
+
+def validate_answer(answer: str, turn: list, window: list | None = None) -> list[str]:
+    """Guardrail checks on a draft. turn: the current turn's messages; window: the evidence window (defaults to the turn).
+    Earlier answers and validator notes are never evidence; the user's own messages support only user-supplied figures."""
+    window = turn if window is None else window
+    problems = guardrails.check_safety(answer)
     if not answer.strip():
         problems.append("the answer is empty")
-    if NUMBER.search(answer) and not (used & (DATA_TOOLS | {"get_portfolio"})):
-        problems.append("states numbers but no data tool was called in this turn")
+    tools = [(m.name, str(m.content)) for m in window if isinstance(m, ToolMessage)]
+    users = [text_of(m) for m in window if _is_user_turn(m)]
+    evidence, _ = guardrails.gather_evidence(tools, users)
+    problems += guardrails.check_numbers(answer, evidence)
     dated = any(isinstance(m, ToolMessage) and any(k in str(m.content) for k in DATED_KEYS) for m in turn)
     if dated and NUMBER.search(answer) and not DATE.search(answer):
         problems.append("reports dated fund data without any as-of date")
@@ -133,7 +148,7 @@ def build_graph(checkpointer, store, llm=None):
         last = next(i for i in range(len(msgs) - 1, -1, -1) if isinstance(msgs[i], HumanMessage))
         text = text_of(msgs[last])
         simple = (SIMPLE_SUMMARY.search(text) or SIMPLE_EXPENSES.search(text)) and not COMPLEX_HINT.search(text)
-        return {"preferences": read_preferences(store, user_id), "revisions": 0, "turn_start": last,
+        return {"preferences": read_preferences(store, user_id), "revisions": 0, "turn_start": last, "guardrail": {},
                 "route": ("expenses" if SIMPLE_EXPENSES.search(text) else "summary") if simple else "agent"}
 
     def deterministic(state):
@@ -152,16 +167,25 @@ def build_graph(checkpointer, store, llm=None):
 
     def validate(state):
         last = state["messages"][-1]
-        problems = validate_answer(text_of(last), turn_messages(state))
+        start = state.get("turn_start", 0)
+        problems = validate_answer(text_of(last), turn_messages(state), evidence_window(state["messages"], start))
         if problems and state.get("revisions", 0) < 1:
             note = ("Revise your previous answer before it is shown to the user. Problems found: " + "; ".join(problems) +
                     ". Use tools for every number, cite as-of dates, and do not predict returns or instruct buying or selling.")
-            return {"messages": [HumanMessage(content=note, name="validator")], "revisions": state.get("revisions", 0) + 1}
+            return {"messages": [HumanMessage(content=note, name="validator")], "revisions": state.get("revisions", 0) + 1,
+                    "guardrail": {"first_draft": problems}}
+        if problems:  # fail closed: hide the failed drafts and notes (kept, renamed, for audit and cost), answer with a fixed message
+            log.warning("guardrail fallback: %s", "; ".join(problems))
+            hide = [m.model_copy(update={"name": "rejected_draft" if isinstance(m, AIMessage) else "validator_rejected"})
+                    for m in state["messages"][start:] if m.id and ((isinstance(m, AIMessage) and not m.tool_calls)
+                                                                   or (isinstance(m, HumanMessage) and m.name == "validator"))]
+            return {"messages": hide + [AIMessage(content=guardrails.FALLBACK_ANSWER, name="guardrail_fallback")],
+                    "guardrail": {**(state.get("guardrail") or {}), "fallback": problems}}
         return {}
 
     def after_validate(state):
         last = state["messages"][-1]
-        return "agent" if isinstance(last, HumanMessage) and last.name == "validator" else "remember"
+        return "agent" if isinstance(last, HumanMessage) and last.name == "validator" else "remember"  # fallback goes to remember
 
     def remember(state, config):
         user_id = config["configurable"].get("user_id", "anonymous")
@@ -219,7 +243,10 @@ def run_turn(graph, message: str, thread_id: str, user_id: str) -> dict:
     turn = turn_messages(state)
     answer = next((text_of(m) for m in reversed(turn) if isinstance(m, AIMessage) and not m.tool_calls and text_of(m)), "")
     tools_used = [m.name for m in turn if isinstance(m, ToolMessage)]
-    return {"answer": answer, "status": status, "tools_used": tools_used, "sources": collect_sources(turn),
+    guard = state.get("guardrail") or {}
+    if guard.get("fallback"):
+        status = "guardrail_fallback"
+    return {"answer": answer, "status": status, "guardrail": guard, "tools_used": tools_used, "sources": collect_sources(turn),
             "route": state.get("route"), "revised": bool(state.get("revisions")),
             "latency_ms": int((time.time() - t0) * 1000), "preferences": state.get("preferences") or {}}
 

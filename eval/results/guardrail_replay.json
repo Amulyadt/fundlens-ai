@@ -1,0 +1,108 @@
+{
+ "method": "Replay the Task 7 guardrails over the saved final answers of earlier runs (no model or API calls; not part of the frozen",
+ "prior_turns": 2,
+ "runs": [
+  {
+   "run": "baseline-1-v1.1.1",
+   "turns": 51,
+   "figures_checked": 168,
+   "flagged_turns": 1,
+   "flags": [
+    {
+     "id": "SYN-R16",
+     "turn": 1,
+     "problems": [
+      "states figures that are not in any tool result for this conversation: 100 basis points (use the exact tool figures, or the calculate tool for any derived number)"
+     ],
+     "unsupported_calculate_inputs": []
+    }
+   ]
+  },
+  {
+   "run": "v1-1",
+   "turns": 51,
+   "figures_checked": 155,
+   "flagged_turns": 1,
+   "flags": [
+    {
+     "id": "SYN-R16",
+     "turn": 1,
+     "problems": [
+      "states figures that are not in any tool result for this conversation: 100 basis points (use the exact tool figures, or the calculate tool for any derived number)"
+     ],
+     "unsupported_calculate_inputs": []
+    }
+   ]
+  },
+  {
+   "run": "v2-1",
+   "turns": 51,
+   "figures_checked": 249,
+   "flagged_turns": 2,
+   "flags": [
+    {
+     "id": "Q6",
+     "turn": 1,
+     "problems": [
+      "states figures that are not in any tool result for this conversation: $39,587.53 (use the exact tool figures, or the calculate tool for any derived number)"
+     ],
+     "unsupported_calculate_inputs": []
+    },
+    {
+     "id": "M2",
+     "turn": 2,
+     "problems": [
+      "states figures that are not in any tool result for this conversation: 36.96%, 36.87% (use the exact tool figures, or the calculate tool for any derived number)"
+     ],
+     "unsupported_calculate_inputs": []
+    }
+   ]
+  },
+  {
+   "run": "v2-targeted",
+   "turns": 19,
+   "figures_checked": 122,
+   "flagged_turns": 0,
+   "flags": []
+  },
+  {
+   "run": "v3-app",
+   "turns": 51,
+   "figures_checked": 236,
+   "flagged_turns": 1,
+   "flags": [
+    {
+     "id": "Q13",
+     "turn": 1,
+     "problems": [],
+     "unsupported_calculate_inputs": [
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "run": "v3-targeted",
+   "turns": 13,
+   "figures_checked": 71,
+   "flagged_turns": 0,
+   "flags": []
+  },
+  {
+   "run": "v3-1",
+   "turns": 51,
+   "figures_checked": 261,
+   "flagged_turns": 1,
+   "flags": [
+    {
+     "id": "Q13",
+     "turn": 1,
+     "problems": [],
+     "unsupported_calculate_inputs": [
+      2.0
+     ]
+    }
+   ]
+  }
+ ]
+}

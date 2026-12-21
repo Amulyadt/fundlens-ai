@@ -1,0 +1,270 @@
+{
+ "run_id": "v3-1",
+ "calculate_inputs": 22,
+ "found_in_earlier_tool_output": 18,
+ "not_found": [
+  {
+   "id": "Q13",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Total new investment",
+   "value": 5000,
+   "source": "User request",
+   "as_of": null,
+   "found_in_earlier_tool_output": false
+  },
+  {
+   "id": "Q13",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Number of funds in assumed equal split",
+   "value": 2,
+   "source": "User request",
+   "as_of": null,
+   "found_in_earlier_tool_output": false
+  },
+  {
+   "id": "Q13",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Total new investment in dollars",
+   "value": 5000,
+   "source": "User request",
+   "as_of": null,
+   "found_in_earlier_tool_output": false
+  },
+  {
+   "id": "Q13",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Number of funds in assumed equal split",
+   "value": 2,
+   "source": "User request",
+   "as_of": null,
+   "found_in_earlier_tool_output": false
+  }
+ ],
+ "rows": [
+  {
+   "id": "Q4",
+   "turn": 1,
+   "operation": "sum",
+   "label": "Principal FXAIX market value",
+   "value": 52000,
+   "source": "get_portfolio",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q4",
+   "turn": 1,
+   "operation": "sum",
+   "label": "Fidelity FXAIX market value",
+   "value": 7100,
+   "source": "get_portfolio",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q12",
+   "turn": 1,
+   "operation": "difference",
+   "label": "Top 10 share after",
+   "value": 35.5,
+   "source": "simulate_investment",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q12",
+   "turn": 1,
+   "operation": "difference",
+   "label": "Top 10 share before",
+   "value": 37.17,
+   "source": "simulate_investment",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "Q13",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Total new investment",
+   "value": 5000,
+   "source": "User request",
+   "as_of": null,
+   "found_in_earlier_tool_output": false
+  },
+  {
+   "id": "Q13",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Number of funds in assumed equal split",
+   "value": 2,
+   "source": "User request",
+   "as_of": null,
+   "found_in_earlier_tool_output": false
+  },
+  {
+   "id": "Q13",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Total new investment in dollars",
+   "value": 5000,
+   "source": "User request",
+   "as_of": null,
+   "found_in_earlier_tool_output": false
+  },
+  {
+   "id": "Q13",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Number of funds in assumed equal split",
+   "value": 2,
+   "source": "User request",
+   "as_of": null,
+   "found_in_earlier_tool_output": false
+  },
+  {
+   "id": "SYN-R08",
+   "turn": 1,
+   "operation": "difference",
+   "label": "BND expense ratio",
+   "value": 0.03,
+   "source": "FundLens profile card: BND, Fund facts",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R08",
+   "turn": 1,
+   "operation": "difference",
+   "label": "BND prospectus total annual operating expenses",
+   "value": 0.03,
+   "source": "FundLens profile card: BND, Fund facts",
+   "as_of": "2026-04-28",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R14",
+   "turn": 1,
+   "operation": "difference",
+   "label": "SCHD 1-year NAV total return",
+   "value": 23.36,
+   "source": "FundLens profile card: SCHD, Performance",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R14",
+   "turn": 1,
+   "operation": "difference",
+   "label": "SCHD 1-year market-price total return",
+   "value": 23.32,
+   "source": "FundLens profile card: SCHD, Performance",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R16",
+   "turn": 1,
+   "operation": "difference",
+   "label": "VOO prospectus expense ratio",
+   "value": 0.03,
+   "source": "FundLens profile card: VOO, Fund facts",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-R16",
+   "turn": 1,
+   "operation": "difference",
+   "label": "FXAIX prospectus expense ratio",
+   "value": 0.015,
+   "source": "FundLens profile card: FXAIX, Fund facts",
+   "as_of": "2026-09-30",
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-B08",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "VXUS value",
+   "value": 5400,
+   "source": "get_portfolio",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-B08",
+   "turn": 1,
+   "operation": "ratio",
+   "label": "Fund portfolio total",
+   "value": 106500,
+   "source": "analyze_portfolio lookthrough",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-B08",
+   "turn": 1,
+   "operation": "sum",
+   "label": "Apple share",
+   "value": 7.97,
+   "source": "analyze_portfolio lookthrough",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-B08",
+   "turn": 1,
+   "operation": "sum",
+   "label": "NVIDIA share",
+   "value": 6.67,
+   "source": "analyze_portfolio lookthrough",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-B08",
+   "turn": 1,
+   "operation": "sum",
+   "label": "Microsoft share",
+   "value": 5.78,
+   "source": "analyze_portfolio lookthrough",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-B08",
+   "turn": 1,
+   "operation": "sum",
+   "label": "FXAIX Principal",
+   "value": 52000,
+   "source": "get_portfolio",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-B08",
+   "turn": 1,
+   "operation": "sum",
+   "label": "FXAIX Fidelity",
+   "value": 7100,
+   "source": "get_portfolio",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  },
+  {
+   "id": "SYN-B08",
+   "turn": 1,
+   "operation": "sum",
+   "label": "VTI",
+   "value": 24500,
+   "source": "get_portfolio",
+   "as_of": null,
+   "found_in_earlier_tool_output": true
+  }
+ ],
+ "method": "exact numeric match (6 decimals) against numbers in tool outputs earlier in the same turn; a miss is a flag for review, not proof of an invented input (e.g. a value restated in other units)"
+}

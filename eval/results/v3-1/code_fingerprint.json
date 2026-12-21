@@ -1,0 +1,23 @@
+{
+ "note": "Task 7 code under test is uncommitted at run time; manifest git_commit is the parent commit. Hashes are sha256[:16] of the working-tree files. App files are identical to v3-app; only eval/run_v1.py differs (budget guard 13 -> 20).",
+ "parent_commit": "5aa120c",
+ "files": {
+  "app/__init__.py": "e3b0c44298fc1c14",
+  "app/agent.py": "8a9240483b316b28",
+  "app/analytics.py": "27f5b333a91bf31f",
+  "app/config.py": "2520d8412eef44c0",
+  "app/data.py": "af558d34d705913f",
+  "app/guardrails.py": "da895da5e84bd487",
+  "app/main.py": "a4aa46e9914b426c",
+  "app/memory.py": "3ebb4fc3a1c76e56",
+  "app/prompts.py": "be10c0f8a8ce4267",
+  "app/rag/__init__.py": "e3b0c44298fc1c14",
+  "app/rag/chunking.py": "86c12ba64b5183f3",
+  "app/rag/index.py": "c8bd97c3271f63b3",
+  "app/static/app.js": "85fae1c28d4ca892",
+  "app/static/index.html": "07bc1867daa9ad63",
+  "app/static/styles.css": "4f3ed5a70f5605db",
+  "app/tools.py": "a48cdbf1b90f872c",
+  "eval/run_v1.py": "982f5cd22a08ff00"
+ }
+}

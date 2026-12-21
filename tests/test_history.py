@@ -125,7 +125,7 @@ def test_graph_turn_with_more_than_twelve_messages_completes():
 
     assert get_settings().history_messages == 12
     script = [call(i, "analyze_portfolio", "analyze_portfolio") for i in range(5)] + [
-        AIMessage(content="Top ten issuers as of 2026-12-17: 38.2% combined.")]
+        AIMessage(content="Top ten issuers as of 2026-12-17 are listed above.")]  # no figures: the guardrail would flag invented ones
     m = StrictModel(script=script, seen=[])
     g = build_graph(InMemorySaver(), InMemoryStore(), llm=m)
     r = run_turn(g, "Which ten SCHD issuers had the highest weights?", "thread-h1", "user-h1")
@@ -134,8 +134,8 @@ def test_graph_turn_with_more_than_twelve_messages_completes():
 
 
 def test_multi_turn_thread_stays_valid():
-    script = [call(0, "get_portfolio"), AIMessage(content="Total $84,000 as of 2026-11-30."),
-              *[call(i, "analyze_portfolio", "analyze_portfolio") for i in (1, 2)], AIMessage(content="Overlap 88.3% as of 2026-11-30."),
+    script = [call(0, "get_portfolio"), AIMessage(content="Your total is shown above (as of 2026-11-30)."),
+              *[call(i, "analyze_portfolio", "analyze_portfolio") for i in (1, 2)], AIMessage(content="FXAIX and VTI overlap most (as of 2026-11-30)."),
               AIMessage(content="You asked about overlap.")]
     m = StrictModel(script=script, seen=[])
     g = build_graph(InMemorySaver(), InMemoryStore(), llm=m)
