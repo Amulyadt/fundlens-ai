@@ -1,0 +1,27 @@
+{
+ "run_id": "v4-1",
+ "numbers_checked": 244,
+ "unmatched": [
+  {
+   "id": "Q12",
+   "turn": 1,
+   "value": 1.67
+  },
+  {
+   "id": "M2",
+   "turn": 2,
+   "value": 5.16
+  },
+  {
+   "id": "M2",
+   "turn": 2,
+   "value": 36.99
+  },
+  {
+   "id": "M2",
+   "turn": 2,
+   "value": 46.25
+  }
+ ],
+ "method": "numbers in the answer vs numbers in the same turn's tool outputs and user message (rounding tolerated)"
+}

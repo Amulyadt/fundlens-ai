@@ -1,0 +1,25 @@
+{
+  "run_id": "v4-1",
+  "rag_retrieval_mode": "hybrid",
+  "rag_top_k": 5,
+  "rag_candidate_k": 20,
+  "rag_rrf_k": 60,
+  "rag_bm25_impl": "rank_bm25",
+  "budget_usd": 20.0,
+  "prior_project_spend_usd": 15.1354,
+  "reuse_preloaded_from": "eval/results/v1-retrieval-1/retrieval_compare.json",
+  "reuse_preloaded_judgments": 30,
+  "runner": "eval/run_v1.py -> eval/run_eval.py (frozen v1.1.1)",
+  "note": "summary.json cost_usd.budget_usd shows the frozen evaluator's constant (6.00); the approved budget is above",
+  "segments": [
+    {
+      "judge_calls_fresh": 166,
+      "judge_calls_reused": 18,
+      "spend_usd": 2.5944,
+      "app_exceptions": [],
+      "stopped": null
+    }
+  ],
+  "earlier_segments_spend_usd": 0.0,
+  "project_spend_after_usd": 17.7298
+}

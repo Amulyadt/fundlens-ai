@@ -20,6 +20,7 @@ uv pip install --python .venv/bin/python -r requirements-eval.txt        # adds 
 .venv/bin/python eval/latency_breakdown.py --run-id baseline-1            # model / tools / retrieval / validator time (LangSmith)
 .venv/bin/python eval/retrieval_compare.py --run-id v1-retrieval-1        # dense vs BM25 vs hybrid on the RAG items, retriever level (Task 6 V1)
 .venv/bin/python eval/run_v1.py --run-id v1-1                              # full run, frozen v1.1.1 + budget guard + exact-input judgment reuse (Task 6)
+.venv/bin/python eval/bm25_compare.py                                     # custom vs rank_bm25 scorer, BM25-only and hybrid, 10 RAG items (V4 -> results/v4-bm25-1)
 .venv/bin/python -m pytest                                                # includes offline tests of the checks
 ```
 
@@ -106,3 +107,5 @@ while the two content chunks were missed at retriever level).
 ```
 
 `run_v1.py` writes each turn's guardrail flags to `guardrail_log.jsonl` (no score reads it). Results: README Task 7.1.
+
+**Retrieval backend (V4).** Runs from `v4-1` on use `RAG_BM25_IMPL=rank_bm25`, the default, which `run_config.json` records. To reproduce V1–V3.2 runs, set `RAG_BM25_IMPL=custom`. Final V0–V4 comparison: README 7.8.
