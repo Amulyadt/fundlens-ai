@@ -135,6 +135,24 @@ class BM25:
         return out
 
 
+class LibraryBM25:
+    """V4 experiment: rank_bm25.BM25Okapi (k1=1.5, b=0.75, epsilon=0.25) behind the same .scores() interface.
+    Differences from BM25 above: idf = log((N - n + 0.5) / (n + 0.5)) without the +1, so a term in more than half of the
+    chunks has a negative idf, which the library replaces by epsilon x the average idf; a term in exactly half scores 0.
+    Scores can therefore be 0 for a chunk that matches only such terms; _bm25 keeps only scores > 0 for both classes."""
+
+    def __init__(self, docs: list[list[str]], k1: float = 1.5, b: float = 0.75):
+        from rank_bm25 import BM25Okapi
+
+        self.bm = BM25Okapi(docs, k1=k1, b=b, epsilon=0.25)
+
+    def scores(self, query: list[str]) -> list[float]:
+        return [float(x) for x in self.bm.get_scores(query)]
+
+
+BM25_IMPLS = {"custom": BM25, "rank_bm25": LibraryBM25}
+
+
 def rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
     """Reciprocal rank fusion: score(d) = sum over rankings of 1 / (k + rank). Ties keep the first ranking's order."""
     fused: dict[str, float] = {}
@@ -148,8 +166,11 @@ def rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
 
 
 @lru_cache
-def _keyword_index() -> tuple[list[dict], BM25]:
-    """BM25 over exactly the chunks stored in Qdrant (same corpus and boundaries as dense search)."""
+def _keyword_index(impl: str | None = None) -> tuple[list[dict], BM25 | LibraryBM25]:
+    """BM25 over exactly the chunks stored in Qdrant (same corpus and boundaries as dense search). impl: RAG_BM25_IMPL."""
+    impl = impl or get_settings().rag_bm25_impl
+    if impl not in BM25_IMPLS:
+        raise ValueError(f"unknown BM25 implementation {impl!r}; expected one of {tuple(BM25_IMPLS)}")
     qc, payloads, offset = _search_client(), [], None
     while True:
         pts, offset = qc.scroll(get_settings().qdrant_collection, limit=256, offset=offset, with_payload=True)
@@ -157,7 +178,7 @@ def _keyword_index() -> tuple[list[dict], BM25]:
         if offset is None:
             break
     payloads.sort(key=lambda p: p["chunk_id"])
-    return payloads, BM25([tokenize(p["text"]) for p in payloads])
+    return payloads, BM25_IMPLS[impl]([tokenize(p["text"]) for p in payloads])
 
 
 def _dense(vec: list[float], ticker: str | None, limit: int) -> list[tuple[dict, float]]:
@@ -168,7 +189,7 @@ def _dense(vec: list[float], ticker: str | None, limit: int) -> list[tuple[dict,
 
 
 def _bm25(query: str, ticker: str | None, limit: int) -> list[tuple[dict, float]]:
-    payloads, bm = _keyword_index()
+    payloads, bm = _keyword_index(get_settings().rag_bm25_impl)
     hits = [(p, sc) for p, sc in zip(payloads, bm.scores(tokenize(query))) if sc > 0 and (not ticker or p["ticker"] == ticker)]
     return sorted(hits, key=lambda h: -h[1])[:limit]
 

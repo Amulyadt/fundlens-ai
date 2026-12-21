@@ -46,6 +46,8 @@ def prior_spend(results: Path, current: str) -> float:
             continue
         if (d / "retrieval_compare.json").exists():
             total += json.loads((d / "retrieval_compare.json").read_text())["cost_usd"]["total"]
+        if (d / "bm25_compare.json").exists():  # V4 retriever-level experiment
+            total += json.loads((d / "bm25_compare.json").read_text())["cost_usd"]["total"]
         if (d / "run_config.json").exists() and (d / "summary.json").exists():
             total += json.loads((d / "summary.json").read_text())["cost_usd"]["eval_total"]
     return total

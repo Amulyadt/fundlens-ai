@@ -16,6 +16,7 @@ langgraph-checkpoint-sqlite==3.2.0
 langgraph-checkpoint-postgres==3.3.0
 langsmith==0.18.0
 qdrant-client==1.20.1
+rank-bm25==0.2.2  # V4 experiment only (RAG_BM25_IMPL=rank_bm25); imported lazily, not used by default
 tiktoken==0.14.0
 pypdf==6.21.4
 # Tests

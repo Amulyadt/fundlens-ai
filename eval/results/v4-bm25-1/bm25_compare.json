@@ -1,0 +1,3087 @@
+{
+ "run_id": "v4-bm25-1",
+ "evaluator": {
+  "frozen_version": "1.1.1",
+  "matches_frozen": true
+ },
+ "fixed": {
+  "top_k": 5,
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "k1": 1.5,
+  "b": 0.75,
+  "epsilon": 0.25
+ },
+ "dependency": {
+  "rank_bm25": "0.2.2",
+  "numpy": "2.5.5",
+  "python": "3.13.14",
+  "license": "Apache2.0"
+ },
+ "summary": {
+  "custom/bm25": {
+   "recall_at_5": 0.9,
+   "hit_at_1": 7,
+   "contextual_precision": 0.825,
+   "contextual_recall": 0.9,
+   "contextual_relevancy": 0.2535
+  },
+  "custom/hybrid": {
+   "recall_at_5": 0.9,
+   "hit_at_1": 7,
+   "contextual_precision": 0.7843,
+   "contextual_recall": 0.9,
+   "contextual_relevancy": 0.2391
+  },
+  "rank_bm25/bm25": {
+   "recall_at_5": 0.9,
+   "hit_at_1": 8,
+   "contextual_precision": 0.8417,
+   "contextual_recall": 0.9,
+   "contextual_relevancy": 0.1926
+  },
+  "rank_bm25/hybrid": {
+   "recall_at_5": 0.9,
+   "hit_at_1": 7,
+   "contextual_precision": 0.7593,
+   "contextual_recall": 0.9,
+   "contextual_relevancy": 0.2338
+  }
+ },
+ "top5_identical": {
+  "bm25": 1,
+  "hybrid": 4
+ },
+ "top5_identical_by_item": {
+  "bm25": {
+   "SYN-R03": false,
+   "SYN-R05": false,
+   "SYN-R08": false,
+   "SYN-R09": false,
+   "SYN-R10": false,
+   "SYN-R11": false,
+   "SYN-R12": false,
+   "SYN-R13": false,
+   "SYN-R14": true,
+   "SYN-R16": false
+  },
+  "hybrid": {
+   "SYN-R03": true,
+   "SYN-R05": true,
+   "SYN-R08": false,
+   "SYN-R09": false,
+   "SYN-R10": false,
+   "SYN-R11": false,
+   "SYN-R12": false,
+   "SYN-R13": true,
+   "SYN-R14": true,
+   "SYN-R16": false
+  }
+ },
+ "latency_ms": {
+  "custom": {
+   "median": 0.154,
+   "p95": 0.278
+  },
+  "rank_bm25": {
+   "median": 0.375,
+   "p95": 0.648
+  }
+ },
+ "index_build_ms": {
+  "custom": 2.7,
+  "rank_bm25": 3.6
+ },
+ "diagnostics": [
+  {
+   "id": "SYN-R03",
+   "ticker": "VTI",
+   "query_terms": 15,
+   "negative_raw_idf_terms": [
+    "as",
+    "of"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 5,
+   "matching_but_zero_score": 0,
+   "pool_custom": 5,
+   "pool_rank_bm25": 5,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.8
+  },
+  {
+   "id": "SYN-R05",
+   "ticker": "VXUS",
+   "query_terms": 15,
+   "negative_raw_idf_terms": [
+    "as",
+    "of"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 7,
+   "matching_but_zero_score": 0,
+   "pool_custom": 7,
+   "pool_rank_bm25": 7,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.81
+  },
+  {
+   "id": "SYN-R08",
+   "ticker": "BND",
+   "query_terms": 20,
+   "negative_raw_idf_terms": [
+    "2026-09-30",
+    "as",
+    "of",
+    "total"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 7,
+   "matching_but_zero_score": 0,
+   "pool_custom": 7,
+   "pool_rank_bm25": 7,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.714
+  },
+  {
+   "id": "SYN-R09",
+   "ticker": "VOO",
+   "query_terms": 22,
+   "negative_raw_idf_terms": [
+    "as",
+    "of"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 5,
+   "matching_but_zero_score": 0,
+   "pool_custom": 5,
+   "pool_rank_bm25": 5,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.8
+  },
+  {
+   "id": "SYN-R10",
+   "ticker": "QQQ",
+   "query_terms": 18,
+   "negative_raw_idf_terms": [
+    "as",
+    "of"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 7,
+   "matching_but_zero_score": 0,
+   "pool_custom": 7,
+   "pool_rank_bm25": 7,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.905
+  },
+  {
+   "id": "SYN-R11",
+   "ticker": "SCHD",
+   "query_terms": 19,
+   "negative_raw_idf_terms": [
+    "as",
+    "of"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 5,
+   "matching_but_zero_score": 0,
+   "pool_custom": 5,
+   "pool_rank_bm25": 5,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.8
+  },
+  {
+   "id": "SYN-R12",
+   "ticker": "VXUS",
+   "query_terms": 19,
+   "negative_raw_idf_terms": [
+    "as",
+    "etf",
+    "of",
+    "total",
+    "vanguard"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 7,
+   "matching_but_zero_score": 0,
+   "pool_custom": 7,
+   "pool_rank_bm25": 7,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.905
+  },
+  {
+   "id": "SYN-R13",
+   "ticker": "VGT",
+   "query_terms": 17,
+   "negative_raw_idf_terms": [
+    "as",
+    "of"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 5,
+   "matching_but_zero_score": 0,
+   "pool_custom": 5,
+   "pool_rank_bm25": 5,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.6
+  },
+  {
+   "id": "SYN-R14",
+   "ticker": "SCHD",
+   "query_terms": 21,
+   "negative_raw_idf_terms": [
+    "as",
+    "of",
+    "total"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 5,
+   "matching_but_zero_score": 0,
+   "pool_custom": 5,
+   "pool_rank_bm25": 5,
+   "pool_same_order": true,
+   "pool_kendall_tau": 1.0
+  },
+  {
+   "id": "SYN-R16",
+   "ticker": "FXAIX",
+   "query_terms": 17,
+   "negative_raw_idf_terms": [
+    "2026-09-30",
+    "as",
+    "of"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 7,
+   "matching_but_zero_score": 0,
+   "pool_custom": 7,
+   "pool_rank_bm25": 7,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.429
+  },
+  {
+   "id": "SYN-R16",
+   "ticker": "VOO",
+   "query_terms": 17,
+   "negative_raw_idf_terms": [
+    "2026-09-30",
+    "as",
+    "of"
+   ],
+   "zero_idf_terms": [],
+   "matching_chunks": 5,
+   "matching_but_zero_score": 0,
+   "pool_custom": 5,
+   "pool_rank_bm25": 5,
+   "pool_same_order": false,
+   "pool_kendall_tau": 0.8
+  }
+ ],
+ "judgments": {
+  "fresh_rows": 15,
+  "reused_rows": 25
+ },
+ "cost_usd": {
+  "judge": 0.7289,
+  "embeddings": 6e-06,
+  "total": 0.7289
+ },
+ "rows": [
+  {
+   "id": "SYN-R03",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "What are VTI\u2019s benchmark, inception date, and expense ratio as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VTI:001:00",
+    "CARD-VTI:000:00",
+    "CARD-VTI:002:00",
+    "CARD-VTI:003:00",
+    "CARD-VTI:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VTI:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VTI:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VTI:002:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VTI:003:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VTI:004:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first retrieval-context node directly supplies all requested facts\u2014'Benchmark: Morningstar US Total Market Index,' 'Inception: 2001-05-24,' and 'Expense ratio: 0.03%' as of '2026-09-30'\u2014and the second supports fund identification. Both correctly precede irrelevant retrieval-context nodes: the third reports 'NAV total returns,' the fourth describes '3496 holdings rows,' and the fifth provides allocations such as 'Technology 43.1%.' This is ideal ranking!",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, including the ETF\u2019s name, benchmark, May 24, 2001 inception date, and 0.03% expense ratio as of September 30, 2026.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.2593,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.26 because the context includes the requested facts\u2014\u201cMorningstar US Total Market Index,\u201d \u201c2001-05-24,\u201d and an expense ratio of \u201c0.03%\u201d as of September 30, 2026\u2014but most content concerns unrelated performance, holdings, and allocations, such as \u201cNAV total returns\u201d and \u201cTechnology sector allocation was 43.1%.\u201d",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R03",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "What are VTI\u2019s benchmark, inception date, and expense ratio as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VTI:001:00",
+    "CARD-VTI:002:00",
+    "CARD-VTI:000:00",
+    "CARD-VTI:004:00",
+    "CARD-VTI:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VTI:001:00",
+     2,
+     1
+    ],
+    [
+     "CARD-VTI:002:00",
+     1,
+     3
+    ],
+    [
+     "CARD-VTI:000:00",
+     4,
+     2
+    ],
+    [
+     "CARD-VTI:004:00",
+     3,
+     5
+    ],
+    [
+     "CARD-VTI:003:00",
+     5,
+     4
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.8333,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 0.83 because the first node in the retrieval contexts directly supplies all requested facts, including 'Benchmark: Morningstar US Total Market Index,' 'Inception: 2001-05-24,' and 'Expense ratio: 0.03% ... as of 2026-09-30.' It is not higher because the irrelevant second node reports 'NAV total returns' and 'Market price total returns,' ranking above the relevant third node, whose heading identifies 'Vanguard Morningstar Total Stock Market ETF (VTI).' The second node should rank below that supporting identification. The irrelevant fourth and fifth nodes are appropriately ranked lower: 'Technology 43.1%' and '3496 holdings rows' do not establish the requested facts.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming the fund\u2019s identity, benchmark, May 24, 2001 inception date, and 0.03% expense ratio as of September 30, 2026.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.2143,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.21 because the context includes the requested facts\u2014\u201cMorningstar US Total Market Index,\u201d \u201cMay 24, 2001,\u201d and \u201c0.03%\u201d as of September 30, 2026\u2014but is dominated by unrelated performance, holdings, and allocation details. For example, \u201csince_inception 9.44%\u201d is a return, not an inception date, and \u201cTechnology sector allocation was 43.1%\u201d describes exposure rather than the requested attributes.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R03",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "What are VTI\u2019s benchmark, inception date, and expense ratio as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VTI:001:00",
+    "CARD-VTI:000:00",
+    "CARD-VTI:002:00",
+    "CARD-VTI:004:00",
+    "CARD-VTI:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VTI:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VTI:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VTI:002:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VTI:004:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VTI:003:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because relevant nodes lead the retrieval contexts: the first node supplies all three facts, including 'Benchmark: Morningstar US Total Market Index. Inception: 2001-05-24' and 'Expense ratio: 0.03%,' while the second identifies VTI. Irrelevant nodes are correctly ranked lower: the third covers 'NAV total returns,' the fourth allocations such as 'Technology 43.1%,' and the fifth '3496 holdings rows,' none answering the requested facts. This is the maximum score\u2014a well-ordered retrieval!",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming the fund\u2019s identity, benchmark, May 24, 2001 inception date, and 0.03% expense ratio as of September 30, 2026.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.2222,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.22 because the context provides the requested facts\u2014\u201cMorningstar US Total Market Index,\u201d \u201c2001-05-24,\u201d and an expense ratio of \u201c0.03%\u201d as of September 30, 2026\u2014but most content concerns unrelated performance, provenance, and portfolio composition, such as \u201cTechnology sector allocation was 43.1%,\u201d or holdings at a mismatched date, \u201c2026-11-30.\u201d",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R03",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "What are VTI\u2019s benchmark, inception date, and expense ratio as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VTI:001:00",
+    "CARD-VTI:002:00",
+    "CARD-VTI:000:00",
+    "CARD-VTI:004:00",
+    "CARD-VTI:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VTI:001:00",
+     2,
+     1
+    ],
+    [
+     "CARD-VTI:002:00",
+     1,
+     3
+    ],
+    [
+     "CARD-VTI:000:00",
+     4,
+     2
+    ],
+    [
+     "CARD-VTI:004:00",
+     3,
+     4
+    ],
+    [
+     "CARD-VTI:003:00",
+     5,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.8333,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 0.83 because the first node in the retrieval contexts directly supplies all requested facts, including 'Benchmark: Morningstar US Total Market Index,' 'Inception: 2001-05-24,' and 'Expense ratio: 0.03% ... as of 2026-09-30.' It is not higher because the irrelevant second node reports 'NAV total returns' and 'Market price total returns,' ranking above the relevant third node, whose heading identifies 'Vanguard Morningstar Total Stock Market ETF (VTI).' The second node should rank below that supporting identification. The irrelevant fourth and fifth nodes are appropriately ranked lower: 'Technology 43.1%' and '3496 holdings rows' do not establish the requested facts.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming the fund\u2019s identity, benchmark, May 24, 2001 inception date, and 0.03% expense ratio as of September 30, 2026.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.2143,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.21 because the context includes the requested facts\u2014\u201cMorningstar US Total Market Index,\u201d \u201cMay 24, 2001,\u201d and \u201c0.03%\u201d as of September 30, 2026\u2014but is dominated by unrelated performance, holdings, and allocation details. For example, \u201csince_inception 9.44%\u201d is a return, not an inception date, and \u201cTechnology sector allocation was 43.1%\u201d describes exposure rather than the requested attributes.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R03:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R05",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "What were VXUS\u2019s benchmark index and prospectus-reported expense ratio as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VXUS:001:00",
+    "CARD-VXUS:000:00",
+    "CARD-VXUS:004:00",
+    "CARD-VXUS:002:00",
+    "CARD-VXUS:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VXUS:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VXUS:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VXUS:004:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VXUS:002:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VXUS:003:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly supplies both requested facts: 'Benchmark: FTSE Global All Cap ex US Index' and 'Expense ratio: 0.05%' as of 2026-09-30. Irrelevant nodes are correctly ranked below it: the second only identifies the fund, the third contains only 'Breakdowns,' the fourth reports 'NAV total returns,' and the fifth lists '8922 holdings rows,' none supplying the requested facts. This is ideal ranking.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming VXUS\u2019s benchmark and prospectus-reported expense ratio of 0.05% as of September 30, 2026.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.4375,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.44 because the context directly provides the requested benchmark, 'FTSE Global All Cap ex US Index,' and prospectus expense ratio, '0.05% as of September 30, 2026,' but includes substantial unrelated material such as 'NAV total returns,' the 'inception date,' and 'largest issuers by reported weight.'",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R05",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "What were VXUS\u2019s benchmark index and prospectus-reported expense ratio as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VXUS:001:00",
+    "CARD-VXUS:002:00",
+    "CARD-VXUS:000:00",
+    "CARD-VXUS:004:00",
+    "CARD-VXUS:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VXUS:001:00",
+     2,
+     1
+    ],
+    [
+     "CARD-VXUS:002:00",
+     1,
+     4
+    ],
+    [
+     "CARD-VXUS:000:00",
+     3,
+     2
+    ],
+    [
+     "CARD-VXUS:004:00",
+     4,
+     3
+    ],
+    [
+     "CARD-VXUS:003:00",
+     5,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides both requested facts: 'Benchmark: FTSE Global All Cap ex US Index' and 'Expense ratio: 0.05%' as of 2026-09-30. Irrelevant nodes are correctly ranked lower: the second covers 'NAV total returns,' the third offers a 'Derived summary,' the fourth only a 'Breakdowns' heading, and the fifth '8922 holdings rows.' This is ideal ranking.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which identifies VXUS, its FTSE Global All Cap ex US Index benchmark, and its prospectus-reported expense ratio of 0.05% as of September 30, 2026.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.4,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.40 because the context provides the requested benchmark, \u201cFTSE Global All Cap ex US Index,\u201d and prospectus-reported expense ratio, \u201c0.05%,\u201d as of September 30, 2026, but includes substantial unrelated material, such as \u201cNAV total returns,\u201d \u201cmarket price total returns,\u201d and holdings \u201cas of November 30, 2026.\u201d",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R05",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "What were VXUS\u2019s benchmark index and prospectus-reported expense ratio as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VXUS:001:00",
+    "CARD-VXUS:000:00",
+    "CARD-VXUS:002:00",
+    "CARD-VXUS:003:00",
+    "CARD-VXUS:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VXUS:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VXUS:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VXUS:002:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VXUS:003:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VXUS:004:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides both requested facts: 'Benchmark: FTSE Global All Cap ex US Index' and 'Expense ratio: 0.05%' as of 2026-09-30. Irrelevant nodes are correctly ranked below it: the second offers only a 'Derived summary,' the third reports 'NAV total returns,' the fourth lists '8922 holdings rows,' and the fifth contains only a 'Breakdowns' heading. This is the ideal ordering.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which identifies VXUS, its FTSE Global All Cap ex US Index benchmark, and its prospectus-reported 0.05% expense ratio as of September 30, 2026.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.4,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.40 because the context directly provides the requested benchmark, 'FTSE Global All Cap ex US Index,' and prospectus-reported expense ratio, '0.05%,' as of September 30, 2026, but much of it concerns unrelated 'historical performance,' 'NAV total returns,' and 'largest issuers by reported weight.'",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R05",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "What were VXUS\u2019s benchmark index and prospectus-reported expense ratio as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VXUS:001:00",
+    "CARD-VXUS:002:00",
+    "CARD-VXUS:000:00",
+    "CARD-VXUS:004:00",
+    "CARD-VXUS:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VXUS:001:00",
+     2,
+     1
+    ],
+    [
+     "CARD-VXUS:002:00",
+     1,
+     3
+    ],
+    [
+     "CARD-VXUS:000:00",
+     3,
+     2
+    ],
+    [
+     "CARD-VXUS:004:00",
+     4,
+     5
+    ],
+    [
+     "CARD-VXUS:003:00",
+     5,
+     4
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides both requested facts: 'Benchmark: FTSE Global All Cap ex US Index' and 'Expense ratio: 0.05%' as of 2026-09-30. Irrelevant nodes are correctly ranked lower: the second covers 'NAV total returns,' the third offers a 'Derived summary,' the fourth only a 'Breakdowns' heading, and the fifth '8922 holdings rows.' This is ideal ranking.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which identifies VXUS, its FTSE Global All Cap ex US Index benchmark, and its prospectus-reported expense ratio of 0.05% as of September 30, 2026.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.4,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.40 because the context provides the requested benchmark, \u201cFTSE Global All Cap ex US Index,\u201d and prospectus-reported expense ratio, \u201c0.05%,\u201d as of September 30, 2026, but includes substantial unrelated material, such as \u201cNAV total returns,\u201d \u201cmarket price total returns,\u201d and holdings \u201cas of November 30, 2026.\u201d",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R05:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R08",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "How does BND\u2019s expense ratio as of 2026-09-30 compare with its total annual operating expenses in the 2026-04-28 prospectus?",
+   "retrieved_ids": [
+    "CARD-BND:001:00",
+    "CARD-BND:002:00",
+    "CARD-BND:004:00",
+    "CARD-BND:003:00",
+    "CARD-BND:000:00"
+   ],
+   "ranks": [
+    [
+     "CARD-BND:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-BND:002:00",
+     null,
+     2
+    ],
+    [
+     "CARD-BND:004:00",
+     null,
+     3
+    ],
+    [
+     "CARD-BND:003:00",
+     null,
+     4
+    ],
+    [
+     "CARD-BND:000:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly establishes that 'Expense ratio: 0.03%' and 'total annual operating expenses: 0.03%' match for the specified dates. Irrelevant nodes are correctly ranked below it: the second reports only 'NAV total returns' and 'Market price total returns,' the third contains only 'Breakdowns,' the fourth states 'No holdings collected,' and the fifth offers a 'Derived summary' without relevant expense figures. This is ideal ranking.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R08:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming BND\u2019s 0.03% expense ratio as of 2026-09-30 matches its 0.03% total annual operating expenses in the prospectus dated 2026-04-28.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R08:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.3333,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.33 because the context provides the key comparison\u2014BND\u2019s expense ratio as of 2026-09-30 is \"0.03%\" and its 2026-04-28 prospectus operating expenses are \"0.03%\"\u2014but much of the retrieved material is unrelated, including \"NAV total returns,\" \"market price total returns,\" and \"No holdings collected (bond fund breakdowns only).\"",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R08:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R08",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "How does BND\u2019s expense ratio as of 2026-09-30 compare with its total annual operating expenses in the 2026-04-28 prospectus?",
+   "retrieved_ids": [
+    "CARD-BND:002:00",
+    "CARD-BND:001:00",
+    "CARD-BND:000:00",
+    "CARD-BND:003:00",
+    "CARD-BND:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-BND:002:00",
+     1,
+     2
+    ],
+    [
+     "CARD-BND:001:00",
+     2,
+     1
+    ],
+    [
+     "CARD-BND:000:00",
+     3,
+     5
+    ],
+    [
+     "CARD-BND:003:00",
+     4,
+     4
+    ],
+    [
+     "CARD-BND:004:00",
+     7,
+     3
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 2,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.5833,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.58 because relevant retrieval-context nodes rank second and third: the second node directly matches 'Expense ratio: 0.03%' with 'total annual operating expenses: 0.03%,' while the third confirms 'Vanguard Total Bond Market ETF (BND).' It is not higher because the first node discusses only 'NAV total returns' and 'Market price total returns' and should rank below those relevant nodes. The irrelevant fourth and fifth nodes are appropriately ranked lower, offering only 'No holdings collected (bond fund breakdowns only)' and 'Breakdowns,' respectively.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R08:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 2 in retrieval context, which confirms both the 0.03% expense ratio as of 2026-09-30 and the matching annual operating expenses in the prospectus dated 2026-04-28.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R08:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.3077,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.31 because the context provides the key comparison\u2014an expense ratio of '0.03%' as of 2026-09-30 and total annual operating expenses of '0.03%' in the 2026-04-28 prospectus\u2014but much of it concerns unrelated 'NAV total returns,' 'market price total returns,' and 'No holdings collected' information.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R08:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R08",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "How does BND\u2019s expense ratio as of 2026-09-30 compare with its total annual operating expenses in the 2026-04-28 prospectus?",
+   "retrieved_ids": [
+    "CARD-BND:001:00",
+    "CARD-BND:002:00",
+    "CARD-BND:004:00",
+    "CARD-BND:004:01",
+    "CARD-BND:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-BND:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-BND:002:00",
+     null,
+     2
+    ],
+    [
+     "CARD-BND:004:00",
+     null,
+     3
+    ],
+    [
+     "CARD-BND:004:01",
+     null,
+     4
+    ],
+    [
+     "CARD-BND:003:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides both matching figures: 'Expense ratio: 0.03%' and 'total annual operating expenses: 0.03%'. It correctly ranks above irrelevant nodes 2\u20135, which cover 'NAV total returns', a 'Breakdowns' heading, portfolio composition, and 'No holdings collected', rather than the requested expenses. This is ideal ranking!",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming that BND\u2019s 0.03% expense ratio as of 2026-09-30 matches its 0.03% total annual operating expenses in the prospectus dated 2026-04-28.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.1304,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.13 because most context covers unrelated material, including 'NAV total returns' and 'portfolio composition.' However, the relevant statements directly establish that the expense ratio as of 2026-09-30 is '0.03%' and total annual operating expenses in the 2026-04-28 prospectus are '0.03%', so the figures are identical.",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R08",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "How does BND\u2019s expense ratio as of 2026-09-30 compare with its total annual operating expenses in the 2026-04-28 prospectus?",
+   "retrieved_ids": [
+    "CARD-BND:002:00",
+    "CARD-BND:001:00",
+    "CARD-BND:003:00",
+    "CARD-BND:000:00",
+    "CARD-BND:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-BND:002:00",
+     1,
+     2
+    ],
+    [
+     "CARD-BND:001:00",
+     2,
+     1
+    ],
+    [
+     "CARD-BND:003:00",
+     4,
+     5
+    ],
+    [
+     "CARD-BND:000:00",
+     3,
+     7
+    ],
+    [
+     "CARD-BND:004:00",
+     7,
+     3
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 2,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.5,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.50 because the relevant second node in the retrieval contexts directly matches 'Expense ratio: 0.03% ... as of 2026-09-30' with 'total annual operating expenses: 0.03% (prospectus dated 2026-04-28),' but ranks below the irrelevant first node, which reports only 'NAV total returns' and 'Market price total returns.' The first node should rank lower because returns do not answer the expense comparison. The score retains credit because the relevant second node ranks above the irrelevant third through fifth nodes, which provide only 'No holdings collected (bond fund breakdowns only),' an overview disclaimer, and a 'Vanguard Total Bond Market ETF (BND): Breakdowns' heading, respectively.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 2 in retrieval context, which confirms both matching 0.03% figures and their respective dates.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.3077,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.31 because the context provides the key comparison\u2014BND\u2019s expense ratio as of 2026-09-30 is \"0.03%\" and its 2026-04-28 prospectus operating expenses are \"0.03%\"\u2014but much of it is unrelated: \"NAV total returns\" describe performance, while \"No holdings collected (bond fund breakdowns only)\" supplies neither expense figure.",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R09",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight?",
+   "retrieved_ids": [
+    "CARD-VOO:003:00",
+    "CARD-VOO:000:00",
+    "CARD-VOO:001:00",
+    "CARD-VOO:002:00",
+    "CARD-VOO:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VOO:003:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VOO:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VOO:001:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VOO:002:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VOO:004:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly answers the question with holdings 'as of 2026-11-30': 'Apple Inc 8.15%; NVIDIA Corp 5.82%; Microsoft Corp 5.71%.' The irrelevant second through fifth nodes correctly rank below it, covering only the fund overview, 'Expense ratio: 0.03%', 'NAV total returns as of 2026-09-30', and sector allocations such as 'Information Technology 39.7%', respectively. This is ideal ordering.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R09:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentences 1\u20132, confirming that as of November 30, 2026, Apple was VOO\u2019s largest holding at 8.15% and NVIDIA was second at 5.82%.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R09:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.125,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.12 because the context states 'Apple Inc was the largest issuer by reported weight at 8.15%, followed by NVIDIA Corp at 5.82%,' but the profile is dated 'September 30, 2026,' not the requested November 30, 2026. Most remaining content concerns unrelated fees, performance, and allocations; for example, the 'expense ratio' is 'a fund fee, not a holding weight.'",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R09:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R09",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight?",
+   "retrieved_ids": [
+    "CARD-VOO:003:00",
+    "CARD-VOO:000:00",
+    "CARD-VOO:004:00",
+    "CARD-VOO:002:00",
+    "CARD-VOO:001:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VOO:003:00",
+     1,
+     1
+    ],
+    [
+     "CARD-VOO:000:00",
+     4,
+     2
+    ],
+    [
+     "CARD-VOO:004:00",
+     2,
+     5
+    ],
+    [
+     "CARD-VOO:002:00",
+     3,
+     4
+    ],
+    [
+     "CARD-VOO:001:00",
+     5,
+     3
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly answers the question with holdings 'as of 2026-11-30': 'Apple Inc 8.15%; NVIDIA Corp 5.82%; Microsoft Corp 5.71%.' It correctly ranks above irrelevant nodes 2\u20135, which provide only an overview, allocations, returns, and general fund details\u2014not the requested holdings and weights. This is ideal ranking.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R09:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentences 1\u20132, confirming Apple as VOO\u2019s largest holding at 8.15% and NVIDIA as second-largest at 5.82% as of November 30, 2026.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R09:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.12,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.12 because most context concerns unrelated sector allocations, performance, and fees, such as \u201cInformation Technology sector weight was 39.7%\u201d and \u201cexpense ratio ... 0.03%.\u201d However, the relevant statements directly answer the question: coverage is \u201cas of November 30, 2026,\u201d with \u201cApple Inc at 8.15%\u201d largest and \u201cNVIDIA Corp at 5.82%\u201d second-largest.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R09:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R09",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight?",
+   "retrieved_ids": [
+    "CARD-VOO:003:00",
+    "CARD-VOO:000:00",
+    "CARD-VOO:001:00",
+    "CARD-VOO:004:00",
+    "CARD-VOO:002:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VOO:003:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VOO:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VOO:001:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VOO:004:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VOO:002:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly answers the question with holdings 'as of 2026-11-30': 'Apple Inc 8.15%; NVIDIA Corp 5.82%'. All irrelevant nodes correctly rank below it: the second provides only a 'Derived summary', the third fund facts such as 'Expense ratio: 0.03%', the fourth allocations including 'country: US 100.00%', and the fifth 'NAV total returns', not the requested holdings. This is ideal ranking.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentences 1\u20132, confirming that as of November 30, 2026, Apple was VOO\u2019s largest holding at 8.15% and NVIDIA was second at 5.82%.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.1154,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.12 because most context covers unrelated fees, sector allocations, performance, or the mismatched date 'September 30, 2026.' However, it directly answers the question with 'Apple Inc was the largest issuer by reported weight at 8.15%, followed by NVIDIA Corp at 5.82%' and reports holdings 'as of November 30, 2026.'",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R09",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight?",
+   "retrieved_ids": [
+    "CARD-VOO:003:00",
+    "CARD-VOO:004:00",
+    "CARD-VOO:000:00",
+    "CARD-VOO:002:00",
+    "CARD-VOO:001:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VOO:003:00",
+     1,
+     1
+    ],
+    [
+     "CARD-VOO:004:00",
+     2,
+     4
+    ],
+    [
+     "CARD-VOO:000:00",
+     4,
+     2
+    ],
+    [
+     "CARD-VOO:002:00",
+     3,
+     5
+    ],
+    [
+     "CARD-VOO:001:00",
+     5,
+     3
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.8333,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 0.83 because the first node in the retrieval contexts directly answers the question with holdings 'as of 2026-11-30': 'Apple Inc 8.15%; NVIDIA Corp 5.82%; Microsoft Corp 5.71%'. However, the irrelevant second node, containing allocations such as 'Information Technology 39.7%', ranks above the relevant third node identifying 'Vanguard S&P 500 ETF (VOO)', preventing a higher score. The irrelevant fourth and fifth nodes are appropriately ranked lower: 'NAV total returns as of 2026-09-30' and 'Expense ratio: 0.03%' do not establish holding rankings or weights.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentences 1\u20132, confirming that as of November 30, 2026, Apple was VOO\u2019s largest holding at 8.15% and NVIDIA was second at 5.82%.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.125,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.12 because most context concerns unrelated sector allocations, performance, and fees, such as \"Information Technology sector weight was 39.7%\" and \"expense ratio was 0.03%.\" However, the relevant statement directly answers the question: as of November 30, 2026, the largest holdings were \"Apple Inc at 8.15%\" and \"NVIDIA Corp at 5.82%.\"",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R10",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "What were Invesco QQQ Trust\u2019s (QQQ) five largest issuers and reported weights as of December 17, 2026?",
+   "retrieved_ids": [
+    "CARD-QQQ:003:00",
+    "CARD-QQQ:000:00",
+    "CARD-QQQ:004:00",
+    "CARD-QQQ:001:00",
+    "CARD-QQQ:002:00"
+   ],
+   "ranks": [
+    [
+     "CARD-QQQ:003:00",
+     null,
+     1
+    ],
+    [
+     "CARD-QQQ:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-QQQ:004:00",
+     null,
+     3
+    ],
+    [
+     "CARD-QQQ:001:00",
+     null,
+     4
+    ],
+    [
+     "CARD-QQQ:002:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the retrieval contexts rank all relevant nodes first: the first node directly supplies holdings 'as of 2026-12-17' and all five issuers\u2019 weights, while the second confirms 'Invesco QQQ Trust, Series 1 (QQQ).' The irrelevant third through fifth nodes correctly rank lower, providing only a 'Breakdowns' heading, fund characteristics such as 'Vehicle: ETF,' and 'NAV total returns as of 2026-09-30,' rather than the requested holdings. This is ideal ordering.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R10:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which provides the December 17, 2026 holdings date and all five largest issuers with their exact reported weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R10:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.2308,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.23 because the context includes the requested December 17, 2026 holdings date and directly lists the five largest issuers: \u201cApple Inc at 8.07%, NVIDIA Corp at 5.60%, Microsoft Corp at 5.49%, Alphabet Inc at 5.32%, and Amazon.com Inc at 4.71%.\u201d However, much of the context concerns unrelated material, including \u201cfund fees, not issuer weights,\u201d historical returns, provenance, and a profile dated \u201cSeptember 30, 2026,\u201d limiting overall relevance.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R10:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R10",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "What were Invesco QQQ Trust\u2019s (QQQ) five largest issuers and reported weights as of December 17, 2026?",
+   "retrieved_ids": [
+    "CARD-QQQ:003:00",
+    "CARD-QQQ:002:00",
+    "CARD-QQQ:000:00",
+    "CARD-QQQ:001:00",
+    "CARD-QQQ:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-QQQ:003:00",
+     1,
+     1
+    ],
+    [
+     "CARD-QQQ:002:00",
+     2,
+     5
+    ],
+    [
+     "CARD-QQQ:000:00",
+     5,
+     2
+    ],
+    [
+     "CARD-QQQ:001:00",
+     3,
+     4
+    ],
+    [
+     "CARD-QQQ:004:00",
+     4,
+     3
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly supplies holdings 'as of 2026-12-17' and all five issuers and weights. Irrelevant retrieval-context nodes are correctly ranked below it: the second reports 'NAV total returns,' the third only identifies the fund, the fourth lists facts such as 'Expense ratio: 0.18%,' and the fifth provides only a 'Breakdowns' heading. None supplies the requested holdings data, so the ranking earns full credit.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R10:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which reports the same December 17, 2026 date and all five largest issuers with matching weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R10:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.2,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.20 because most context concerns unrelated material, including \u201cNAV total returns as of September 30, 2026,\u201d fund fees, and issuers that \u201cfall outside the five largest issuers requested.\u201d However, a small portion directly answers the question for December 17, 2026: \u201cApple Inc at 8.07%, NVIDIA Corp at 5.60%, Microsoft Corp at 5.49%, Alphabet Inc at 5.32%, and Amazon.com Inc at 4.71%.\u201d",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R10:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R10",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "What were Invesco QQQ Trust\u2019s (QQQ) five largest issuers and reported weights as of December 17, 2026?",
+   "retrieved_ids": [
+    "CARD-QQQ:003:00",
+    "CARD-QQQ:004:00",
+    "CARD-QQQ:000:00",
+    "CARD-QQQ:001:00",
+    "CARD-QQQ:002:00"
+   ],
+   "ranks": [
+    [
+     "CARD-QQQ:003:00",
+     null,
+     1
+    ],
+    [
+     "CARD-QQQ:004:00",
+     null,
+     2
+    ],
+    [
+     "CARD-QQQ:000:00",
+     null,
+     3
+    ],
+    [
+     "CARD-QQQ:001:00",
+     null,
+     4
+    ],
+    [
+     "CARD-QQQ:002:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides holdings 'as of 2026-12-17' and all five largest issuers with exact weights. It correctly outranks irrelevant nodes 2\u20135, which offer only 'Breakdowns,' a 'Derived summary,' general facts such as 'Benchmark: Nasdaq-100 Index,' or 'NAV total returns as of 2026-09-30,' rather than the requested holdings. This is ideal ranking.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which confirms the December 17, 2026 date and all five largest issuers with their exact reported weights.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.1818,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.18 because the context identifies QQQ and notes \"106 holdings rows, including 101 equity holdings, with full coverage as of December 17, 2026,\" but does not provide the five largest issuers or their weights. Most details concern unrelated metrics, such as \"total expense ratio of 0.18%\" and \"NAV total returns as of September 30, 2026.\"",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R10",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "What were Invesco QQQ Trust\u2019s (QQQ) five largest issuers and reported weights as of December 17, 2026?",
+   "retrieved_ids": [
+    "CARD-QQQ:003:00",
+    "CARD-QQQ:004:00",
+    "CARD-QQQ:002:00",
+    "CARD-QQQ:001:00",
+    "CARD-QQQ:000:00"
+   ],
+   "ranks": [
+    [
+     "CARD-QQQ:003:00",
+     1,
+     1
+    ],
+    [
+     "CARD-QQQ:004:00",
+     4,
+     2
+    ],
+    [
+     "CARD-QQQ:002:00",
+     2,
+     5
+    ],
+    [
+     "CARD-QQQ:001:00",
+     3,
+     4
+    ],
+    [
+     "CARD-QQQ:000:00",
+     5,
+     3
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly lists all five issuers and weights 'as of 2026-12-17.' The irrelevant nodes correctly rank below it: the second provides only 'Breakdowns,' the third reports 'NAV total returns,' the fourth gives facts such as 'Expense ratio: 0.18%,' and the fifth offers a 'Derived summary' without holdings or weights. This is ideal ranking, so no higher score is possible.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which reports QQQ\u2019s holdings as of December 17, 2026, and lists all five largest issuers with the exact weights shown.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.2143,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.21 because most context concerns unrelated returns, fees, or the mismatched date '2026-09-30.' However, it directly supplies the requested December 17, 2026 holdings: 'Apple Inc at 8.07%, NVIDIA Corp at 5.60%, Microsoft Corp at 5.49%, Alphabet Inc at 5.32%, and Amazon.com Inc at 4.71%.'",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R11",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?",
+   "retrieved_ids": [
+    "CARD-SCHD:001:00",
+    "CARD-SCHD:000:00",
+    "CARD-SCHD:003:00",
+    "CARD-SCHD:002:00",
+    "CARD-SCHD:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-SCHD:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-SCHD:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-SCHD:003:00",
+     null,
+     3
+    ],
+    [
+     "CARD-SCHD:002:00",
+     null,
+     4
+    ],
+    [
+     "CARD-SCHD:004:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 3,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.3333,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.33 because the only relevant node in the retrieval contexts ranks third: its holdings are dated 'as of 2026-12-17' and provide all ten requested issuers and weights. It should rank above the first node, which gives only 'Expense ratio: 0.06%' and benchmark information, and the second node, which names 'Schwab U.S. Dividend Equity ETF (SCHD)' without holdings or percentages. The score retains some credit because the relevant third node precedes the irrelevant fourth and fifth nodes, which report 'NAV total returns' and allocations such as 'Consumer Staples 20.0%,' respectively, rather than the requested issuer weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R11:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 3 in retrieval context fully supports sentence 1, matching the December 17, 2026 holdings date and all ten highest-weighted issuers and their exact weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R11:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.1481,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.15 because most context concerns unrelated fees, returns, and aggregate allocations, such as \"Expense ratio: 0.06%\" and \"Consumer Staples sector weight was 20.0%,\" often dated \"2026-09-30.\" However, it includes holdings \"as of December 17, 2026\" and directly supplies the ten largest issuers and weights, from \"PROCTER & GAMBLE 4.79%\" to \"CHEVRON 3.82%.\"",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R11:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R11",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?",
+   "retrieved_ids": [
+    "CARD-SCHD:003:00",
+    "CARD-SCHD:001:00",
+    "CARD-SCHD:004:00",
+    "CARD-SCHD:000:00",
+    "CARD-SCHD:002:00"
+   ],
+   "ranks": [
+    [
+     "CARD-SCHD:003:00",
+     1,
+     3
+    ],
+    [
+     "CARD-SCHD:001:00",
+     4,
+     1
+    ],
+    [
+     "CARD-SCHD:004:00",
+     2,
+     5
+    ],
+    [
+     "CARD-SCHD:000:00",
+     5,
+     2
+    ],
+    [
+     "CARD-SCHD:002:00",
+     3,
+     4
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts reports holdings 'as of 2026-12-17' and lists all ten largest issuers with their weights, earning the highest possible score. Irrelevant nodes are correctly ranked below it: the second provides 'Expense ratio: 0.06%,' the third gives allocations such as 'Consumer Staples 20.0%,' the fourth offers only a 'Derived summary generated from FundLens structured data,' and the fifth reports 'NAV total returns' rather than the requested issuer weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R11:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming the December 17, 2026 holdings date and all ten issuers with their exact weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R11:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.1481,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.15 because most context concerns unrelated fees, performance, and aggregate allocations, such as \u201cexpense ratio was 0.06%\u201d and \u201cConsumer Staples sector weight was 20.0%,\u201d often dated \u201cSeptember 30, 2026.\u201d However, it includes directly relevant December 17 holdings coverage and the ten largest issuers with percentages, from \u201cPROCTER & GAMBLE 4.79%\u201d to \u201cCHEVRON 3.82%.\u201d",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R11:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R11",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?",
+   "retrieved_ids": [
+    "CARD-SCHD:001:00",
+    "CARD-SCHD:003:00",
+    "CARD-SCHD:000:00",
+    "CARD-SCHD:002:00",
+    "CARD-SCHD:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-SCHD:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-SCHD:003:00",
+     null,
+     2
+    ],
+    [
+     "CARD-SCHD:000:00",
+     null,
+     3
+    ],
+    [
+     "CARD-SCHD:002:00",
+     null,
+     4
+    ],
+    [
+     "CARD-SCHD:004:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 2,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.5,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.50 because the second node in the retrieval contexts directly answers the question with holdings 'as of 2026-12-17' and all ten 'Largest issuers by reported weight,' but it ranks below the irrelevant first node, which offers only fund facts such as 'Expense ratio: 0.06%'. The score is not higher because that first node should rank below the second. It retains partial credit because the relevant second node precedes the irrelevant third, fourth, and fifth nodes, which provide only a 'Derived summary,' 'NAV total returns as of 2026-09-30,' and allocations such as 'Consumer Staples 20.0%', rather than the requested issuer weights.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 2 in retrieval context fully supports sentence 1, confirming the December 17, 2026 holdings date and all ten issuers with their exact weights.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.0741,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.07 because the context identifies \"Schwab U.S. Dividend Equity ETF (SCHD)\" and a \"Holdings\" section, but does not provide the ten highest-weighted issuers or their percentages. Figures such as \"Consumer Staples sector weight was 20.0%\" describe sector allocations dated \"September 30, 2026,\" not issuer weights as of December 17, 2026.",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R11",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?",
+   "retrieved_ids": [
+    "CARD-SCHD:003:00",
+    "CARD-SCHD:001:00",
+    "CARD-SCHD:004:00",
+    "CARD-SCHD:002:00",
+    "CARD-SCHD:000:00"
+   ],
+   "ranks": [
+    [
+     "CARD-SCHD:003:00",
+     1,
+     2
+    ],
+    [
+     "CARD-SCHD:001:00",
+     4,
+     1
+    ],
+    [
+     "CARD-SCHD:004:00",
+     2,
+     5
+    ],
+    [
+     "CARD-SCHD:002:00",
+     3,
+     4
+    ],
+    [
+     "CARD-SCHD:000:00",
+     5,
+     3
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly lists all ten issuers and percentages under 'Largest issuers by reported weight,' dated 'as of 2026-12-17.' Irrelevant nodes are correctly ranked lower: the second provides an 'Expense ratio: 0.06%,' the third sector and country allocations, the fourth 'NAV total returns,' and the fifth only a fund overview\u2014not the requested issuer weights. This is ideal ranking.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming the December 17, 2026 date and all ten SCHD issuers with matching weights.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.1379,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.14 because most context concerns unrelated fund details and mismatched dates, such as \"2026-09-30\" and \"Expense ratio was 0.06%.\" However, it directly provides the requested December 17, 2026 top-ten issuer weights, from \"PROCTER & GAMBLE 4.79%\" to \"CHEVRON 3.82%,\" making a small portion highly relevant.",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R12",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "What were the five largest country allocations in Vanguard Total International Stock ETF (VXUS), and as of what date?",
+   "retrieved_ids": [
+    "CARD-VXUS:000:00",
+    "CARD-VXUS:004:00",
+    "CARD-VXUS:001:00",
+    "CARD-VXUS:003:00",
+    "CARD-VXUS:002:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VXUS:000:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VXUS:004:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VXUS:001:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VXUS:003:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VXUS:002:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 0.0,
+   "hit_rank": null,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.25,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.25 because the only relevant node in the retrieval contexts is ranked fourth: '8922 holdings rows (8846 equity) as of 2026-11-30' supports the holdings date and Vanguard source, though not the country weights. It ranks below three irrelevant nodes: the first provides 'no country allocations or relevant holdings date,' the second contains 'only the heading,' and the third describes 'region focus: ex-US' without country allocations. These should rank below the fourth node. The fifth node, reporting 'NAV total returns as of 2026-09-30,' is correctly ranked below it, but the three preceding irrelevant nodes prevent a higher score.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R12:bm25"
+    },
+    "contextual_recall": {
+     "score": 0.0,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.00 because sentence 1\u2019s country weights and ranking are not supported by any node in retrieval context. Node 4 confirms the holdings date of 2026-11-30 but provides issuer weights, not country weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R12:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.3333,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.33 because the context identifies VXUS and a 'breakdowns profile card dated September 30, 2026,' but provides no five largest country allocations or confirmed allocation date. 'Largest issuers by reported weight' concerns companies, not countries, while fees and performance data do not answer the question.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R12:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R12",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "What were the five largest country allocations in Vanguard Total International Stock ETF (VXUS), and as of what date?",
+   "retrieved_ids": [
+    "CARD-VXUS:001:00",
+    "CARD-VXUS:000:00",
+    "CARD-VXUS:004:00",
+    "CARD-VXUS:002:00",
+    "CARD-VXUS:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VXUS:001:00",
+     1,
+     3
+    ],
+    [
+     "CARD-VXUS:000:00",
+     3,
+     1
+    ],
+    [
+     "CARD-VXUS:004:00",
+     4,
+     2
+    ],
+    [
+     "CARD-VXUS:002:00",
+     2,
+     5
+    ],
+    [
+     "CARD-VXUS:003:00",
+     5,
+     4
+    ]
+   ],
+   "recall_at_5": 0.0,
+   "hit_rank": null,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.2,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.20 because the only relevant node in the retrieval contexts ranks fifth: '8922 holdings rows (8846 equity) as of 2026-11-30' establishes the date and Vanguard source, though not the five country weights. The score is not higher because four irrelevant nodes rank above it: the first gives 'Expense ratio: 0.05%', the second says 'Facts carry their own source and date' without allocations, the third contains only the heading 'Vanguard Total International Stock ETF (VXUS): Breakdowns', and the fourth reports 'NAV total returns as of 2026-09-30'. These nodes should rank below the fifth because none supplies country allocations or the applicable holdings date.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R12:hybrid"
+    },
+    "contextual_recall": {
+     "score": 0.0,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.00 because node 5 in retrieval context confirms only the holdings date of 2026-11-30 and lists issuer weights, not country weights. No node supports the country rankings or percentages stated in sentence 1.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R12:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.4286,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.43 because the context identifies VXUS and a profile dated '2026-09-30,' but does not provide its five largest country allocations or their reporting date. 'Largest issuers by reported weight' refers to companies, not countries, while '8922 holdings rows...as of 2026-11-30' describes holdings coverage rather than country weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R12:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R12",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "What were the five largest country allocations in Vanguard Total International Stock ETF (VXUS), and as of what date?",
+   "retrieved_ids": [
+    "CARD-VXUS:000:00",
+    "CARD-VXUS:001:00",
+    "CARD-VXUS:004:00",
+    "CARD-VXUS:003:00",
+    "CARD-VXUS:002:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VXUS:000:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VXUS:001:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VXUS:004:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VXUS:003:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VXUS:002:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 0.0,
+   "hit_rank": null,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.25,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.25 because the only relevant node in the retrieval contexts ranks fourth: 'as of 2026-11-30, coverage full' supports the holdings date and source, though not the country weights. The score is not higher because three irrelevant nodes precede it: the first identifies 'Vanguard Total International Stock ETF (VXUS)' without allocations or a date; the second provides the 'FTSE Global All Cap ex US Index' benchmark and expense ratios; and the third contains only the heading 'Vanguard Total International Stock ETF (VXUS): Breakdowns'. These should rank below the fourth node. The fifth node, reporting 'NAV total returns as of 2026-09-30' rather than country allocations, is appropriately ranked below it.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 0.0,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.00 because sentence 1's country weights and percentages are not provided by any node in retrieval context. Node 4 confirms the 2026-11-30 holdings date but reports issuer weights, not country weights.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.2667,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.27 because the context identifies VXUS and states that \"holdings data is reported as of 2026-11-30,\" but does not provide the five largest country allocations. The \"largest issuers by reported weight\" are company weights, not country allocations, and the profile date \"2026-09-30\" is not explicitly an allocation date.",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R12",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "What were the five largest country allocations in Vanguard Total International Stock ETF (VXUS), and as of what date?",
+   "retrieved_ids": [
+    "CARD-VXUS:001:00",
+    "CARD-VXUS:000:00",
+    "CARD-VXUS:002:00",
+    "CARD-VXUS:004:00",
+    "CARD-VXUS:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VXUS:001:00",
+     1,
+     2
+    ],
+    [
+     "CARD-VXUS:000:00",
+     3,
+     1
+    ],
+    [
+     "CARD-VXUS:002:00",
+     2,
+     5
+    ],
+    [
+     "CARD-VXUS:004:00",
+     4,
+     3
+    ],
+    [
+     "CARD-VXUS:003:00",
+     5,
+     4
+    ]
+   ],
+   "recall_at_5": 0.0,
+   "hit_rank": null,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.2,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.20 because the only relevant node in the retrieval contexts ranks fifth: '8922 holdings rows (8846 equity) as of 2026-11-30' establishes the holdings date and Vanguard source, though not the five country weights. The score is not higher because four irrelevant nodes precede it: the first provides 'Expense ratio: 0.05%', the second only a 'Derived summary generated from FundLens structured data', the third 'NAV total returns as of 2026-09-30', and the fourth merely the heading 'Vanguard Total International Stock ETF (VXUS): Breakdowns'. These nodes lack country allocations and the relevant holdings date, so they should rank below the fifth node.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 0.0,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.00 because sentence 1\u2019s country percentages and ranking are not supported by any node in retrieval context. Node 5 matches the 2026-11-30 date but lists issuer weights rather than country weights.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.4,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.40 because the context identifies a VXUS 'country-breakdown section' dated 'September 30, 2026,' but does not provide the five largest country allocations. Other details concern fees and performance, while 'Largest issuers by reported weight' describes company holdings rather than country allocations; individual facts also have 'their own sources and dates,' limiting certainty about the requested as-of date.",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R13",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "What were VGT\u2019s three largest GICS sub-industries and their portfolio weights as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VGT:000:00",
+    "CARD-VGT:004:00",
+    "CARD-VGT:003:00",
+    "CARD-VGT:001:00",
+    "CARD-VGT:002:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VGT:000:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VGT:004:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VGT:003:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VGT:001:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VGT:002:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 2,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the relevant nodes rank first and second in the retrieval contexts: the first identifies 'Vanguard Information Technology ETF (VGT)', and the second directly supplies the three largest sub-industry weights 'as of 2026-09-30'. Irrelevant nodes correctly follow at ranks 3\u20135, covering 'Largest issuers by reported weight' for a different date, general fund facts such as 'Expense ratio', and 'NAV total returns' rather than sub-industry allocations. This is ideal ranking.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 2 in retrieval context fully supports sentence 1, confirming VGT\u2019s three largest GICS sub-industries and their weights as of September 30, 2026: Semiconductors (38.1%), Technology Hardware, Storage & Peripherals (20.1%), and Systems Software (16.5%).",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.2308,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.23 because the context provides the requested September 30, 2026 leaders\u2014\u201cSemiconductors\u201d at \u201c38.1%,\u201d \u201cTechnology Hardware, Storage & Periphera\u201d at \u201c20.1%,\u201d and \u201cSystems Software\u201d at \u201c16.5%\u201d\u2014but most content is extraneous, including smaller sub-industries, \u201clargest issuers by reported weight,\u201d \u201cNAV total returns,\u201d and holdings data dated \u201cNovember 30, 2026.\u201d",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R13",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "What were VGT\u2019s three largest GICS sub-industries and their portfolio weights as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VGT:004:00",
+    "CARD-VGT:003:00",
+    "CARD-VGT:000:00",
+    "CARD-VGT:002:00",
+    "CARD-VGT:001:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VGT:004:00",
+     1,
+     2
+    ],
+    [
+     "CARD-VGT:003:00",
+     2,
+     3
+    ],
+    [
+     "CARD-VGT:000:00",
+     5,
+     1
+    ],
+    [
+     "CARD-VGT:002:00",
+     3,
+     5
+    ],
+    [
+     "CARD-VGT:001:00",
+     4,
+     4
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.8333,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 0.83 because the first node in the retrieval contexts directly answers the question with 'Semiconductors 38.1%', 'Technology Hardware, Storage & Periphera 20.1%', and 'Systems Software 16.5%', all 'as of 2026-09-30'. It is not higher because the irrelevant second node lists issuer holdings such as 'Apple Inc 19.85%; NVIDIA Corp 12.52%' for November 30, ranking above the relevant third node identifying 'Vanguard Information Technology ETF (VGT)'. The second node should rank below that fund-identification node, alongside the fourth and fifth nodes, which appropriately rank lower because they provide 'NAV total returns' and 'Expense ratio: 0.09%' rather than sub-industry allocations.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming the September 30, 2026 date and all three leading GICS sub-industries with their exact weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.2,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.20 because the context contains the requested weights\u2014\u201cSemiconductors\u201d at \u201c38.1%,\u201d \u201cTechnology Hardware, Storage & Periphera\u201d at \u201c20.1%,\u201d and \u201cSystems Software\u201d at \u201c16.5%\u201d\u2014for September 30, 2026, but is dominated by irrelevant material, including \u201cApplication Software 8.1%,\u201d \u201ccountry: US 100.00%,\u201d holdings dated \u201c2026-11-30,\u201d performance returns, and fund fees.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R13",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "What were VGT\u2019s three largest GICS sub-industries and their portfolio weights as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VGT:004:00",
+    "CARD-VGT:000:00",
+    "CARD-VGT:003:00",
+    "CARD-VGT:002:00",
+    "CARD-VGT:001:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VGT:004:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VGT:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VGT:003:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VGT:002:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VGT:001:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the retrieval contexts rank relevant nodes first: the first node directly supplies 'Semiconductors 38.1%', 'Technology Hardware, Storage & Periphera 20.1%', and 'Systems Software 16.5%', while the second confirms 'Vanguard Information Technology ETF (VGT)'. Irrelevant nodes are correctly ranked lower: the third gives issuer weights dated '2026-11-30', the fourth provides 'NAV total returns', and the fifth lists general facts such as 'Expense ratio: 0.09%', none answering the requested sub-industry allocations. This is the maximum score\u2014excellent ordering.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming VGT\u2019s three largest GICS sub-industries and their exact weights as of September 30, 2026.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.2083,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.21 because the context includes the requested September 30, 2026 weights\u2014'Semiconductors' at '38.1%', 'Technology Hardware, Storage & Periphera' at '20.1%', and 'Systems Software' at '16.5%'\u2014but is dominated by irrelevant material, including smaller sub-industries, 'historical performance data', 'US country allocation', and an 'expense ratio' of '0.09%'.",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R13",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "What were VGT\u2019s three largest GICS sub-industries and their portfolio weights as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-VGT:004:00",
+    "CARD-VGT:003:00",
+    "CARD-VGT:000:00",
+    "CARD-VGT:002:00",
+    "CARD-VGT:001:00"
+   ],
+   "ranks": [
+    [
+     "CARD-VGT:004:00",
+     1,
+     1
+    ],
+    [
+     "CARD-VGT:003:00",
+     2,
+     3
+    ],
+    [
+     "CARD-VGT:000:00",
+     5,
+     2
+    ],
+    [
+     "CARD-VGT:002:00",
+     3,
+     4
+    ],
+    [
+     "CARD-VGT:001:00",
+     4,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.8333,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 0.83 because the first node in the retrieval contexts directly answers the question with 'Semiconductors 38.1%', 'Technology Hardware, Storage & Periphera 20.1%', and 'Systems Software 16.5%', all 'as of 2026-09-30'. It is not higher because the irrelevant second node lists issuer holdings such as 'Apple Inc 19.85%; NVIDIA Corp 12.52%' for November 30, ranking above the relevant third node identifying 'Vanguard Information Technology ETF (VGT)'. The second node should rank below that fund-identification node, alongside the fourth and fifth nodes, which appropriately rank lower because they provide 'NAV total returns' and 'Expense ratio: 0.09%' rather than sub-industry allocations.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1, confirming the September 30, 2026 date and all three leading GICS sub-industries with their exact weights.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.2,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.20 because the context contains the requested weights\u2014\u201cSemiconductors\u201d at \u201c38.1%,\u201d \u201cTechnology Hardware, Storage & Periphera\u201d at \u201c20.1%,\u201d and \u201cSystems Software\u201d at \u201c16.5%\u201d\u2014for September 30, 2026, but is dominated by irrelevant material, including \u201cApplication Software 8.1%,\u201d \u201ccountry: US 100.00%,\u201d holdings dated \u201c2026-11-30,\u201d performance returns, and fund fees.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R13:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R14",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-SCHD:002:00",
+    "CARD-SCHD:001:00",
+    "CARD-SCHD:000:00",
+    "CARD-SCHD:003:00",
+    "CARD-SCHD:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-SCHD:002:00",
+     null,
+     1
+    ],
+    [
+     "CARD-SCHD:001:00",
+     null,
+     2
+    ],
+    [
+     "CARD-SCHD:000:00",
+     null,
+     3
+    ],
+    [
+     "CARD-SCHD:003:00",
+     null,
+     4
+    ],
+    [
+     "CARD-SCHD:004:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides '1y 23.36%' NAV and '1y 23.32%' market-price returns, supporting the 4-basis-point difference. Irrelevant nodes are correctly ranked below it: the second gives 'Expense ratio: 0.06%', the third only identifies the fund, the fourth lists '102 holdings rows', and the fifth provides allocations such as 'Consumer Staples 20.0%'. This is ideal ranking.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1: SCHD\u2019s one-year NAV and market-price total returns as of September 30, 2026 were 23.36% and 23.32%, respectively\u2014a 4-basis-point difference.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.2,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.20 because the context includes the needed one-year returns\u2014\"NAV total return was 23.36%\" and \"market-price total return was 23.32%\" as of September 30, 2026\u2014but most content is extraneous. Other return periods are \"outside the requested one-year comparison,\" \"November 30, 2026\" is a different reporting date, and sector allocations describe \"portfolio composition, not one-year NAV or market-price total returns.\"",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R14",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-SCHD:002:00",
+    "CARD-SCHD:001:00",
+    "CARD-SCHD:004:00",
+    "CARD-SCHD:000:00",
+    "CARD-SCHD:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-SCHD:002:00",
+     1,
+     1
+    ],
+    [
+     "CARD-SCHD:001:00",
+     3,
+     2
+    ],
+    [
+     "CARD-SCHD:004:00",
+     2,
+     5
+    ],
+    [
+     "CARD-SCHD:000:00",
+     4,
+     3
+    ],
+    [
+     "CARD-SCHD:003:00",
+     5,
+     4
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts provides the required returns, NAV '1y 23.36%' and market price '1y 23.32%', supporting the 4-basis-point difference. It correctly ranks above irrelevant nodes 2\u20135, which cover 'Expense ratio: 0.06%', 'Consumer Staples 20.0%', a 'Derived summary generated from FundLens structured data', and '102 holdings rows', rather than the required returns. This is ideal ranking!",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which reports SCHD\u2019s one-year NAV return of 23.36% and market-price return of 23.32% as of September 30, 2026\u2014confirming the 4-basis-point difference.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.1724,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.17 because only a small portion directly answers the question: the one-year NAV return was '23.36%' and market-price return was '23.32%' as of September 30, 2026. Most context concerns unrelated periods, 'November 30, 2026' returns, fees, sector allocations, and portfolio weights rather than the requested comparison.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R14",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-SCHD:002:00",
+    "CARD-SCHD:001:00",
+    "CARD-SCHD:000:00",
+    "CARD-SCHD:003:00",
+    "CARD-SCHD:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-SCHD:002:00",
+     null,
+     1
+    ],
+    [
+     "CARD-SCHD:001:00",
+     null,
+     2
+    ],
+    [
+     "CARD-SCHD:000:00",
+     null,
+     3
+    ],
+    [
+     "CARD-SCHD:003:00",
+     null,
+     4
+    ],
+    [
+     "CARD-SCHD:004:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides '1y 23.36%' NAV and '1y 23.32%' market-price returns, supporting the 4-basis-point difference. Irrelevant nodes are correctly ranked below it: the second gives 'Expense ratio: 0.06%', the third only identifies the fund, the fourth lists '102 holdings rows', and the fifth provides allocations such as 'Consumer Staples 20.0%'. This is ideal ranking.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because node 1 in retrieval context fully supports sentence 1: SCHD\u2019s one-year NAV and market-price total returns as of September 30, 2026 were 23.36% and 23.32%, respectively\u2014a 4-basis-point difference.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.2,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.20 because the context includes the needed one-year returns\u2014\"NAV total return was 23.36%\" and \"market-price total return was 23.32%\" as of September 30, 2026\u2014but most content is extraneous. Other return periods are \"outside the requested one-year comparison,\" \"November 30, 2026\" is a different reporting date, and sector allocations describe \"portfolio composition, not one-year NAV or market-price total returns.\"",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R14",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30, 2026?",
+   "retrieved_ids": [
+    "CARD-SCHD:002:00",
+    "CARD-SCHD:001:00",
+    "CARD-SCHD:004:00",
+    "CARD-SCHD:000:00",
+    "CARD-SCHD:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-SCHD:002:00",
+     1,
+     1
+    ],
+    [
+     "CARD-SCHD:001:00",
+     3,
+     2
+    ],
+    [
+     "CARD-SCHD:004:00",
+     2,
+     5
+    ],
+    [
+     "CARD-SCHD:000:00",
+     4,
+     3
+    ],
+    [
+     "CARD-SCHD:003:00",
+     5,
+     4
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because the first node in the retrieval contexts provides the required returns, NAV '1y 23.36%' and market price '1y 23.32%', supporting the 4-basis-point difference. It correctly ranks above irrelevant nodes 2\u20135, which cover 'Expense ratio: 0.06%', 'Consumer Staples 20.0%', a 'Derived summary generated from FundLens structured data', and '102 holdings rows', rather than the required returns. This is ideal ranking!",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, which reports SCHD\u2019s one-year NAV return of 23.36% and market-price return of 23.32% as of September 30, 2026\u2014confirming the 4-basis-point difference.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.1724,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.17 because only a small portion directly answers the question: the one-year NAV return was '23.36%' and market-price return was '23.32%' as of September 30, 2026. Most context concerns unrelated periods, 'November 30, 2026' returns, fees, sector allocations, and portfolio weights rather than the requested comparison.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R14:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R16",
+   "impl": "custom",
+   "mode": "bm25",
+   "query": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?",
+   "retrieved_ids": [
+    "CARD-FXAIX:001:00",
+    "CARD-FXAIX:002:00",
+    "CARD-FXAIX:000:00",
+    "CARD-FXAIX:004:00",
+    "CARD-FXAIX:003:00",
+    "CARD-VOO:001:00",
+    "CARD-VOO:000:00",
+    "CARD-VOO:002:00",
+    "CARD-VOO:003:00",
+    "CARD-VOO:004:00"
+   ],
+   "ranks": [
+    [
+     "CARD-FXAIX:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-FXAIX:002:00",
+     null,
+     2
+    ],
+    [
+     "CARD-FXAIX:000:00",
+     null,
+     3
+    ],
+    [
+     "CARD-FXAIX:004:00",
+     null,
+     4
+    ],
+    [
+     "CARD-FXAIX:003:00",
+     null,
+     5
+    ],
+    [
+     "CARD-VOO:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VOO:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VOO:002:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VOO:003:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VOO:004:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.6667,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.67 because the first node in the retrieval contexts directly supplies FXAIX\u2019s 'Expense ratio: 0.015%', but the sixth node supplies VOO\u2019s 'Expense ratio: 0.03%', establishing the 1.5-basis-point difference. The score is not higher because irrelevant retrieval-context nodes rank second through fifth: 'NAV total returns', a 'Derived summary', a 'Breakdowns' heading, and '507 holdings rows' do not establish prospectus expense ratios and should rank below the sixth node. Ranking one relevant node first and the remaining irrelevant nodes below the sixth node supports the current score.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R16:bm25"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because nodes 6 and 1 in retrieval context fully support sentence 1\u2019s dated prospectus expense ratios for VOO and FXAIX, respectively. Their difference confirms sentence 2\u2019s 1.5-basis-point comparison, so both sentences are fully grounded.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R16:bm25"
+    },
+    "contextual_relevancy": {
+     "score": 0.2368,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.24 because only a small portion directly answers the question: FXAIX\u2019s prospectus expenses are \"0.015%\" and VOO\u2019s are \"0.03%\" as of 2026-09-30, establishing a 1.5-basis-point difference. Most context concerns \"historical NAV total returns,\" \"Largest issuers by reported weight,\" and sector allocations rather than prospectus expense ratios.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R16:bm25"
+    }
+   }
+  },
+  {
+   "id": "SYN-R16",
+   "impl": "custom",
+   "mode": "hybrid",
+   "query": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?",
+   "retrieved_ids": [
+    "CARD-FXAIX:002:00",
+    "CARD-FXAIX:001:00",
+    "CARD-FXAIX:000:00",
+    "CARD-FXAIX:004:00",
+    "CARD-FXAIX:003:00",
+    "CARD-VOO:002:00",
+    "CARD-VOO:001:00",
+    "CARD-VOO:000:00",
+    "CARD-VOO:004:00",
+    "CARD-VOO:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-FXAIX:002:00",
+     1,
+     2
+    ],
+    [
+     "CARD-FXAIX:001:00",
+     2,
+     1
+    ],
+    [
+     "CARD-FXAIX:000:00",
+     3,
+     3
+    ],
+    [
+     "CARD-FXAIX:004:00",
+     4,
+     4
+    ],
+    [
+     "CARD-FXAIX:003:00",
+     6,
+     5
+    ],
+    [
+     "CARD-VOO:002:00",
+     1,
+     3
+    ],
+    [
+     "CARD-VOO:001:00",
+     4,
+     1
+    ],
+    [
+     "CARD-VOO:000:00",
+     3,
+     2
+    ],
+    [
+     "CARD-VOO:004:00",
+     2,
+     5
+    ],
+    [
+     "CARD-VOO:003:00",
+     5,
+     4
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 2,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.3929,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.39 because relevant nodes in the retrieval contexts appear at ranks 2 and 7, providing FXAIX\u2019s 'Expense ratio: 0.015%' and VOO\u2019s 'Expense ratio: 0.03%' and confirming both prospectus figures. Rank 2 provides useful early evidence, but the score is limited by irrelevant nodes ranked ahead of these sources: rank 1 reports only 'NAV total returns as of 2026-09-30'; ranks 3\u20135 provide a 'Derived summary,' a 'Breakdowns' heading, and '507 holdings rows'; and rank 6 gives returns 'net of expenses' without a prospectus expense ratio. These nodes should rank below the two sources that establish the 1.5-basis-point difference.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R16:hybrid"
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because nodes 7 and 2 in retrieval context fully support sentence 1\u2019s dated prospectus expense ratios for VOO and FXAIX, respectively, and sentence 2\u2019s 1.5-basis-point difference follows directly from those figures.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R16:hybrid"
+    },
+    "contextual_relevancy": {
+     "score": 0.2,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.20 because most context concerns irrelevant \"historical NAV total returns\" and portfolio composition, including holdings dated after the requested date. However, the relevant prospectus figures\u2014FXAIX\u2019s \"0.015%\" and VOO\u2019s \"0.03%\" as of 2026-09-30\u2014directly support the requested comparison: VOO is 1.5 basis points higher.",
+     "attempts": 1,
+     "reused_judgment": "v1-retrieval-1:SYN-R16:hybrid"
+    }
+   }
+  },
+  {
+   "id": "SYN-R16",
+   "impl": "rank_bm25",
+   "mode": "bm25",
+   "query": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?",
+   "retrieved_ids": [
+    "CARD-FXAIX:001:00",
+    "CARD-FXAIX:002:00",
+    "CARD-FXAIX:000:00",
+    "CARD-FXAIX:004:02",
+    "CARD-FXAIX:004:01",
+    "CARD-VOO:001:00",
+    "CARD-VOO:000:00",
+    "CARD-VOO:002:00",
+    "CARD-VOO:004:00",
+    "CARD-VOO:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-FXAIX:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-FXAIX:002:00",
+     null,
+     2
+    ],
+    [
+     "CARD-FXAIX:000:00",
+     null,
+     3
+    ],
+    [
+     "CARD-FXAIX:004:02",
+     null,
+     4
+    ],
+    [
+     "CARD-FXAIX:004:01",
+     null,
+     5
+    ],
+    [
+     "CARD-VOO:001:00",
+     null,
+     1
+    ],
+    [
+     "CARD-VOO:000:00",
+     null,
+     2
+    ],
+    [
+     "CARD-VOO:002:00",
+     null,
+     3
+    ],
+    [
+     "CARD-VOO:004:00",
+     null,
+     4
+    ],
+    [
+     "CARD-VOO:003:00",
+     null,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 1,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.6667,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.67 because the first node in the retrieval contexts directly provides FXAIX\u2019s 'Expense ratio: 0.015%', but the other relevant node, the sixth, provides VOO\u2019s 'Expense ratio: 0.03%' only after four irrelevant nodes. The second through fifth nodes cover 'NAV total returns', fund identification without expense information, 'Domestic Equities 99.58%', and 'Information Technology 39.68%'; these should rank below the sixth node because they do not establish prospectus expense ratios. The relevant first-place result and the placement of the remaining irrelevant nodes seventh through tenth support the current score, while the delayed VOO result prevents a higher score.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because nodes 6 and 1 in retrieval context fully support sentence 1\u2019s expense ratios and date for VOO and FXAIX. Their difference also confirms sentence 2: VOO\u2019s expense ratio was 1.5 basis points higher.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.1273,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.13 because only a small portion directly answers the question: FXAIX\u2019s prospectus expenses are \"0.015%\" and VOO\u2019s are \"0.03%,\" a 1.5-basis-point difference. Most context instead covers \"historical NAV total returns\" and \"portfolio composition,\" while some data dated \"2026-11-30\" falls after the requested cutoff.",
+     "attempts": 1
+    }
+   }
+  },
+  {
+   "id": "SYN-R16",
+   "impl": "rank_bm25",
+   "mode": "hybrid",
+   "query": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?",
+   "retrieved_ids": [
+    "CARD-FXAIX:002:00",
+    "CARD-FXAIX:001:00",
+    "CARD-FXAIX:000:00",
+    "CARD-FXAIX:004:02",
+    "CARD-FXAIX:004:00",
+    "CARD-VOO:002:00",
+    "CARD-VOO:001:00",
+    "CARD-VOO:000:00",
+    "CARD-VOO:004:00",
+    "CARD-VOO:003:00"
+   ],
+   "ranks": [
+    [
+     "CARD-FXAIX:002:00",
+     1,
+     2
+    ],
+    [
+     "CARD-FXAIX:001:00",
+     2,
+     1
+    ],
+    [
+     "CARD-FXAIX:000:00",
+     3,
+     3
+    ],
+    [
+     "CARD-FXAIX:004:02",
+     5,
+     4
+    ],
+    [
+     "CARD-FXAIX:004:00",
+     4,
+     7
+    ],
+    [
+     "CARD-VOO:002:00",
+     1,
+     3
+    ],
+    [
+     "CARD-VOO:001:00",
+     4,
+     1
+    ],
+    [
+     "CARD-VOO:000:00",
+     3,
+     2
+    ],
+    [
+     "CARD-VOO:004:00",
+     2,
+     4
+    ],
+    [
+     "CARD-VOO:003:00",
+     5,
+     5
+    ]
+   ],
+   "recall_at_5": 1.0,
+   "hit_rank": 2,
+   "scores": {
+    "contextual_precision": {
+     "score": 0.3929,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.39 because relevant evidence appears at the second and seventh nodes in the retrieval contexts: FXAIX\u2019s 'Expense ratio: 0.015%' and VOO\u2019s 'Expense ratio: 0.03%', both confirmed by prospectus fee tables. The second node\u2019s high placement supports the score, but the first node provides only 'NAV total returns as of 2026-09-30', while the third through sixth nodes offer fund identification, allocations, a heading, or returns\u2014not prospectus expenses. These irrelevant nodes should rank below both expense-ratio nodes, especially the seventh node, whose low placement prevents a higher score.",
+     "attempts": 1
+    },
+    "contextual_recall": {
+     "score": 1.0,
+     "pass": true,
+     "threshold": 0.8,
+     "reason": "The score is 1.00 because nodes 7 and 2 in retrieval context fully support sentence 1\u2019s dated prospectus expense ratios for VOO and FXAIX, respectively. Their difference also confirms sentence 2: VOO\u2019s ratio was 1.5 basis points higher.",
+     "attempts": 1
+    },
+    "contextual_relevancy": {
+     "score": 0.1667,
+     "pass": false,
+     "threshold": 0.8,
+     "reason": "The score is 0.17 because most context covers irrelevant \"historical NAV total returns\" and \"portfolio composition,\" rather than prospectus expenses. However, the relevant statements directly provide FXAIX\u2019s \"0.015%\" and VOO\u2019s \"0.03%\" expense ratios as of 2026-09-30, establishing a 1.5-basis-point difference.",
+     "attempts": 1
+    }
+   }
+  }
+ ]
+}

@@ -1814,6 +1814,49 @@ V3.1 is committed separately from the Task 7 V3 checkpoint (tag `v3-task7`). The
   - Q7, Q11 and Q12 flip between runs;
   - M3 passes again without the timeout.
 
+### 7.7 V4 experiment: rank_bm25.BM25Okapi in place of the custom BM25 class (not adopted, awaiting review)
+
+This aligns with the course: the Week 4 `retrievers.py` uses `rank_bm25.BM25Okapi` and student-written RRF.
+
+**What changed:**
+- **Only the BM25 scoring class.** `RAG_BM25_IMPL=rank_bm25` selects `LibraryBM25` (`app/rag/index.py`), with `BM25Okapi(k1=1.5, b=0.75, epsilon=0.25)` behind the same `.scores()` interface. The default stays `custom`, so the app is unchanged.
+- **Unchanged:** Qdrant dense search, the shared tokenizer, ticker filters, the 20 + 20 candidate pool, RRF (k = 60), top 5, chunk boundaries and corpus.
+
+**Formula differences, handled explicitly:**
+- **IDF:** the custom class uses log((N − n + 0.5)/(n + 0.5) + 1), which is always positive. The library drops the +1.
+- **Common terms:** a term in more than half the chunks gets a negative raw IDF, which the library floors to 0.25 × the mean IDF. A term in exactly half scores 0.
+- **Zero scores:** both classes keep only scores > 0.
+- **Effect on these 10 questions:**
+  - Floored terms in the queries were common words ("as", "of", "total"), plus "2026-09-30", "etf" and "vanguard".
+  - **No matching chunk scored 0**, and every candidate pool contains the same chunks in both classes; only the order differs (Kendall tau 0.43–1.0).
+
+**Comparison** (`eval/bm25_compare.py` → `eval/results/v4-bm25-1/`; the 10 golden RAG questions at retriever level; frozen evaluator v1.1.1):
+- The custom lists reproduce the Task 6 `v1-retrieval-1` lists exactly on all 10 questions.
+- Judgments: 25 lists identical to earlier ones reused exact-input judgments; 15 new lists were judged.
+
+| Retrieval | Recall@5 | Hit@1 | Ctx precision | Ctx recall | Ctx relevancy | Identical top 5 vs custom |
+|---|---|---|---|---|---|---|
+| custom BM25 only | 0.90 | 7/10 | 0.83 | 0.90 | 0.25 | — |
+| rank_bm25 BM25 only | 0.90 | **8/10** | 0.84 | 0.90 | 0.19 | 1/10 |
+| custom hybrid (current) | 0.90 | 7/10 | **0.78** | 0.90 | 0.24 | — |
+| rank_bm25 hybrid | 0.90 | 7/10 | 0.76 | 0.90 | 0.23 | 4/10 |
+
+- **BM25 only:** the library moves the first relevant chunk up on SYN-R13 (rank 2 → 1) and SYN-R11 (3 → 2), and never down.
+- **Hybrid:**
+  - Hit ranks are identical on all 10 questions, and recall is unchanged.
+  - Precision is 0.76 against 0.78. The whole difference comes from two re-judged lists whose hit rank didn't change: SYN-R08 (0.58 → 0.50) and SYN-R09 (1.00 → 0.83).
+  - With a temperature-1 judge, a single re-judgment on one item is within noise, so **the two hybrid retrievers are equivalent on this evidence**.
+- **SYN-R12** still fails in both (the continuation-chunk issue, 6.1).
+- **Latency:** BM25 scoring is 0.38 ms median (P95 0.65 ms) for the library against 0.15 ms (P95 0.28 ms) for the custom class, per question with all fund filters. Index build is 3.6 against 2.7 ms after the Qdrant client is warm. Both are negligible next to the ~280 ms query embedding.
+- **Dependency:** `rank-bm25==0.2.2` (Apache-2.0, last released 2022, needs only numpy). It works with Python 3.13.14 and numpy 2.5.5, and `uv pip check` reports all 126 packages compatible. It is pinned in `requirements.txt` and imported only when selected.
+- **Tests:** `tests/test_retrieval.py` has 4 new tests: IDF without +1 and the negative-IDF floor, the zero-IDF term at exactly half the chunks, the same top result as custom on a rare term, and rejection of an unknown implementation.
+- **Cost:** $0.73. **Project evaluation spend: $15.14 of $20.**
+
+**Assessment:**
+- Adopting `rank_bm25` would align the code with the course and remove about 15 lines of custom BM25.
+- On this evidence it doesn't change hybrid retrieval quality, and slightly improves BM25-only Hit@1.
+- It isn't proven better, and any end-to-end effect would need a full judged run (about $2.35).
+
 ### Task 7 Status: ✅ Complete (pending owner review)
 
 | Requirement (CHALLENGE.md) | Status |

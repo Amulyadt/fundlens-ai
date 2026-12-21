@@ -41,3 +41,41 @@ def test_unknown_mode_is_rejected():
     assert MODES == ("dense", "bm25", "hybrid")
     with pytest.raises(ValueError):
         rank("q", None, 5, "sparse")
+
+
+# V4 experiment: rank_bm25.BM25Okapi behind the same interface (IDF without +1, negative IDF floored to epsilon x mean IDF)
+def test_library_bm25_uses_okapi_idf_without_plus_one_and_floors_negative_idf():
+    from app.rag.index import LibraryBM25
+
+    docs = [["vxus", "fees"], ["vti", "fees"], ["voo", "fees"], ["bnd"]]
+    lib = LibraryBM25(docs)
+    n = 4
+    assert lib.bm.idf["vxus"] == pytest.approx(math.log((n - 1 + 0.5) / (1 + 0.5)))  # log(7/3), custom adds +1 inside the log
+    raw_fees = math.log((n - 3 + 0.5) / (3 + 0.5))  # in 3 of 4 docs: negative
+    assert raw_fees < 0 and lib.bm.idf["fees"] == pytest.approx(0.25 * lib.bm.average_idf) and lib.bm.idf["fees"] > 0
+    s = lib.scores(["vxus"])
+    assert s[0] > 0 and s[1:] == [0.0, 0.0, 0.0]  # non-matching chunks score exactly 0 and are dropped by _bm25 (> 0)
+
+
+def test_library_bm25_term_in_exactly_half_the_chunks_scores_zero_unlike_custom():
+    from app.rag.index import LibraryBM25
+
+    docs = [["fees", "vxus"], ["fees", "vti"], ["voo"], ["bnd"]]
+    assert LibraryBM25(docs).scores(["fees"])[0] == 0.0  # idf = log(2.5 / 2.5) = 0
+    assert BM25(docs).scores(["fees"])[0] > 0  # custom: log(1 + 1) > 0
+
+
+def test_library_bm25_ranks_like_custom_on_a_rare_term():
+    from app.rag.index import LibraryBM25
+
+    docs = [tokenize(t) for t in ("VXUS expense ratio 0.05%", "VTI expense ratio 0.03%", "BND duration and credit quality")]
+    q = tokenize("VXUS expense ratio")
+    lib, cus = LibraryBM25(docs).scores(q), BM25(docs).scores(q)
+    assert max(range(3), key=lib.__getitem__) == max(range(3), key=cus.__getitem__) == 0
+
+
+def test_unknown_bm25_implementation_is_rejected():
+    from app.rag.index import _keyword_index
+
+    with pytest.raises(ValueError):
+        _keyword_index.__wrapped__("bm42")

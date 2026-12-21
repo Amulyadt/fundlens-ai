@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     rag_retrieval_mode: str = "hybrid"
     rag_candidate_k: int = 20  # hybrid: candidates taken from each retriever before fusion
     rag_rrf_k: int = 60  # reciprocal rank fusion constant (Cormack et al., 2009)
+    # V4 experiment (not adopted unless approved): "custom" (app.rag.index.BM25) or "rank_bm25" (rank_bm25.BM25Okapi, course Week 4)
+    rag_bm25_impl: str = "custom"
     chunk_tokens: int = 500
     chunk_overlap_tokens: int = 75
     max_steps: int = 15
