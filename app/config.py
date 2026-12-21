@@ -38,6 +38,12 @@ class Settings(BaseSettings):
     # evaluation runs alike. Provider PDFs are added only for local development experiments, never in deployment or evals.
     rag_include_provider_documents: bool = False
     rag_top_k: int = 5
+    # Task 6 V1 (approved): "hybrid" = dense + BM25 with reciprocal rank fusion. "dense" reproduces the V0 baseline; "bm25" is
+    # keyword only (comparison). README Task 6.1.
+    # The corpus, chunks and ticker filters are the same in every mode.
+    rag_retrieval_mode: str = "hybrid"
+    rag_candidate_k: int = 20  # hybrid: candidates taken from each retriever before fusion
+    rag_rrf_k: int = 60  # reciprocal rank fusion constant (Cormack et al., 2009)
     chunk_tokens: int = 500
     chunk_overlap_tokens: int = 75
     max_steps: int = 15

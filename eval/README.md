@@ -18,6 +18,8 @@ uv pip install --python .venv/bin/python -r requirements-eval.txt        # adds 
 .venv/bin/python eval/actionability.py                                    # rebuild information-sufficiency labels (custom eval)
 .venv/bin/python eval/compare_runs.py A B --kind evaluator|app            # before/after table + per-case flips (Task 6)
 .venv/bin/python eval/latency_breakdown.py --run-id baseline-1            # model / tools / retrieval / validator time (LangSmith)
+.venv/bin/python eval/retrieval_compare.py --run-id v1-retrieval-1        # dense vs BM25 vs hybrid on the RAG items, retriever level (Task 6 V1)
+.venv/bin/python eval/run_v1.py --run-id v1-1                              # full run, frozen v1.1.1 + budget guard + exact-input judgment reuse (Task 6)
 .venv/bin/python -m pytest                                                # includes offline tests of the checks
 ```
 

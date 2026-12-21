@@ -11,8 +11,11 @@ from __future__ import annotations
 
 import csv
 import logging
+import math
+import re
 import threading
 import uuid
+from collections import Counter
 from functools import lru_cache
 
 from langchain_openai import OpenAIEmbeddings
@@ -104,17 +107,97 @@ def index_ready() -> bool:
         return False
 
 
-def search(query: str, tickers: list[str] | None, top_k: int | None = None) -> list[dict]:
-    """Dense retrieval. With tickers: a separate top-k search per fund (ticker payload filter), then merged."""
+MODES = ("dense", "bm25", "hybrid")
+FIELDS = ("chunk_id", "ticker", "doc_type", "title", "section", "page", "effective_date", "source_url", "text")
+TOKEN_RE = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")  # keeps 8.15, 2026-09-30 and ticker symbols whole
+
+
+def tokenize(text: str) -> list[str]:
+    return TOKEN_RE.findall(text.lower())
+
+
+class BM25:
+    """Okapi BM25 (k1=1.5, b=0.75) over the indexed chunks. Small enough to keep in memory and rebuild per process."""
+
+    def __init__(self, docs: list[list[str]], k1: float = 1.5, b: float = 0.75):
+        self.k1, self.b, self.docs = k1, b, [Counter(d) for d in docs]
+        self.lens = [len(d) for d in docs]
+        self.avg = sum(self.lens) / max(len(docs), 1)
+        df = Counter(t for d in self.docs for t in d)
+        n = len(docs)
+        self.idf = {t: math.log((n - f + 0.5) / (f + 0.5) + 1) for t, f in df.items()}
+
+    def scores(self, query: list[str]) -> list[float]:
+        out = []
+        for tf, ln in zip(self.docs, self.lens):
+            norm = self.k1 * (1 - self.b + self.b * ln / self.avg)
+            out.append(sum(self.idf[t] * tf[t] * (self.k1 + 1) / (tf[t] + norm) for t in query if t in tf))
+        return out
+
+
+def rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
+    """Reciprocal rank fusion: score(d) = sum over rankings of 1 / (k + rank). Ties keep the first ranking's order."""
+    fused: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, cid in enumerate(ranking, 1):
+            fused[cid] = fused.get(cid, 0.0) + 1.0 / (k + rank)
+    order: dict[str, int] = {}
+    for cid in (c for r in rankings for c in r):
+        order.setdefault(cid, len(order))  # first appearance, dense ranking first
+    return sorted(fused.items(), key=lambda kv: (-kv[1], order[kv[0]]))
+
+
+@lru_cache
+def _keyword_index() -> tuple[list[dict], BM25]:
+    """BM25 over exactly the chunks stored in Qdrant (same corpus and boundaries as dense search)."""
+    qc, payloads, offset = _search_client(), [], None
+    while True:
+        pts, offset = qc.scroll(get_settings().qdrant_collection, limit=256, offset=offset, with_payload=True)
+        payloads += [p.payload for p in pts]
+        if offset is None:
+            break
+    payloads.sort(key=lambda p: p["chunk_id"])
+    return payloads, BM25([tokenize(p["text"]) for p in payloads])
+
+
+def _dense(vec: list[float], ticker: str | None, limit: int) -> list[tuple[dict, float]]:
     s = get_settings()
-    k = top_k or s.rag_top_k
-    vec = embeddings().embed_query(query)
-    qc = _search_client()
+    flt = models.Filter(must=[models.FieldCondition(key="ticker", match=models.MatchValue(value=ticker))]) if ticker else None
+    res = _search_client().query_points(s.qdrant_collection, query=vec, query_filter=flt, limit=limit, with_payload=True)
+    return [(p.payload, p.score) for p in res.points]
+
+
+def _bm25(query: str, ticker: str | None, limit: int) -> list[tuple[dict, float]]:
+    payloads, bm = _keyword_index()
+    hits = [(p, sc) for p, sc in zip(payloads, bm.scores(tokenize(query))) if sc > 0 and (not ticker or p["ticker"] == ticker)]
+    return sorted(hits, key=lambda h: -h[1])[:limit]
+
+
+def rank(query: str, ticker: str | None, k: int, mode: str, vec: list[float] | None = None) -> list[dict]:
+    """Top-k chunks for one fund filter (or none) in the given mode, with each retriever's rank (for evaluation)."""
+    s = get_settings()
+    if mode not in MODES:
+        raise ValueError(f"unknown retrieval mode {mode!r}; expected one of {MODES}")
+    if mode == "dense":
+        return [{"payload": p, "score": sc, "dense_rank": i} for i, (p, sc) in enumerate(_dense(vec, ticker, k), 1)]
+    if mode == "bm25":
+        return [{"payload": p, "score": sc, "bm25_rank": i} for i, (p, sc) in enumerate(_bm25(query, ticker, k), 1)]
+    dense, kw = _dense(vec, ticker, s.rag_candidate_k), _bm25(query, ticker, s.rag_candidate_k)
+    by_id = {p["chunk_id"]: p for p, _ in dense + kw}
+    d_rank = {p["chunk_id"]: i for i, (p, _) in enumerate(dense, 1)}
+    b_rank = {p["chunk_id"]: i for i, (p, _) in enumerate(kw, 1)}
+    fused = rrf([[p["chunk_id"] for p, _ in dense], [p["chunk_id"] for p, _ in kw]], s.rag_rrf_k)[:k]
+    return [{"payload": by_id[c], "score": sc, "dense_rank": d_rank.get(c), "bm25_rank": b_rank.get(c)} for c, sc in fused]
+
+
+def search(query: str, tickers: list[str] | None, top_k: int | None = None, mode: str | None = None) -> list[dict]:
+    """Retrieval in RAG_RETRIEVAL_MODE (hybrid by default since Task 6 V1; dense reproduces V0). With tickers: a separate
+    top-k search per fund (ticker payload filter), then merged. Same output shape in every mode; `score` is cosine, BM25 or RRF."""
+    s = get_settings()
+    k, mode = top_k or s.rag_top_k, mode or s.rag_retrieval_mode
+    vec = embeddings().embed_query(query) if mode != "bm25" else None
     results = []
     for t in (tickers or [None]):
-        flt = models.Filter(must=[models.FieldCondition(key="ticker", match=models.MatchValue(value=t))]) if t else None
-        res = qc.query_points(s.qdrant_collection, query=vec, query_filter=flt, limit=k, with_payload=True)
-        for p in res.points:
-            results.append({"score": round(p.score, 4), **{key: p.payload.get(key) for key in
-                            ("chunk_id", "ticker", "doc_type", "title", "section", "page", "effective_date", "source_url", "text")}})
+        for h in rank(query, t, k, mode, vec):
+            results.append({"score": round(h["score"], 4), **{key: h["payload"].get(key) for key in FIELDS}})
     return results

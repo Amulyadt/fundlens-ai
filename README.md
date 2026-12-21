@@ -1036,7 +1036,50 @@ All versions run on the same 47-case dataset with the same frozen evaluator (v1.
 
 ## Task 6: Improve — Evidence-Driven Iteration
 
-TODO
+Each version changes one thing. V0 is the Task 5 baseline, frozen at commit `6513528`. Every version is scored with the same frozen evaluator v1.1.1 on the same 47-case golden dataset (5.9).
+
+### 6.1 V1: hybrid retrieval (targeted retrieval experiment)
+
+**Change:** dense Qdrant search, plus BM25 keyword search, combined with reciprocal rank fusion (RRF, k = 60).
+- 20 candidates are taken from each retriever, using the existing ticker filter, and the top 5 are kept per fund.
+- The corpus, chunk boundaries, prompts, validator, tools and memory are unchanged.
+- BM25 (Okapi, k1 = 1.5, b = 0.75) is built in memory from the chunks already stored in Qdrant. There is no new dependency and no index rebuild.
+- `RAG_RETRIEVAL_MODE` selects `hybrid` (the V1 default), `dense` (reproduces V0 exactly; checked on 10/10 questions) or `bm25`.
+
+Code: `app/rag/index.py`. Tests: `tests/test_retrieval.py`.
+
+**Scope narrowed from 5.9:** the proposal also merged heading-only chunks into their sections. That was left out to keep the chunk boundaries unchanged and to isolate the retrieval effect.
+
+**Retriever-level experiment** (`eval/retrieval_compare.py`, results in `eval/results/v1-retrieval-1/`):
+- **Items:** the 10 synthetic document questions (SYN-R).
+- **Method:** each question is sent with its labelled tickers straight to the retriever. This is the same check as the evaluator's retriever-level metrics.
+- **Scoring:** recall@5 against the labelled chunk ids, plus DeepEval contextual precision, recall and relevancy.
+- **Latency:** 50 timed searches per mode.
+
+| Mode | Recall@5 | Hit@1 | Contextual precision | Contextual recall | Contextual relevancy | Retrieval latency, median / P95 |
+|---|---|---|---|---|---|---|
+| dense (V0) | 0.90 | 5/10 | 0.68 | 0.90 | 0.27 | 276 / 463 ms |
+| BM25 only | 0.90 | 7/10 | **0.82** | 0.90 | 0.25 | 0.3 / 0.5 ms |
+| **hybrid (V1)** | 0.90 | **7/10** | 0.78 | 0.90 | 0.24 | 283 / 508 ms |
+
+Notes on the table:
+- **Latency:** dense and hybrid latency is almost all the query-embedding call. Local search takes about 2.5 ms in both.
+- **Judge variance:** re-judging dense's unchanged ranked lists moved one precision score from 1.00 to 0.70 and relevancy by up to ±0.10. Relevancy differences between the modes are within that noise.
+- **Cost:** $1.41 in judge calls.
+
+**Decision: hybrid is the V1 configuration** (approved by the project owner).
+- **Precision improved:** from 0.68 to 0.78, from more relevant chunks ranked first.
+- **Recall preserved:** recall@5 and contextual recall unchanged (0.90).
+- **Hit@1 improved:** from 5/10 to 7/10.
+- **No hit-rank regressions:** no question's first relevant chunk ranks lower than with dense.
+- **Robustness over the top score:** BM25 alone scored the highest precision (0.82) on this small synthetic set. These questions were generated from the chunks, so they reuse the chunks' exact wording, which favours keyword search. BM25 also regressed two questions: SYN-R11's relevant chunk fell from rank 1 to 3 (precision 1.00 → 0.33), and SYN-R13's from 1 to 2. In the app, the agent writes its own, often paraphrased, search queries, which is where dense search helps. Hybrid keeps most of BM25's gain without depending on exact wording.
+- **Still below target:** precision 0.78 is under 0.80. Relevancy (about 0.25) is limited by top-5 itself: each fund card has only 5–7 chunks, so five chunks are nearly the whole card.
+
+**Remaining weakness (future improvement): continuation chunks (SYN-R12, KI-1).** No mode retrieves the VXUS country chunk.
+- **Why:** when a long section is split, only its first piece starts with the "fund name: section" heading line. The data pieces (`VXUS:004:01` sectors, `VXUS:004:02` countries) don't. The question repeats the fund name, so both retrievers favour chunks with the heading. That includes a 7-token heading-only chunk (`VXUS:004:00`), which BM25 ranks second.
+- **Hybrid ranking for SYN-R12** (dense rank, BM25 rank): `001:00` (1, 3), `000:00` (3, 1), `004:00` (4, 2), `002:00` (2, 5), `003:00` (5, 4).
+- **Future fix:** a chunking change, which would also rebuild the index. Repeat the section heading on every piece and merge heading-only chunks into their sections, then re-run the retriever and end-to-end evaluations.
+- **Not tuned to this question:** retrieval was deliberately not adjusted to the test question.
 
 ## Task 7: Hand Off — Production Readiness
 
