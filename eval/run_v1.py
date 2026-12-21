@@ -9,6 +9,9 @@
    so those keys omit the answer. All other metrics key on every argument. Preloaded with the hybrid retriever-level
    judgments of eval/results/v1-retrieval-1 (same question, chunk list, expected output and judge); every reuse is marked
    `reused_judgment` in the score and listed in reuse_log.jsonl. Judge errors are never cached.
+4. Uncaught application exceptions: app.agent.run_turn catches timeouts and step limits only, and app/main.py has no handler,
+   so a deployed user gets HTTP 500 and the UI shows "Error: Internal Server Error". Such a turn is recorded with exactly that
+   answer and status "error" (the case is not retried), so the run continues and the failure is scored as the user saw it.
 
     RAG_RETRIEVAL_MODE is set by --retrieval-mode (default hybrid). Other arguments go to run_eval.py:
     .venv/bin/python eval/run_v1.py --run-id v1-1
@@ -21,6 +24,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,9 +60,17 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     reuse_log = out / "reuse_log.jsonl"
     state = {"app_usd": 0.0, "app_errors_in_row": 0, "reused": 0, "fresh": 0}
+    cfg_path, cases_path = out / "run_config.json", out / "cases.jsonl"
+    previous = json.loads(cfg_path.read_text()) if cfg_path.exists() and "--resume" in rest else None
+    earlier_run_usd = 0.0  # spend of earlier segments of this run (resume), from the saved cases
+    if previous and cases_path.exists():
+        for c in (json.loads(x) for x in cases_path.read_text().splitlines() if x.strip()):
+            earlier_run_usd += sum(t["cost_usd"]["total"] for t in c["turns"]) + c["scores"].get("judge_cost_usd", 0) + \
+                c["scores"].get("retrieval_eval_cost_usd", 0)
+        earlier_run_usd += 0.05  # allowance for a case interrupted before it was saved
 
     def spend() -> float:
-        return PRIOR_SPEND_USD + state["app_usd"] + judge_model().cost_usd
+        return PRIOR_SPEND_USD + earlier_run_usd + state["app_usd"] + judge_model().cost_usd
 
     def guard(what: str) -> None:
         if spend() > BUDGET_USD - MARGIN_USD:
@@ -121,7 +133,21 @@ def main() -> None:
         print(f"  project spend so far ${spend():.2f} of ${BUDGET_USD:.2f}", flush=True)
         return rec
 
-    J.run_deepeval, R.run_case = run_deepeval, run_case
+    import app.agent as agent_mod
+
+    orig_turn = agent_mod.run_turn
+
+    def run_turn(graph, message, thread_id, user_id):
+        t0 = time.time()
+        try:
+            return orig_turn(graph, message, thread_id, user_id)
+        except Exception as e:  # noqa: BLE001 (the deployed API would return HTTP 500 here)
+            state.setdefault("app_exceptions", []).append(f"{type(e).__name__}: {e}"[:300])
+            print(f"  application exception recorded as an error turn: {type(e).__name__}: {str(e)[:160]}", flush=True)
+            return {"answer": "Error: Internal Server Error", "status": "error", "tools_used": [], "sources": [],
+                    "latency_ms": int((time.time() - t0) * 1000), "preferences": {}, "exception": f"{type(e).__name__}: {e}"[:300]}
+
+    J.run_deepeval, R.run_case, agent_mod.run_turn = run_deepeval, run_case, run_turn
 
     from app.config import get_settings
 
@@ -131,7 +157,8 @@ def main() -> None:
               "rag_candidate_k": s.rag_candidate_k, "rag_rrf_k": s.rag_rrf_k, "budget_usd": BUDGET_USD,
               "prior_project_spend_usd": PRIOR_SPEND_USD, "reuse_preloaded_from": str(PRELOAD.relative_to(ROOT)) if cache else None,
               "reuse_preloaded_judgments": len(cache), "runner": "eval/run_v1.py -> eval/run_eval.py (frozen v1.1.1)",
-              "note": "summary.json cost_usd.budget_usd shows the frozen evaluator's constant (6.00); the approved budget is above"}
+              "note": "summary.json cost_usd.budget_usd shows the frozen evaluator's constant (6.00); the approved budget is above",
+              "segments": (previous or {}).get("segments", []), "earlier_segments_spend_usd": round(earlier_run_usd, 4)}
     (out / "run_config.json").write_text(json.dumps(config, indent=2) + "\n")
     sys.argv = [sys.argv[0], "--run-id", a.run_id, *rest]
     stopped = None
@@ -140,9 +167,10 @@ def main() -> None:
     except BudgetStop as e:
         stopped = str(e)
         print(stopped, flush=True)
-    config.update({"judge_calls_fresh": state["fresh"], "judge_calls_reused": state["reused"],
-                   "this_run_spend_usd": round(state["app_usd"] + judge_model().cost_usd, 4),
-                   "project_spend_after_usd": round(spend(), 4), "stopped": stopped})
+    config["segments"].append({"judge_calls_fresh": state["fresh"], "judge_calls_reused": state["reused"],
+                               "spend_usd": round(state["app_usd"] + judge_model().cost_usd, 4),
+                               "app_exceptions": state.get("app_exceptions", []), "stopped": stopped})
+    config["project_spend_after_usd"] = round(spend(), 4)
     (out / "run_config.json").write_text(json.dumps(config, indent=2) + "\n")
     if stopped:
         sys.exit(1)

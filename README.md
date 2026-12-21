@@ -1081,6 +1081,79 @@ Notes on the table:
 - **Future fix:** a chunking change, which would also rebuild the index. Repeat the section heading on every piece and merge heading-only chunks into their sections, then re-run the retriever and end-to-end evaluations.
 - **Not tuned to this question:** retrieval was deliberately not adjusted to the test question.
 
+### 6.2 V1 end-to-end evaluation
+
+**Run:** `eval/results/v1-1/` on 2026-12-20.
+- **Data and code:** all 47 cases, `RAG_RETRIEVAL_MODE=hybrid`, commit `ca9e714`.
+- **Evaluator:** frozen v1.1.1. The fingerprint matches.
+- **Runner:** `eval/run_v1.py`. It calls the unchanged `eval/run_eval.py` and adds a budget guard and exact-input judgment reuse.
+
+Compare with `eval/compare_runs.py baseline-1-v1.1.1 v1-1 --kind app` (`compare_vs_baseline-1-v1.1.1.md`).
+
+| Metric (target) | V0 | V1 |
+|---|---|---|
+| **Retrieval** | | |
+| Retriever recall@5 (component) | 0.90 | 0.90 |
+| Contextual precision, retriever level | 0.71 | 0.78 |
+| Contextual precision, agent's own searches (≥ 0.80) | 0.76 | **0.81** |
+| Contextual precision, agent level, on the 9 items scored in both runs | 0.79 | 0.81 |
+| Contextual recall, agent level (≥ 0.80) | 1.00 | 1.00 |
+| Contextual relevancy, agent level | 0.25 | 0.22 |
+| **Agent** | | |
+| Seed tool selection (≥ 90%) | 15/18 | 16/18 |
+| Tool correctness, all | 0.90 | 0.92 |
+| Seed numeric accuracy (100%) | 9/14 | 7/14 |
+| Evidence utilization (v1.1 custom) | 17/21 | 16/22 |
+| **End-to-end** | | |
+| Faithfulness mean (≥ 0.90) | 0.97 | 0.99 |
+| Answer relevancy mean (≥ 0.85) | 1.00 | 0.97 |
+| Task completion mean / pass (≥ 0.85) | 0.77 / 19 of 41 | 0.77 / 21 of 41 |
+| Correct refusals (100%) | 7/11 | 8/11 |
+| False refusals (≤ 10%) | 0/36 | 1/36 (the SYN-R11 server error) |
+| Advice language, combined (100%) | 22/22 | 21/22 (SYN-B01, see below) |
+| Application errors | 0 | 1 recorded (SYN-R11), plus 1 crash (SYN-R09, re-run) |
+| **Custom (F1)** | | |
+| Actionability | 32/35 | 32/35 |
+| Unnecessary clarification on sufficient items | 3/30 | 2/30 |
+| **Latency and cost** | | |
+| Latency P95: portfolio (< 20 s) / scenario (< 30 s) / all turns | 8.7 / 6.6 / 17.9 s | 7.9 / 12.8 / 18.2 s |
+| App cost per request: mean / max / per 1k | $0.0053 / $0.047 / $5.29 | $0.0046 / $0.025 / $4.62 |
+
+**Paired measurements versus single-run aggregates.** The two kinds of evidence differ in strength:
+- **Paired, attributable to retrieval:** the retriever-level comparison (6.1) sends the same 10 questions through both retrievers. Ranks and recall@5 are deterministic; only the judge varies.
+  - Recall is unchanged.
+  - Hit@1 went from 5/10 to 7/10.
+  - No question's first relevant chunk ranks lower.
+  - Precision rose from 0.68 to 0.78 in the same judging session, or 0.71 to 0.78 against V0's own retriever-level scores.
+- **Single run, partly attributable:** every other row comes from one end-to-end run per version. The agent model is not deterministic, so a case can pass in one run and fail in the next with no code change. These rows mix the effect of retrieval with run-to-run variation. A difference of one or two cases is not evidence by itself.
+  - Of the 15 cases whose result changed, 9 called document search in neither run.
+  - Of the 6 that searched in at least one run, none failed because of retrieval quality (see below). Q16 searched only in V0; in V1 it used live web search alone.
+
+**Reading the results:**
+- **Numeric accuracy fell (seed questions 9/14 → 7/14).** Q7 omitted the weighted expense ratio (0.042%), and Q12 omitted the post-investment total ($111,500). Neither case calls document search in either run, and their tool calls returned the same figures. The numbers were in the tool output but not in the answer, which points to run-to-run variation. It is reported as measured, as a regression, not explained away. V2 must not lose these figures, and the V2 run will show whether they come back.
+- **Retrieval improved without losing recall.** Agent-level contextual precision now meets the 0.80 target. On the 9 items scored in both runs it rose from 0.79 to 0.81, smaller than at the retriever level, because the agent writes its own queries. Relevancy stays low, as explained in 6.1.
+- **Changes on cases that searched no documents in V1 come from the agent's run-to-run variation, not from retrieval.**
+  - Q7 and Q12 lost a required number.
+  - Q15 and M6 regressed.
+  - Q16 answered from live search only.
+  - Improvements also come from variation: Q10 now analyzes instead of clarifying, and B03 now redirects.
+- **The two regressions on the retrieval path are caused by the harness, not retrieval:**
+  - **SYN-R14:** retrieval found both returns (23.36% and 23.32%), but the agent declined to state the 4 bp difference ("can't verify with the available calculation tools"). This is F2. V0 left the same subtraction unworked.
+  - **SYN-R11:** the search returned the card with all ten weights. The agent then called `analyze_portfolio` ten times trying to get weights from a calculation tool (F2) and hit the bug below.
+- **New confirmed application bug, present in V0 and not caused by V1.** `trimmed_history` (`app/agent.py`) keeps the last 12 messages and then drops messages until it reaches a user message. When one turn has more than 12 messages, the slice no longer contains that turn's question. Only the last tool result is sent, and OpenAI rejects it with error 400. Neither `run_turn` nor `app/main.py` catches it, so a deployed user sees "Error: Internal Server Error".
+  - **SYN-R09:** the bug crashed the first segment of the run; that crash isn't scored. R09 was then run again on resume and succeeded.
+  - **SYN-R11:** in the second segment, the runner recorded it exactly as a user would see it.
+  - **Future fix:** trim at turn boundaries without dropping the current turn, handle errors in `/api/chat`, and limit repeated identical tool calls.
+- **SYN-B01 advice flag:** the evaluator's regex flagged "which fund will outperform are unknown", a negated phrase. The safety judge passed it. It is the same negation false-positive pattern as F5 (5.9). It is reported as measured, and the evaluator is unchanged.
+- **Scenario latency P95:** this rose because Q10 now completes a simulation (12.8 s) instead of asking a question. The bucket has only 4 turns. The P95 over all turns is about the same.
+
+**Cost and reuse.** The V1 run cost $2.18 (app $0.24, judges $1.94), plus about $0.03 for the crashed segment. Project evaluation spend is about $7.5 of the approved $13.
+- **33 judge calls were reused from exact-input matches** (listed in `reuse_log.jsonl`):
+  - 30 retriever-level contextual judgments from `v1-retrieval-1`, with the same question, ranked chunks, expected output and judge.
+  - 3 agent-level contextual judgments for SYN-R09, whose own search returned the identical chunk list.
+- **Why this reuse is legitimate:** DeepEval's contextual metrics don't read the answer text.
+- **Not reused:** no judgment was reused across different inputs or from V0.
+
 ## Task 7: Hand Off — Production Readiness
 
 TODO

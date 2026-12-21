@@ -1,0 +1,26 @@
+{
+  "run_id": "v1-1",
+  "rag_retrieval_mode": "hybrid",
+  "rag_top_k": 5,
+  "rag_candidate_k": 20,
+  "rag_rrf_k": 60,
+  "budget_usd": 13.0,
+  "prior_project_spend_usd": 5.3,
+  "reuse_preloaded_from": "eval/results/v1-retrieval-1/retrieval_compare.json",
+  "reuse_preloaded_judgments": 30,
+  "runner": "eval/run_v1.py -> eval/run_eval.py (frozen v1.1.1)",
+  "note": "summary.json cost_usd.budget_usd shows the frozen evaluator's constant (6.00); the approved budget is above",
+  "segments": [
+    {
+      "judge_calls_fresh": 57,
+      "judge_calls_reused": 24,
+      "spend_usd": 1.108,
+      "app_exceptions": [
+        "OpenAIInvalidRequestError: Error code: 400 - No tool call found for function call output with call_id call_vUPuJ8WigeWuJbqUFmWogRGW."
+      ],
+      "stopped": null
+    }
+  ],
+  "earlier_segments_spend_usd": 1.1222,
+  "project_spend_after_usd": 7.5302
+}
