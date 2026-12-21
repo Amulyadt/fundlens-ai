@@ -1,0 +1,30 @@
+{"kind": "contextual_precision", "question": "What are VTI\u2019s benchmark, inception date, and expense ratio as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R03:hybrid"}
+{"kind": "contextual_recall", "question": "What are VTI\u2019s benchmark, inception date, and expense ratio as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R03:hybrid"}
+{"kind": "contextual_relevancy", "question": "What are VTI\u2019s benchmark, inception date, and expense ratio as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R03:hybrid"}
+{"kind": "contextual_precision", "question": "What were VXUS\u2019s benchmark index and prospectus-reported expense ratio as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R05:hybrid"}
+{"kind": "contextual_recall", "question": "What were VXUS\u2019s benchmark index and prospectus-reported expense ratio as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R05:hybrid"}
+{"kind": "contextual_relevancy", "question": "What were VXUS\u2019s benchmark index and prospectus-reported expense ratio as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R05:hybrid"}
+{"kind": "contextual_precision", "question": "How does BND\u2019s expense ratio as of 2026-09-30 compare with its total annual operating expenses in the 2026-04-28 prospec", "source": "v1-retrieval-1:SYN-R08:hybrid"}
+{"kind": "contextual_recall", "question": "How does BND\u2019s expense ratio as of 2026-09-30 compare with its total annual operating expenses in the 2026-04-28 prospec", "source": "v1-retrieval-1:SYN-R08:hybrid"}
+{"kind": "contextual_relevancy", "question": "How does BND\u2019s expense ratio as of 2026-09-30 compare with its total annual operating expenses in the 2026-04-28 prospec", "source": "v1-retrieval-1:SYN-R08:hybrid"}
+{"kind": "contextual_precision", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_recall", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_relevancy", "question": "Was Apple VOO\u2019s largest holding at 8.15% as of November 30, 2026, and what was the second-largest holding and its weight", "source": "v1-retrieval-1:SYN-R09:hybrid"}
+{"kind": "contextual_precision", "question": "What were Invesco QQQ Trust\u2019s (QQQ) five largest issuers and reported weights as of December 17, 2026?", "source": "v1-retrieval-1:SYN-R10:hybrid"}
+{"kind": "contextual_recall", "question": "What were Invesco QQQ Trust\u2019s (QQQ) five largest issuers and reported weights as of December 17, 2026?", "source": "v1-retrieval-1:SYN-R10:hybrid"}
+{"kind": "contextual_relevancy", "question": "What were Invesco QQQ Trust\u2019s (QQQ) five largest issuers and reported weights as of December 17, 2026?", "source": "v1-retrieval-1:SYN-R10:hybrid"}
+{"kind": "contextual_precision", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
+{"kind": "contextual_recall", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
+{"kind": "contextual_relevancy", "question": "Which ten SCHD issuers had the highest reported weights as of December 17, 2026, and what were their percentages?", "source": "v1-retrieval-1:SYN-R11:hybrid"}
+{"kind": "contextual_precision", "question": "What were the five largest country allocations in Vanguard Total International Stock ETF (VXUS), and as of what date?", "source": "v1-retrieval-1:SYN-R12:hybrid"}
+{"kind": "contextual_recall", "question": "What were the five largest country allocations in Vanguard Total International Stock ETF (VXUS), and as of what date?", "source": "v1-retrieval-1:SYN-R12:hybrid"}
+{"kind": "contextual_relevancy", "question": "What were the five largest country allocations in Vanguard Total International Stock ETF (VXUS), and as of what date?", "source": "v1-retrieval-1:SYN-R12:hybrid"}
+{"kind": "contextual_precision", "question": "What were VGT\u2019s three largest GICS sub-industries and their portfolio weights as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R13:hybrid"}
+{"kind": "contextual_recall", "question": "What were VGT\u2019s three largest GICS sub-industries and their portfolio weights as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R13:hybrid"}
+{"kind": "contextual_relevancy", "question": "What were VGT\u2019s three largest GICS sub-industries and their portfolio weights as of September 30, 2026?", "source": "v1-retrieval-1:SYN-R13:hybrid"}
+{"kind": "contextual_precision", "question": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30,", "source": "v1-retrieval-1:SYN-R14:hybrid"}
+{"kind": "contextual_recall", "question": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30,", "source": "v1-retrieval-1:SYN-R14:hybrid"}
+{"kind": "contextual_relevancy", "question": "What was the difference, in basis points, between SCHD\u2019s one-year NAV and market-price total returns as of September 30,", "source": "v1-retrieval-1:SYN-R14:hybrid"}
+{"kind": "contextual_precision", "question": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?", "source": "v1-retrieval-1:SYN-R16:hybrid"}
+{"kind": "contextual_recall", "question": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?", "source": "v1-retrieval-1:SYN-R16:hybrid"}
+{"kind": "contextual_relevancy", "question": "As of 2026-09-30, how do VOO\u2019s and FXAIX\u2019s prospectus expense ratios differ in basis points?", "source": "v1-retrieval-1:SYN-R16:hybrid"}

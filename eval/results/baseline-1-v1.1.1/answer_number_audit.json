@@ -1,0 +1,6 @@
+{
+ "run_id": "baseline-1-v1.1.1",
+ "numbers_checked": 165,
+ "unmatched": [],
+ "method": "numbers in the answer vs numbers in the same turn's tool outputs and user message (rounding tolerated)"
+}

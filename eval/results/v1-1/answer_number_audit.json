@@ -1,0 +1,6 @@
+{
+ "run_id": "v1-1",
+ "numbers_checked": 153,
+ "unmatched": [],
+ "method": "numbers in the answer vs numbers in the same turn's tool outputs and user message (rounding tolerated)"
+}
