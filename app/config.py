@@ -48,6 +48,12 @@ class Settings(BaseSettings):
     chunk_overlap_tokens: int = 75
     max_steps: int = 15
     request_timeout_s: float = 30.0
+    # V3.1 (fix A): every model call gets a timeout from the turn's remaining budget, so a stalled call can be retried in time
+    # and nothing runs past the deadline. Retries are done by the agent, not hidden inside the client.
+    model_call_retries: int = 1  # extra attempts after a transient failure (timeout, connection, 429, 5xx)
+    model_call_min_s: float = 2.0  # don't start a model call with less time than this left
+    model_call_cap_s: float = 25.0  # no single model call waits longer than this
+    deadline_reserve_s: float = 1.0  # kept back for validation and returning the answer
     tool_attempts: int = 3
     history_messages: int = 12
 

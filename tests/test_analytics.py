@@ -61,3 +61,35 @@ def test_unsupported_ticker_q14(ref):
 def test_invalid_amount_q15(ref):
     with pytest.raises(a.InputError):
         a.simulate(ref, [{"allocations": {"VXUS": -5000}}])
+
+
+# V3.1 fix B: per-fund balances and allocations after a what-if (reference values: data/validation_report.md)
+def pos(scenario):
+    return {f["fund"]: f for f in scenario["fund_positions_after"]}
+
+
+def test_simulation_single_existing_fund_positions(ref):
+    sc = a.simulate(ref, [{"allocations": {"VXUS": 5000}}])["scenarios"][0]
+    v = pos(sc)["VXUS"]
+    assert (v["value_before_usd"], v["added_usd"], v["value_after_usd"]) == (5400, 5000, 10400)
+    assert (v["weight_before_pct"], v["weight_after_pct"], v["new_fund"]) == (5.07, 9.33, False)
+    fx = pos(sc)["FXAIX"]  # untouched funds are listed too, diluted
+    assert fx["added_usd"] == 0 and fx["value_after_usd"] == 59100 and fx["weight_before_pct"] == 55.49
+    assert sum(f["value_after_usd"] for f in sc["fund_positions_after"]) == sc["total_after_usd"] == 111500
+
+
+def test_simulation_multi_fund_split_with_a_new_fund(ref):
+    sc = a.simulate(ref, [{"allocations": {"VXUS": 2500, "BND": 2500}}])["scenarios"][0]
+    v, b = pos(sc)["VXUS"], pos(sc)["BND"]
+    assert (v["value_after_usd"], v["weight_after_pct"]) == (7900, 7.09)
+    assert (b["value_before_usd"], b["value_after_usd"], b["weight_before_pct"], b["weight_after_pct"], b["new_fund"]) == (0, 2500, 0, 2.24, True)
+
+
+def test_simulation_keeps_existing_fields_and_scenarios_are_independent(ref):
+    r = a.simulate(ref, [{"allocations": {"VXUS": 5000}}, {"allocations": {"SCHD": 5000}}])
+    for sc in r["scenarios"]:
+        assert {"allocations", "total_after_usd", "fund_weights_after_pct", "weighted_expense_ratio_pct", "estimated_annual_cost_usd",
+                "top10_company_share_pct", "non_us_share_pct", "incremental_company_coverage"} <= set(sc)
+        assert {f["fund"]: f["weight_after_pct"] for f in sc["fund_positions_after"]} == sc["fund_weights_after_pct"]
+    assert pos(r["scenarios"][1])["VXUS"]["value_after_usd"] == 5400  # the VXUS scenario does not leak into the SCHD one
+    assert pos(r["scenarios"][1])["SCHD"]["new_fund"] is True

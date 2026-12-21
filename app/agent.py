@@ -12,18 +12,22 @@
   evidence from this turn or the previous two (calculate results count only when their inputs do); negation-aware checks
   for return predictions, guarantees, buy/sell instructions and trade claims; dated data must carry a date. A draft that
   still fails after one revision is replaced by a fixed safe answer. `remember` writes explicitly stated preferences only.
-- Limits: recursion limit = max_steps (15); 30 s per request is enforced by `run_turn`.
+- Limits: recursion limit = max_steps (15); 30 s per request. V3.1: the deadline is passed into the graph, every model call
+  gets a timeout from the time left (bounded retries, no hidden client retries), and the agent stops at its next model call
+  once the deadline has passed, so a timed-out turn no longer keeps calling the model or writes a late answer.
 """
 
 from __future__ import annotations
 
 import logging
 import re
+import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
 
+import openai
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_openai import ChatOpenAI
 from langgraph.errors import GraphRecursionError
@@ -135,11 +139,48 @@ def validate_answer(answer: str, turn: list, window: list | None = None) -> list
     return problems
 
 
+class TurnBudget:
+    """The turn's deadline (time.monotonic) and a cancel flag. One object, so LangGraph doesn't copy it into checkpoints."""
+
+    def __init__(self, seconds: float):
+        self.deadline = time.monotonic() + seconds
+        self.cancel = threading.Event()
+
+
+class DeadlineExceeded(RuntimeError):
+    """The turn's time budget is used up; raised inside the graph so it stops instead of running on in the background."""
+
+
+TRANSIENT_MODEL_ERRORS = (openai.APITimeoutError, openai.APIConnectionError, openai.RateLimitError, openai.InternalServerError)
+
+
+def call_model(model, messages: list, budget: TurnBudget):
+    """One model call within the turn's deadline: per-attempt timeout = time left (capped), bounded retries on transient
+    errors, no attempt started with less than model_call_min_s left. Raises DeadlineExceeded when out of time."""
+    s = get_settings()
+    attempt = 0
+    while True:
+        left = budget.deadline - time.monotonic() - s.deadline_reserve_s
+        if budget.cancel.is_set() or left < s.model_call_min_s:
+            raise DeadlineExceeded(f"{max(left, 0):.1f}s left before a model call")
+        try:
+            return model.invoke(messages, timeout=min(left, s.model_call_cap_s))
+        except TRANSIENT_MODEL_ERRORS as e:
+            attempt += 1
+            if attempt > s.model_call_retries:
+                if isinstance(e, openai.APITimeoutError):
+                    raise DeadlineExceeded("model call timed out after retries") from e
+                raise
+            log.warning("model call failed (%s), retry %d", type(e).__name__, attempt)
+            time.sleep(min(0.5 * 2 ** (attempt - 1), max(0.0, budget.deadline - time.monotonic() - s.deadline_reserve_s - s.model_call_min_s)))
+
+
 def build_graph(checkpointer, store, llm=None):
     s = get_settings()
     if llm is None:
         kw = {"temperature": s.llm_temperature} if s.llm_temperature is not None else {}
-        llm = ChatOpenAI(model=s.openai_chat_model, api_key=s.openai_api_key or None, timeout=25, max_retries=2, **kw)
+        # max_retries=0: retries are bounded by the turn deadline in call_model (V3.1), not hidden inside the client
+        llm = ChatOpenAI(model=s.openai_chat_model, api_key=s.openai_api_key or None, timeout=s.model_call_cap_s, max_retries=0, **kw)
     model = llm.bind_tools(TOOLS)
 
     def start(state, config):
@@ -157,9 +198,11 @@ def build_graph(checkpointer, store, llm=None):
                   "type": "tool_call"}]
         return {"messages": [AIMessage(content="", tool_calls=calls, name="deterministic_path")]}
 
-    def agent(state):
+    def agent(state, config):
         sys = SystemMessage(SYSTEM_PROMPT + "\n\n" + preferences_block(state.get("preferences") or {}))
-        return {"messages": [model.invoke([sys] + trimmed_history(state["messages"], s.history_messages, state.get("turn_start")))]}
+        budget = config.get("configurable", {}).get("budget") or TurnBudget(s.request_timeout_s)  # direct graph.invoke: own budget
+        msgs = [sys] + trimmed_history(state["messages"], s.history_messages, state.get("turn_start"))
+        return {"messages": [call_model(model, msgs, budget)]}
 
     def after_agent(state):
         last = state["messages"][-1]
@@ -219,13 +262,17 @@ _pool = ThreadPoolExecutor(max_workers=8)
 def run_turn(graph, message: str, thread_id: str, user_id: str) -> dict:
     """Run one user turn within the step and time limits; always returns a response dict."""
     s = get_settings()
-    config = {"configurable": {"thread_id": thread_id, "user_id": user_id}, "recursion_limit": s.max_steps,
+    budget = TurnBudget(s.request_timeout_s)  # budget.cancel is set when run_turn stops waiting: the graph stops at its next model call
+    config = {"configurable": {"thread_id": thread_id, "user_id": user_id, "budget": budget},
+              "recursion_limit": s.max_steps,
               "run_name": "fundlens_turn", "tags": ["fundlens", "v0"], "metadata": {"thread_id": thread_id, "user_id": user_id}}
     t0 = time.time()
     status = "ok"
     try:
-        state = _pool.submit(graph.invoke, {"messages": [HumanMessage(content=message)]}, config).result(timeout=s.request_timeout_s)
-    except FutureTimeout:
+        # the graph enforces the deadline itself; the extra second is a backstop for a tool that overruns
+        state = _pool.submit(graph.invoke, {"messages": [HumanMessage(content=message)]}, config).result(timeout=s.request_timeout_s + 1)
+    except (FutureTimeout, DeadlineExceeded):
+        budget.cancel.set()
         status, state = "timeout", None
     except GraphRecursionError:
         status, state = "step_limit", None

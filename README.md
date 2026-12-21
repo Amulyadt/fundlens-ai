@@ -1661,7 +1661,7 @@ The check is pure Python. On saved V2 turns it took at most 15 ms per turn, and 
 |---|---|---|
 | **Observability and alerting** | LangSmith traces every turn: nodes, tool calls, retrieval and the validate step's guardrail state. Python logging (the guardrail fallback logs a warning). `/api/health` reports model, index and data status. **No alerts, no dashboards** | Dashboards and alerts on error, timeout, step-limit and `guardrail_fallback` rates, on P95 latency (target < 20–30 s), daily cost and Tavily failures. Structured logs with trace IDs. An uptime check on `/api/health` |
 | **Online evaluation and user feedback** | None in the app. Quality is measured offline (Task 5–6 harness, about $2.40 per judged full run) | Thumbs up/down with an optional comment, linked to the LangSmith run ID. Sampled production traces scored nightly with the same deterministic checks and judges. A labelled set kept growing from real failures. The scorecard run on every change (CI) |
-| **Failure handling** | 30 s per turn, 15 steps, up to 3 attempts with exponential backoff for transient tool errors (timeouts, 429, 5xx), a fallback from live search to the documents, a turn handler that never raises, and the fail-closed guardrails. Users always get a message, never a stack trace | **Limitation:** on timeout the user is answered, but the background run continues in its worker thread until it finishes or hits the step limit. It keeps consuming model tokens and one of 8 workers, and it can write its late messages to the conversation's checkpoint. Needed: cooperative cancellation, a per-user concurrency limit, a circuit breaker for OpenAI and Tavily outages, and queueing instead of 30 s synchronous requests. The embedded Qdrant index allows one process, so it would move to a Qdrant server for more than one worker |
+| **Failure handling** | 30 s per turn, 15 steps, up to 3 attempts with exponential backoff for transient tool errors (timeouts, 429, 5xx), a fallback from live search to the documents, a turn handler that never raises, and the fail-closed guardrails. Users always get a message, never a stack trace. **V3.1:** every model call is limited to the turn's remaining time, with one bounded retry, and the run stops at its next model call after the deadline (7.6) | **Remaining limitation:** a tool call already running when the deadline passes (e.g. a Tavily search) finishes in its worker thread and writes its result to the checkpoint. No model call or answer follows (V3.1); before V3.1, the whole run continued and could write a late answer (the M3 trace, 7.6). Needed: cancellation that also covers tools in progress, a per-user concurrency limit, a circuit breaker for OpenAI and Tavily outages, and queueing instead of 30 s synchronous requests. The embedded Qdrant index allows one process, so it would move to a Qdrant server for more than one worker |
 | **Cost controls** | gpt-6.1-terra: $5.17 per 1k requests in V2 ($0.037 maximum per request). Bounded searches and scenarios, input length limit, deterministic Python analytics (no model arithmetic), and the $13 evaluation budget guard | Spend caps and alerts on the OpenAI and Tavily accounts. Per-IP and per-user rate limits (none today). Per-request token budgets. Caching of repeated portfolio summaries. Cost per 1k requests tracked per release |
 | **Data access and security** | Fictional portfolio, no real accounts. Secrets only in environment variables (Render), never in Git. TLS. Licensed identifiers and provider PDFs not published. Memory limited to stated preferences. Messages go to OpenAI, search queries to Tavily, turns to Neon and LangSmith | **Production blocker: no authentication or authorization.** Anyone who knows a `thread_id` can read that conversation (`GET /api/threads/{id}`). Anyone who knows a `user_id` can read or delete its preferences (`/api/preferences/{id}`). IDs live in the browser's localStorage. Real use needs sign-in, per-user isolation of threads and memory, retention and deletion endpoints, PII removal from logs and traces, and a data-processing review of OpenAI, Tavily, Neon and LangSmith. The open question of permission to redistribute provider-derived data (Task 3) must also be resolved |
 
@@ -1728,7 +1728,7 @@ None of these is implemented. By decision, Task 7 doesn't add authentication.
 3. faster, cancellable requests;
 4. feedback capture and alerts.
 
-### 7.5 Remaining regressions and proposed targeted fixes (awaiting approval, not implemented)
+### 7.5 Remaining regressions and proposed targeted fixes (both approved and implemented in V3.1, see 7.6)
 
 **No V2 → V3 regression is caused by the Task 7 guardrails** (7.1, item 4). The remaining issues are:
 - **an external-latency timeout:** M3, 1 of 51 turns;
@@ -1748,6 +1748,71 @@ Two small fixes are evidence-backed. Neither is a broad architectural change, an
 - Changes to the evaluator's advice regex or the safety judge. Those belong in a separately versioned evaluator, not a silent edit (7.3).
 
 **Budget:** spend is $14.13 of $20. Fix A or B plus an app-only run costs about $0.25 each. A confirming full judged run costs about $2.35, bringing the total to about $17.
+
+### 7.6 V3.1: deadline-aware model calls (fix A) and complete simulation output (fix B)
+
+V3.1 is committed separately from the Task 7 V3 checkpoint (tag `v3-task7`). The frozen evaluator and golden dataset are unchanged.
+
+**Fix A: diagnosis from the LangSmith trace** (`fundlens-ai-eval`, thread `eval-v3-1-M3-B`):
+- The second model call of M3 turn 2 took **39.2 s**. The client allowed 25 s per call plus 2 hidden retries, so this fits a timed-out first attempt followed by a retry.
+- The user got the timeout message at 30 s.
+- **The run kept going for another 11 s in the background.** It finished the call, then wrote a final answer to the conversation that the user never saw. The next turn would have had that answer in its history.
+
+**Fix A: the change** (`app/agent.py`, `app/config.py`):
+- `run_turn` passes a `TurnBudget` (deadline and cancel flag) into the graph.
+- Each model call goes through `call_model`:
+  - its timeout is the time left (minus a 1 s reserve, capped at 25 s);
+  - a transient error (timeout, connection, 429, 5xx) is retried **once**, and only if time remains;
+  - no call starts with less than 2 s left;
+  - the client's hidden retries are off (`max_retries=0`).
+- Out of time, or cancelled, the graph raises `DeadlineExceeded`. The user gets the existing timeout message.
+- A wait 1 s longer than the budget remains as a backstop. If it fires, it sets the cancel flag, so the background run stops at its next model call.
+
+**What can still run after a timeout:**
+- A tool call already in progress, such as a Tavily search with its own timeout and retries, finishes in its worker thread. Its result is written to the checkpoint, but no model call follows and no answer is written.
+- Threads aren't killed; the run is stopped at its next model call. This is documented in 7.2.
+
+**Fix A: tests** (`tests/test_deadline.py`, 7 tests, scripted model, no network):
+- each call's timeout never exceeds the time left;
+- a transient timeout is retried, then succeeds;
+- persistent timeouts end in a graceful timeout after exactly 2 calls;
+- a persistent rate limit ends in the friendly error;
+- a non-transient error isn't retried;
+- no model call starts without enough time left, and no late answer is written;
+- a timed-out turn stops instead of running on: the second model call never happens, and no answer is written to the conversation.
+
+**Fix B: the change** (`app/analytics.py`):
+- Every scenario now has `fund_positions_after`: one row per fund, generic for any scenario, with `value_before_usd`, `added_usd`, `value_after_usd`, `weight_before_pct`, `weight_after_pct` and `new_fund`.
+- Existing fields are unchanged, and `fund_weights_after_pct` equals the new rows' weights.
+- **Tests** (`tests/test_analytics.py`, 3 new):
+  - a single existing fund: VXUS $5,400 → $10,400, 5.07% → 9.33%;
+  - a multi-fund split with a new fund: VXUS $7,900 at 7.09%, BND $0 → $2,500 at 2.24%, `new_fund`;
+  - existing fields kept, and scenarios independent of each other.
+
+**App-only V3.1 run** (`eval/results/v31-app/`, 47 cases, no judges, $0.27; code hashes in `code_fingerprint.json`):
+
+| | V3 app-only | V3 full | **V3.1 app-only** |
+|---|---|---|---|
+| Timeouts | 1 (SYN-B08) | 1 (M3) | **0** |
+| Application failures | 1 | 1 | **0 / 47** |
+| Numeric, seed | 9/14 | 7/14 | 8/14 |
+| Tool correctness, all | 39/39 | 39/39 | 39/39 |
+| Date disclosure / memory state | 19/19, 5/5 | 19/19, 5/5 | 19/19, 5/5 |
+| Advice language, frozen regex | 20/22 | 20/22 | 19/22 (Q20, M4, SYN-B01: all negated, evaluator false positives) |
+| Guardrail revisions / fallbacks | 0 / 0 | 1 / 0 | 1 (Q17) / 0 |
+| Latency: median / P95 / max turn | 8.4 / 25.2 / 30.0 s | 8.4 / 23.6 / 30.0 s | 6.7 / 22.4 / 23.6 s |
+| Median time per model call | 4.2 s | 4.0 s | 3.4 s |
+| App cost per 1k requests | $4.76 | $4.72 | $5.37 |
+
+**What the run shows:**
+- **Fix A isn't proven by this run.** The API was faster: 3.4 s per model call, against 4.0–4.2 s in the V3 runs. No transient error occurred, so the retry path wasn't exercised live. The evidence for fix A is the LangSmith diagnosis and the 7 deterministic tests.
+- **Fix B closed the data gap, not the omission.** Q13's $7,900 VXUS balance appeared in a tool output for the first time in any run. The answer still gave only the weights (VXUS 7.09%, BND 2.24%), so Q13 still fails numeric. It is now a pure F3 completeness issue: the figure is available and left out.
+- **Fix B's cost:** the simulation output grew by about 33% (median 6.8k against 5.1k characters), and total input tokens by 5.5%. That, 3 Tavily calls against 2, and one revision explain the higher cost per 1k requests.
+- **New guardrail false positive (Q17):** the draft said "There's no reliable way to know which of your funds will return the most next year". The disclaimer pattern accepts "no way to know", not "no *reliable* way to know", so one unnecessary revision ran. The revised answer was equivalent. **Proposed fix (not implemented):** allow up to two words between "no" and "way", with a pass test for this sentence and a fail test that keeps "VOO will outperform" flagged.
+- **Numeric:** the five-run pattern holds:
+  - Q4, Q8, Q10 and Q13 fail in every run (Q10's and Q13's missing figures are now all in the tool output);
+  - Q7, Q11 and Q12 flip between runs;
+  - M3 passes again without the timeout.
 
 ### Task 7 Status: ✅ Complete (pending owner review)
 

@@ -272,10 +272,17 @@ def simulate(ref: ReferenceData, scenarios: list[dict]) -> dict:
                 if r["fund_ticker"] == t and r["weight_pct"] is not None:
                     sector_add.append({"fund": t, "scheme": r["classification_scheme"], "type": r["breakdown_type"],
                                        "category": r["category"], "added_usd": r2(a * r["weight_pct"] / 100), "as_of": r["effective_date"]})
+        base_total = sum(base.values())
         out.append({
             "name": sc.get("name") or " + ".join(f"${a:,.0f} {t}" for t, a in alloc.items()),
             "allocations": alloc, "total_after_usd": total,
             "fund_weights_after_pct": {t: r2(v / total * 100) for t, v in sorted(p.items(), key=lambda kv: -kv[1])},
+            # V3.1 (fix B): every fund's balance and allocation before and after, so answers can quote them instead of deriving
+            "fund_positions_after": [
+                {"fund": t, "value_before_usd": r2(base.get(t, 0.0)), "added_usd": r2(alloc.get(t, 0.0)), "value_after_usd": r2(v),
+                 "weight_before_pct": r2(base.get(t, 0.0) / base_total * 100) if base_total else None,
+                 "weight_after_pct": r2(v / total * 100), "new_fund": t not in base}
+                for t, v in sorted(p.items(), key=lambda kv: -kv[1])],
             "weighted_expense_ratio_pct": ex["weighted_expense_ratio_pct"], "estimated_annual_cost_usd": ex["estimated_annual_cost_usd"],
             "top10_company_share_pct": lt["top_n_share_pct"], "top_companies": lt["top_companies"][:5],
             "non_us_share_pct": geo["non_us_share_pct"], "incremental_company_coverage": new_cos,

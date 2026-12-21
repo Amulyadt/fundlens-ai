@@ -1,0 +1,23 @@
+{
+ "note": "V3.1 (fixes A and B) uncommitted at run time; parent commit is the Task 7 V3 checkpoint. sha256[:16] of working-tree files.",
+ "parent_commit": "c80f663",
+ "files": {
+  "app/__init__.py": "e3b0c44298fc1c14",
+  "app/agent.py": "ee22cb8e4bab2c23",
+  "app/analytics.py": "fc84ab0fb2afc52e",
+  "app/config.py": "c2d493d9107680c8",
+  "app/data.py": "af558d34d705913f",
+  "app/guardrails.py": "da895da5e84bd487",
+  "app/main.py": "a4aa46e9914b426c",
+  "app/memory.py": "3ebb4fc3a1c76e56",
+  "app/prompts.py": "be10c0f8a8ce4267",
+  "app/rag/__init__.py": "e3b0c44298fc1c14",
+  "app/rag/chunking.py": "86c12ba64b5183f3",
+  "app/rag/index.py": "c8bd97c3271f63b3",
+  "app/static/app.js": "85fae1c28d4ca892",
+  "app/static/index.html": "07bc1867daa9ad63",
+  "app/static/styles.css": "4f3ed5a70f5605db",
+  "app/tools.py": "a48cdbf1b90f872c",
+  "eval/run_v1.py": "982f5cd22a08ff00"
+ }
+}
