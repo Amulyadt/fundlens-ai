@@ -31,6 +31,10 @@ FundLens AI is an agentic RAG assistant for one investor whose index funds are s
 | **Evaluation and data references** | [`eval/README.md`](eval/README.md) (commands, run folders, evaluator versions) · [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md) · [`data/validation_report.md`](data/validation_report.md) |
 | **For coding agents** | [`AGENTS.md`](AGENTS.md) |
 
+![FundLens AI on a laptop: dark navy sidebar with research topics and saved memory, and an answer card showing a $5,000 VXUS what-if with a before-and-after fund-weight table (VXUS 5.07% to 9.33%) for the fictional portfolio](docs/images/fundlens-desktop.png)
+
+*A real what-if answer for the fictional portfolio: fund weights before and after adding $5,000 to VXUS, the tool used and the response time. The saved goal (diversification) shows under Memory. Captured from the smoke test of the deployed commit, run locally on 2026-12-22.*
+
 ## Certification checklist
 
 | Submission item (CHALLENGE.md) | Status | Where |
@@ -112,6 +116,10 @@ On Render's free tier the service sleeps after about 15 minutes idle, so the fir
 - **Extra checks:** the calculator, safe redirection and history reload all passed.
 - **Retrieval backend:** confirmed as `rank_bm25` by replaying the deployed searches.
 - **Traces:** every turn was traced in LangSmith.
+
+<img src="docs/images/fundlens-mobile.png" alt="FundLens AI on a phone: navy header with the demo notice, and an answer card stating $84,000 invested with a current value of $106,500 for the fictional portfolio" width="300">
+
+*The live app on a 390 px phone screen (2026-12-22), answering a portfolio-summary question.*
 
 The deployment checklist, rollback steps and the full verification table are in [docs/04 → V4 deployment](docs/04-implementation.md#v4-deployment-2026-12-21).
 
