@@ -3,39 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14233D">
   <title>FundLens AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314233D'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23C6A15B' stroke-width='2'/%3E%3Cpath d='M11.5 20v-3M16 20v-6M20.5 20v-8.5' stroke='%23F6F5F1' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <header class="bar">
-    <div>
-      <h1>FundLens AI</h1>
-      <p class="sub">Educational demo with a fictional portfolio · not financial advice · not a secure app: don't enter real account or personal details</p>
-    </div>
-    <button id="newChat" class="ghost" type="button">New chat</button>
+  <header class="topbar">
+    <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open research menu" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+    <a class="brand" href="/" aria-label="FundLens AI home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="12" class="mark-ring"/>
+        <path d="M10.5 21v-4M16 21v-8M21.5 21v-11" class="mark-bars"/>
+      </svg>
+      <span class="wordmark">FundLens<span class="wordmark-ai">AI</span></span>
+    </a>
+    <span class="tagline">Portfolio research assistant</span>
+    <button id="newChatTop" class="icon-btn new-top" type="button" aria-label="New analysis">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
   </header>
+  <p class="notice" role="note"><span class="notice-tag">Demo</span><span class="sub">Educational demo with a fictional portfolio · not financial advice · not a secure app: don't enter real account or personal details</span></p>
 
-  <main id="log" aria-live="polite">
-    <section class="welcome" id="welcome">
-      <p>Ask about the demo portfolio (FXAIX, VTI, VXUS, QQQ, VGT) or the supported funds (also VOO, SCHD, BND).</p>
-      <div class="chips">
-        <button type="button" class="chip">How much have I invested in total?</button>
-        <button type="button" class="chip">Which of my funds overlap the most?</button>
-        <button type="button" class="chip">What are my top 10 company exposures across all funds?</button>
-        <button type="button" class="chip">If I put $5,000 into VXUS instead of VTI, how does my diversification change?</button>
-        <button type="button" class="chip">What does VXUS track, and what are its main risks?</button>
-        <button type="button" class="chip">Has VXUS's expense ratio changed recently?</button>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Research menu">
+      <button id="newChat" class="btn-gold btn-block" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New analysis
+      </button>
+
+      <nav class="topics" aria-label="Research topics">
+        <p class="side-label">Research topics</p>
+        <button type="button" class="topic" data-topic="portfolio" aria-pressed="true">Portfolio overview</button>
+        <button type="button" class="topic" data-topic="exposure" aria-pressed="false">Exposure &amp; overlap</button>
+        <button type="button" class="topic" data-topic="scenarios" aria-pressed="false">What-if scenarios</button>
+        <button type="button" class="topic" data-topic="research" aria-pressed="false">Fund research</button>
+      </nav>
+
+      <div class="side-block">
+        <p class="side-label" id="suggestLabel">Suggested questions</p>
+        <ul class="suggest" aria-labelledby="suggestLabel">
+          <li data-topic="portfolio"><button type="button" class="chip">How much have I invested in total?</button></li>
+          <li data-topic="portfolio"><button type="button" class="chip">How much has my portfolio grown?</button></li>
+          <li data-topic="portfolio"><button type="button" class="chip">What fees am I paying across my portfolio?</button></li>
+          <li data-topic="exposure"><button type="button" class="chip">Which of my funds overlap the most?</button></li>
+          <li data-topic="exposure"><button type="button" class="chip">What are my top 10 company exposures across all funds?</button></li>
+          <li data-topic="scenarios"><button type="button" class="chip">If I put $5,000 into VXUS instead of VTI, how does my diversification change?</button></li>
+          <li data-topic="research"><button type="button" class="chip">What does VXUS track, and what are its main risks?</button></li>
+          <li data-topic="research"><button type="button" class="chip">Has VXUS's expense ratio changed recently?</button></li>
+        </ul>
       </div>
-    </section>
-  </main>
 
-  <footer class="composer">
-    <div id="prefs" class="prefs" hidden></div>
-    <form id="form">
-      <textarea id="input" rows="1" maxlength="2000" placeholder="Ask about your funds…" aria-label="Message" required></textarea>
-      <button id="send" type="submit">Send</button>
-    </form>
-  </footer>
+      <div class="side-block">
+        <p class="side-label">Coverage</p>
+        <dl class="coverage">
+          <dt>Demo portfolio</dt><dd>FXAIX · VTI · VXUS · QQQ · VGT</dd>
+          <dt>Also supported</dt><dd>VOO · SCHD · BND</dd>
+        </dl>
+      </div>
+
+      <div class="side-block">
+        <p class="side-label">Memory</p>
+        <div id="prefs" class="prefs"></div>
+      </div>
+
+      <p class="side-foot">Figures come from calculation tools and dated fund documents. FundLens explains and compares; it doesn't recommend, predict returns or place trades.</p>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <div class="workspace">
+      <main id="log" aria-live="polite">
+        <section class="welcome" id="welcome">
+          <p class="eyebrow">Research desk</p>
+          <h1>What would you like to understand about your portfolio?</h1>
+          <p class="lede">Ask about the demo portfolio (FXAIX, VTI, VXUS, QQQ, VGT) or the supported funds (also VOO, SCHD, BND). Every figure is calculated or cited with its date.</p>
+          <div class="cards">
+            <button type="button" class="chip card" data-q="How much have I invested in total?"><span class="card-kicker">Portfolio overview</span><span class="card-q">How much have I invested in total?</span></button>
+            <button type="button" class="chip card" data-q="What are my top 10 company exposures across all funds?"><span class="card-kicker">Exposure &amp; overlap</span><span class="card-q">What are my top 10 company exposures across all funds?</span></button>
+            <button type="button" class="chip card" data-q="If I put $5,000 into VXUS instead of VTI, how does my diversification change?"><span class="card-kicker">What-if scenarios</span><span class="card-q">If I put $5,000 into VXUS instead of VTI, how does my diversification change?</span></button>
+            <button type="button" class="chip card" data-q="What does VXUS track, and what are its main risks?"><span class="card-kicker">Fund research</span><span class="card-q">What does VXUS track, and what are its main risks?</span></button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="composer">
+        <form id="form">
+          <label class="sr-only" for="input">Message</label>
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Ask about your portfolio…" required></textarea>
+          <button id="send" class="btn-gold" type="submit">Analyze</button>
+        </form>
+        <p class="composer-note">Fictional data only. Answers are educational, not financial advice.</p>
+      </footer>
+    </div>
+  </div>
   <script src="/static/app.js"></script>
 </body>
 </html>

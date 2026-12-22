@@ -40,7 +40,7 @@ function add(role, content, meta) {
   $("welcome")?.remove();
   const div = document.createElement("div");
   div.className = "msg " + (role === "user" ? "user" : "bot");
-  div.innerHTML = role === "user" ? "<p>" + esc(content) + "</p>" : md(content);
+  div.innerHTML = role === "user" ? "<p>" + esc(content) + "</p>" : '<p class="msg-head">FundLens analysis</p>' + md(content);
   if (meta) div.appendChild(meta);
   $("log").appendChild(div);
   div.scrollIntoView({ block: "end", behavior: "smooth" });
@@ -50,8 +50,9 @@ function add(role, content, meta) {
 function metaBlock(r) {
   const m = document.createElement("div");
   m.className = "meta";
-  const tools = r.tools_used?.length ? "Tools: " + [...new Set(r.tools_used)].join(", ") : "No tools used";
-  const status = r.status && r.status !== "ok" ? ` · <span class="status">${esc(r.status)}</span>` : "";
+  const tools = r.tools_used?.length ? [...new Set(r.tools_used)].map((t) => `<span class="pill">${esc(t)}</span>`).join("")
+    : '<span class="pill">no tools</span>';
+  const status = r.status && r.status !== "ok" ? `<span class="status">${esc(r.status)}</span>` : "";
   let src = "";
   if (r.sources?.length) {
     src = "<details><summary>Sources (" + r.sources.length + ")</summary><ul>" + r.sources.map((s) => {
@@ -59,18 +60,32 @@ function metaBlock(r) {
       return "<li>" + url + (s.date ? " · " + esc(s.date) : "") + "</li>";
     }).join("") + "</ul></details>";
   }
-  m.innerHTML = `${esc(tools)} · ${(r.latency_ms / 1000).toFixed(1)} s${status}${src}`;
+  m.innerHTML = `<span>Tools</span>${tools}<span>· ${(r.latency_ms / 1000).toFixed(1)} s</span>${status}${src}`;
   return m;
 }
 
 function showPrefs(p) {
   const el = $("prefs");
   const keys = Object.keys(p || {});
-  if (!keys.length) { el.hidden = true; return; }
-  el.hidden = false;
-  el.innerHTML = "Remembered: " + keys.map((k) => esc(k.replace("_", " ")) + " = " + esc(String(p[k]))).join("; ") +
-    ' <button class="ghost" type="button" id="forget">Forget</button>';
+  if (!keys.length) {
+    el.innerHTML = '<p class="empty">Nothing saved. Say “remember my goal is income” to keep a preference.</p>';
+    return;
+  }
+  el.innerHTML = "<ul>" + keys.map((k) => "<li><span>" + esc(k.replace("_", " ")) + ":</span> " + esc(String(p[k])) + "</li>").join("") +
+    '</ul><button type="button" id="forget">Forget</button>';
   $("forget").onclick = async () => { await fetch(`/api/preferences/${userId}`, { method: "DELETE" }); showPrefs({}); };
+}
+
+// Sidebar: topic filter for suggested questions, and the phone drawer.
+function selectTopic(topic) {
+  document.querySelectorAll(".topic").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === topic)));
+  document.querySelectorAll(".suggest li").forEach((li) => { li.hidden = li.dataset.topic !== topic; });
+}
+function drawer(open) {
+  $("sidebar").classList.toggle("open", open);
+  $("scrim").hidden = !open;
+  $("menu").setAttribute("aria-expanded", String(open));
+  $("menu").setAttribute("aria-label", open ? "Close research menu" : "Open research menu");
 }
 
 async function send(text) {
@@ -99,11 +114,20 @@ $("form").addEventListener("submit", (e) => {
   const t = $("input").value.trim();
   if (!t) return;
   $("input").value = "";
+  grow();
   send(t);
 });
+const grow = () => { const i = $("input"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 160) + "px"; };
+$("input").addEventListener("input", grow);
 $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
-document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => send(c.textContent)));
-$("newChat").onclick = () => { threadId = newThread(); location.reload(); };
+document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { drawer(false); send(c.dataset.q || c.textContent.trim()); }));
+document.querySelectorAll(".topic").forEach((b) => b.addEventListener("click", () => selectTopic(b.dataset.topic)));
+$("menu").onclick = () => drawer(!$("sidebar").classList.contains("open"));
+$("scrim").onclick = () => drawer(false);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("sidebar").classList.contains("open")) { drawer(false); $("menu").focus(); } });
+$("newChat").onclick = $("newChatTop").onclick = () => { threadId = newThread(); location.reload(); };
+selectTopic("portfolio");
+showPrefs({});
 
 (async () => {
   try {
