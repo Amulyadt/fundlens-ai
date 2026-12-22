@@ -24,7 +24,7 @@ FundLens AI is an agentic RAG assistant for one investor whose index funds are s
 | | |
 |---|---|
 | **Live application** | <https://fundlens-ai.onrender.com> (Render free tier: the first request after about 15 minutes idle waits for a cold start) |
-| **Loom demo** | [Loom Demonstration](#loom-demonstration) (to be added) |
+| **Loom demo** | <https://www.loom.com/share/c889fb6d7322476f8868edb6a024c054> |
 | **Public LangSmith trace** | [A representative `fundlens_turn` run](https://smith.langchain.com/public/2e312b39-49ec-4aa7-b9a5-c197b50382e6/r/01a290e6-4f63-7202-bb32-4e87113c33a7), showing memory, retrieval and tool calls (no login needed) |
 | **Repository** | <https://github.com/Amulyadt/fundlens-ai> |
 | **Detailed documentation** | [`docs/`](docs/): [problem](docs/01-problem-definition.md) · [architecture](docs/02-architecture.md) · [data and retrieval](docs/03-data-and-retrieval.md) · [implementation](docs/04-implementation.md) · [evaluation](docs/05-evaluation.md) · [experiments](docs/06-experiments.md) · [production readiness](docs/07-production-readiness.md) |
@@ -42,7 +42,7 @@ FundLens AI is an agentic RAG assistant for one investor whose index funds are s
 | GitHub repo with code and the written document | ✅ Public, `main` | <https://github.com/Amulyadt/fundlens-ai> |
 | Written document covering every Task 1–7 deliverable | ✅ This README, with details in `docs/` | Table below |
 | Public endpoint that works on laptop and phone | ✅ V4 live. The deployed smoke test passed 9/9 on 2026-12-21 | [Public Deployment](#public-deployment) |
-| Loom video, ≤ 10 minutes, live demo | ❌ Not recorded yet (owner) | [Loom Demonstration](#loom-demonstration) |
+| Loom video, ≤ 10 minutes, live demo | ✅ Recorded | [Loom Demonstration](#loom-demonstration) |
 
 | Task | Deliverables | Summary | Details |
 |---|---|---|---|
@@ -125,7 +125,7 @@ The deployment checklist, rollback steps and the full verification table are in 
 
 ## Loom Demonstration
 
-TODO
+Recorded walkthrough of the live app: <https://www.loom.com/share/c889fb6d7322476f8868edb6a024c054>
 
 ## Task 1: Discover — Problem, User & Success Criteria
 
