@@ -44,6 +44,19 @@ def extract_preferences(text: str, supported: list[str]) -> dict:
     return out
 
 
+POOL_MAX_SIZE = 8      # matches the agent's ThreadPoolExecutor(max_workers=8)
+POOL_MAX_IDLE_S = 240  # drop idle connections before Neon's ~5-minute suspend closes them
+
+
+def open_postgres_pool(url: str):
+    """Connection pool for the checkpointer and store, with the connection settings LangGraph's from_conn_string uses."""
+    from psycopg.rows import dict_row
+    from psycopg_pool import ConnectionPool
+    return ConnectionPool(url, min_size=1, max_size=POOL_MAX_SIZE, max_idle=POOL_MAX_IDLE_S, open=True,
+                          check=ConnectionPool.check_connection,
+                          kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row})
+
+
 class MemoryBackends:
     """Opens the checkpointer and store for the configured backend. Call close() on shutdown."""
 
@@ -54,8 +67,13 @@ class MemoryBackends:
             from langgraph.checkpoint.postgres import PostgresSaver
             from langgraph.store.postgres import PostgresStore
             url = s.database_url.replace("postgres://", "postgresql://", 1)
-            self.checkpointer = self._stack.enter_context(PostgresSaver.from_conn_string(url))
-            self.store = self._stack.enter_context(PostgresStore.from_conn_string(url))
+            # A pool, not one long-lived connection: Neon closes idle connections (compute suspend), and a single
+            # connection then fails every later turn with "the connection is closed". check_connection tests each
+            # connection on checkout and replaces a dead one.
+            pool = open_postgres_pool(url)
+            self._stack.callback(pool.close)
+            self.checkpointer = PostgresSaver(pool)
+            self.store = PostgresStore(pool)
             self.backend = "postgres"
         else:
             from langgraph.checkpoint.sqlite import SqliteSaver
