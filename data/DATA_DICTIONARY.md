@@ -1,6 +1,6 @@
 # FundLens AI Data Dictionary
 
-> **Status: draft for review (Task 3 in progress).** Collected on 2026-12-19. Full holdings for FXAIX, VOO, VTI, VGT and VXUS, the FXAIX summary prospectus and the QQQ fact sheet and prospectus come from official files downloaded manually (see `data/manual_downloads/README.md`). Every held fund now has full holdings, but **each fund's holdings have their own date** (2026-10-30 to 2026-12-17); see [Coverage and gaps](#coverage-and-gaps).
+> **Status: final.** Built in Task 3, last regenerated in Task 4, and unchanged through V4. Collected on 2026-12-19. Full holdings for FXAIX, VOO, VTI, VGT and VXUS, the FXAIX summary prospectus and the QQQ fact sheet and prospectus come from official files downloaded manually (see `data/manual_downloads/README.md`). Every held fund now has full holdings, but **each fund's holdings have their own date** (2026-10-30 to 2026-12-17); see [Coverage and gaps](#coverage-and-gaps).
 
 ## Conventions
 

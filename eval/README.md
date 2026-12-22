@@ -88,7 +88,7 @@ The full baseline re-runs these five items with the frozen evaluator, so pilot n
 evaluator 1.1.0, unchanged judged metrics reused rather than re-sampled) are both kept. `baseline-1-v1.1/compare_vs_baseline-1.md` lists
 every evaluator-caused change (6 flips to pass, 2 to fail, 5 score-only, plus the new metrics); none is an application improvement.
 Human review: `review/trace_notes_baseline-1.csv`, `review/labels_baseline-1.csv` (+ `_as_submitted` snapshot),
-`results/baseline-1/judge_agreement.json`, `review/labeling_exposure_baseline-1.md`. Write-up: README Task 5.
+`results/baseline-1/judge_agreement.json`, `review/labeling_exposure_baseline-1.md`. Write-up: [docs/05-evaluation.md](../docs/05-evaluation.md).
 
 `results/baseline-1-v1.1.1` (evaluator 1.1.1) differs from `baseline-1-v1.1` only in M6's actionability (now not applicable); see its `compare_vs_baseline-1-v1.1.md`. It is the official baseline for Task 6.
 
@@ -106,6 +106,6 @@ while the two content chunks were missed at retriever level).
 .venv/bin/python eval/run_v1.py --run-id v3-app --no-judges   # app-only run: deterministic checks, no judge cost
 ```
 
-`run_v1.py` writes each turn's guardrail flags to `guardrail_log.jsonl` (no score reads it). Results: README Task 7.1.
+`run_v1.py` writes each turn's guardrail flags to `guardrail_log.jsonl` (no score reads it). Results: [docs/07-production-readiness.md → 7.1](../docs/07-production-readiness.md#71-guardrails-and-safety).
 
-**Retrieval backend (V4).** Runs from `v4-1` on use `RAG_BM25_IMPL=rank_bm25`, the default, which `run_config.json` records. To reproduce V1–V3.2 runs, set `RAG_BM25_IMPL=custom`. Final V0–V4 comparison: README 7.8.
+**Retrieval backend (V4).** Runs from `v4-1` on use `RAG_BM25_IMPL=rank_bm25`, the default, which `run_config.json` records. To reproduce V1–V3.2 runs, set `RAG_BM25_IMPL=custom`. Final V0–V4 comparison: [README](../README.md#final-evaluation-v0-to-v4), with the attribution in [docs/05 → 7.8](../docs/05-evaluation.md#78-final-candidate-v4-full-judged-evaluation-and-v0v4-comparison).

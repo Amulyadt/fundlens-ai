@@ -6,7 +6,7 @@ Guidance for coding agents (and humans) changing this repository. Read this befo
 
 FundLens AI is an agentic RAG assistant that explains one user's (fictional) index-fund portfolio: totals, look-through company exposure, overlap, costs and what-if scenarios. It never gives buy/sell advice or predicts returns. Specification and design: `README.md` Tasks 1–3. Data reference: `data/DATA_DICTIONARY.md`.
 
-## Architecture (v3: Task 7 guardrails on the Task 6 V2 harness)
+## Architecture (V4, final: Task 7 guardrails on the Task 6 V2 harness, with V3.1 deadlines and the `rank_bm25` scorer)
 
 ```
 app/static/ (HTML/CSS/JS) ──► app/main.py (FastAPI: /api/chat, /api/health, /api/threads, /api/preferences)
@@ -49,7 +49,7 @@ Data rebuild (only if you have the provider files; see `data/manual_downloads/RE
 
 ## Conventions
 
-- Python 3.12+, type hints, `from __future__ import annotations`. Line length 140. Small modules, no framework magic.
+- Python 3.13 (the tested version, also used on Render), type hints, `from __future__ import annotations`. Line length 140. Small modules, no framework magic.
 - Tools: LangChain `@tool` with a Pydantic `args_schema`; return compact JSON via `dump()`; invalid input → `InputError` (returned to the model as data, never retried); transient failures → `with_retries` (3 attempts, exponential backoff).
 - Percent units everywhere (`8.07` = 8.07%). Unknown = `None`, never 0. Always carry `as_of` / `effective_date` and `source_id` in tool outputs.
 - Holdings dates differ by fund. Never present combined figures as a synchronized snapshot.
