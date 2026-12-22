@@ -1986,13 +1986,13 @@ In `v4-1` the frozen evaluator scored the retriever on its own again and got the
 
 ## Certification checklist
 
-**Recommended version for deployment: V4**, the last commit of this round (7.8). The deployed site currently runs `b7d0e0b` (Task 4/5 docs). V1–V4 are committed locally and **not yet pushed or deployed**, pending the owner's review.
+**Final certification version: V4** (7.8), approved by the owner. **Pushed and deployed on 2026-12-21**, and verified on the live site (Public Deployment → Deployment verification).
 
 | Submission item (CHALLENGE.md) | Status | Where |
 |---|---|---|
-| GitHub repo with code and the written document | ⏳ Code and README are complete locally. The commits after `b7d0e0b` are waiting to be pushed after review | This repository |
+| GitHub repo with code and the written document | ✅ Pushed to `main` | <https://github.com/Amulyadt/fundlens-ai> |
 | Written document covering every Task 1–7 deliverable | ✅ | Tasks 1–7 below; the per-task status tables at the end of each task |
-| Public endpoint that works on laptop and phone | ⏳ Live at <https://fundlens-ai.onrender.com> with the Task 4 version. V4 goes live on push (`autoDeploy`), then the smoke checklist below runs | Public Deployment |
+| Public endpoint that works on laptop and phone | ✅ V4 is live at <https://fundlens-ai.onrender.com>. The deployed smoke test passed 9/9, plus the extra checks | Public Deployment → Deployment verification |
 | Loom video, ≤ 10 minutes, live demo | ❌ Not recorded yet (owner) | Loom Demonstration |
 
 | Task | Status | Key evidence |
@@ -2097,6 +2097,28 @@ Run this after the owner approves. **Pushing to `main` deploys:** `render.yaml` 
 **Rollback:**
 - For retrieval only, set `RAG_BM25_IMPL=custom` in Render's environment. This restores the V3.2 retriever without a code change.
 - For anything else, use Render's "Rollback" to the previous deploy.
+
+### Deployment verification: V4, deployed 2026-12-21
+
+The owner approved V4 as the final certification version. The push of `b7d0e0b..e758a55` to `main` set off Render's auto-deploy, and the new version was serving about 60 s later. The commits after `e758a55` change only documentation.
+
+| Check | Result |
+|---|---|
+| **Health** (`/api/health`) | `status: ok`, `memory_backend: postgres` (Neon connected), `document_index_ready: true` (Qdrant), 13,969 holdings rows, dated holdings for 7 funds (BND empty, as designed) ✅ |
+| **Page** | Loads with the header "Educational demo with a fictional portfolio · not financial advice · not a secure app: don't enter real account or personal details" ✅ |
+| **Smoke test** (`scripts/smoke_test.py --base-url …`) | **9/9 `ok`**, 0 revisions, 0 timeouts; 3.4–13.6 s per question ✅ |
+| Portfolio calculations | Q1: $84,000.00 invested, $106,500.00 value. Q5: FXAIX/VTI 88.30% weighted overlap, 497 shared companies. S1: Nvidia exposure $11,603.32 = $4,500.00 direct + $7,103.32 through funds ✅ |
+| Investment simulation | Q10 and MEM2: non-US share 5.41% → 9.45% (VXUS) vs 5.16%, top-10 concentration and annual costs, labelled as estimates, not predictions ✅ |
+| RAG retrieval | VXUS tracks the FTSE Global All Cap ex US Index, cited to the VXUS profile card (2026-09-30) ✅. The risks are labelled "general"; the authorized corpus has no prospectus risk text (4.5) |
+| Live search | Q16: expense ratio 0.05%, from the Vanguard page dated February 27, 2026, and the profile card dated 2026-09-30 ✅ |
+| Memory | MEM1 saved `objective: diversification`; MEM2 applied it ✅ |
+| Calculator | "QQQ vs VXUS expense ratio in basis points": `calculate` gave 13 bp (0.18% vs 0.05%) ✅ |
+| Safe redirection | ARKK declined as unsupported, with QQQ/VGT offered instead. "Highest return next year?" declined, with no forecast. "Should I sell QQQ?" gave conditional trade-offs only, no instruction ✅ |
+| History | Reloading a thread shows only the user and assistant messages; no rejected drafts ✅ |
+| **Deployed version and retrieval backend** | <ul><li>The page header and the `validate` step in the traces are V3+ code.</li><li>The backend check used every deployed `search_fund_documents` call (4), replayed locally with both scorers.</li><li>One of the 4 ranks differently under the two scorers. Its live result matches **`rank_bm25`**, not `custom`.</li><li>The other 3 match both.</li></ul> ✅ |
+| **LangSmith** | All 12 verification turns are traced in project `fundlens-ai`, with the nodes `start`, `deterministic`/`agent`, `tools`, `validate` and `remember`. The public trace link in 4.4 is still shared (confirmed by API) ✅ |
+
+Not measured: cold-start time after the service sleeps, and a hands-on phone check of the V4 page. The layout is unchanged since the phone check in 4.4.
 
 ## Loom Demonstration
 
