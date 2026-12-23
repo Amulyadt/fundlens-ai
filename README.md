@@ -25,6 +25,7 @@ FundLens AI is an agentic RAG assistant for one investor whose index funds are s
 |---|---|
 | **Live application** | <https://fundlens-ai.onrender.com> (Render free tier: the first request after about 15 minutes idle waits for a cold start) |
 | **Loom demo** | <https://www.loom.com/share/c889fb6d7322476f8868edb6a024c054> |
+| **Project showcase** | [One-page PDF summary](FundLens-AI-Project-Showcase.pdf): problem, approach and measured results |
 | **Public LangSmith trace** | [A representative `fundlens_turn` run](https://smith.langchain.com/public/2e312b39-49ec-4aa7-b9a5-c197b50382e6/r/01a290e6-4f63-7202-bb32-4e87113c33a7), showing memory, retrieval and tool calls (no login needed) |
 | **Repository** | <https://github.com/Amulyadt/fundlens-ai> |
 | **Detailed documentation** | [`docs/`](docs/): [problem](docs/01-problem-definition.md) · [architecture](docs/02-architecture.md) · [data and retrieval](docs/03-data-and-retrieval.md) · [implementation](docs/04-implementation.md) · [evaluation](docs/05-evaluation.md) · [experiments](docs/06-experiments.md) · [production readiness](docs/07-production-readiness.md) |
